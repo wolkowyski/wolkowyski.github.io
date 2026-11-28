@@ -1,0 +1,479 @@
+/* Palette: datasheet paper, ink, and one color per node */
+:root {
+  --paper: #e9edea;
+  --paper-deep: #dce3de;
+  --ink: #18201d;
+  --graphite: #4f5954;
+  --rule: #bcc6c0;
+  --systems: #7e2d27;
+  --backend: #2747a8;
+  --university: #4c6026;
+  --focus: #2747a8;
+
+  --font: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+  --measure: 66ch;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-feature-settings: "tnum" 0;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.5rem 0.9rem;
+  z-index: 10;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Layout ------------------------------------------------------------ */
+
+.top,
+main,
+.foot {
+  width: min(72rem, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.top {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 1.25rem;
+}
+
+main > section {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--rule);
+}
+
+main > section.intro {
+  border-top: 0;
+  padding-top: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 0.5rem;
+}
+
+.section-head {
+  max-width: var(--measure);
+  margin-bottom: 2rem;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--graphite);
+}
+
+/* Language switch -------------------------------------------------- */
+
+.lang {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.lang button {
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--graphite);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+}
+
+.lang button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--rule);
+  font-weight: 600;
+}
+
+/* Intro ------------------------------------------------------------ */
+
+.intro h1 {
+  font-size: clamp(3.25rem, 9.5vw, 7.5rem);
+  font-weight: 850;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  margin: 0 0 1.75rem;
+}
+
+.role {
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.35;
+  max-width: 34ch;
+  margin: 0 0 1rem;
+}
+
+.lede {
+  max-width: var(--measure);
+  color: var(--graphite);
+  margin: 0 0 1.5rem;
+}
+
+.contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-weight: 600;
+}
+
+/* Topology: the memorable part ------------------------------------- */
+
+.nodes {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.node {
+  --node: var(--ink);
+}
+
+.node--systems { --node: var(--systems); }
+.node--backend { --node: var(--backend); }
+.node--university { --node: var(--university); }
+
+.node-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.node-index {
+  color: var(--node);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.node-name {
+  font-weight: 700;
+}
+
+.node-count {
+  color: var(--graphite);
+  font-size: 0.9375rem;
+}
+
+/* A node is a strip of memory; each project is a partition in it.
+   Nodes hold different numbers of partitions, so strips differ in length. */
+.node-track {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--paper-deep);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.block {
+  --fill: color-mix(in srgb, var(--node) 13%, var(--paper));
+  font: inherit;
+  font-weight: 650;
+  font-size: 0.9875rem;
+  line-height: 1.2;
+  text-align: left;
+  color: var(--ink);
+  background: var(--fill);
+  border: 0;
+  border-left: 4px solid var(--node);
+  border-radius: 6px;
+  width: clamp(10.75rem, 15vw, 12.5rem);
+  overflow-wrap: break-word;
+  min-height: 5.5rem;
+  padding: 0.7rem 0.8rem;
+  display: flex;
+  align-items: flex-end;
+  cursor: pointer;
+  transform-origin: left center;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.block:hover {
+  --fill: color-mix(in srgb, var(--node) 24%, var(--paper));
+}
+
+.block[aria-pressed="true"] {
+  background: var(--node);
+  color: #fff;
+}
+
+/* One orchestrated moment: partitions get allocated left to right on load */
+@media (prefers-reduced-motion: no-preference) {
+  .block {
+    animation: allocate 420ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: calc(80ms + var(--n, 0) * 180ms + var(--i, 0) * 70ms);
+  }
+  .nodes.is-rendered .block {
+    animation: none;
+  }
+}
+
+@keyframes allocate {
+  from {
+    transform: scaleX(0.04);
+    opacity: 0.3;
+  }
+}
+
+.detail {
+  --node: var(--ink);
+  margin-top: 2.25rem;
+  max-width: 46rem;
+  padding: 1.5rem 0 0.25rem 1.5rem;
+  border-left: 6px solid var(--node);
+}
+
+.detail--systems { --node: var(--systems); }
+.detail--backend { --node: var(--backend); }
+.detail--university { --node: var(--university); }
+
+.detail-kind {
+  margin: 0 0 0.25rem;
+  color: var(--node);
+  font-weight: 650;
+}
+
+.detail h3 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin: 0 0 0.85rem;
+}
+
+.detail-text {
+  max-width: var(--measure);
+  margin: 0 0 0.85rem;
+}
+
+.detail-stack {
+  color: var(--graphite);
+  margin: 0 0 1.1rem;
+}
+
+.detail-stack-label {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.detail-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-weight: 650;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .detail.is-changing > * {
+    animation: swap 220ms ease-out;
+  }
+}
+
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* University ------------------------------------------------------- */
+
+.years {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.year {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1rem;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.year:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.year-number {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--university);
+  font-variant-numeric: tabular-nums;
+}
+
+.year-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.year-items li {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.year-course {
+  color: var(--graphite);
+  font-size: 0.9375rem;
+}
+
+/* Toolbox and education ------------------------------------------- */
+
+.toolbox h2,
+.education h2 {
+  margin-bottom: 1.5rem;
+}
+
+#tools {
+  display: grid;
+  grid-template-columns: minmax(10rem, 14rem) 1fr;
+  gap: 0.9rem 2rem;
+  margin: 0;
+  max-width: 62rem;
+}
+
+#tools dt {
+  font-weight: 700;
+}
+
+#tools dd {
+  margin: 0;
+  color: var(--graphite);
+}
+
+.edu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+  max-width: 62rem;
+}
+
+.edu li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  column-gap: 1rem;
+}
+
+.edu-when {
+  grid-row: span 2;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.edu-what {
+  font-weight: 600;
+}
+
+.edu-where {
+  color: var(--graphite);
+  font-size: 0.9375rem;
+}
+
+/* Footer ----------------------------------------------------------- */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 2rem 0 3rem;
+  border-top: 1px solid var(--rule);
+  color: var(--graphite);
+  font-size: 0.9375rem;
+}
+
+.foot p {
+  margin: 0;
+}
+
+/* Small screens ---------------------------------------------------- */
+
+@media (max-width: 40rem) {
+  .node-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .block {
+    width: auto;
+    min-height: 4.75rem;
+  }
+
+  .year,
+  .edu li {
+    grid-template-columns: 4.5rem 1fr;
+  }
+
+  #tools {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  #tools dd {
+    margin-bottom: 0.8rem;
+  }
+}

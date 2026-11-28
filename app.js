@@ -1,0 +1,175 @@
+(function () {
+  "use strict";
+
+  const site = window.SITE;
+  const STORAGE_KEY = "lang";
+  const nodesEl = document.getElementById("nodes");
+  const detailEl = document.getElementById("detail");
+  const yearsEl = document.getElementById("years");
+  const toolsEl = document.getElementById("tools");
+  const eduEl = document.getElementById("edu");
+
+  let lang = pickLanguage();
+  let selected = site.nodes[0].projects[0].id;
+
+  function pickLanguage() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === "en" || saved === "es") return saved;
+    return (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en";
+  }
+
+  function el(tag, attrs, children) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(attrs || {})) {
+      if (key === "text") node.textContent = value;
+      else if (key === "class") node.className = value;
+      else node.setAttribute(key, value);
+    }
+    for (const child of children || []) node.append(child);
+    return node;
+  }
+
+  // Text fields are either a plain string or { en, es }
+  function tr(value) {
+    return typeof value === "string" ? value : value[lang];
+  }
+
+  function findProject(id) {
+    for (const node of site.nodes) {
+      const project = node.projects.find((p) => p.id === id);
+      if (project) return { node, project };
+    }
+    return null;
+  }
+
+  function renderStaticText() {
+    const ui = site.ui[lang];
+    document.documentElement.lang = lang;
+    document.title = ui.title;
+    document.querySelectorAll("[data-i18n]").forEach((node) => {
+      const value = ui[node.dataset.i18n];
+      if (typeof value === "string") node.textContent = value;
+    });
+    document.querySelectorAll(".lang button").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
+    });
+  }
+
+  function renderNodes() {
+    const ui = site.ui[lang];
+    nodesEl.replaceChildren(
+      ...site.nodes.map((node, index) => {
+        const blocks = node.projects.map((project, i) =>
+          el("button", {
+            type: "button",
+            class: "block",
+            style: `--n:${index};--i:${i}`,
+            "data-id": project.id,
+            "aria-pressed": String(project.id === selected),
+            "aria-controls": "detail",
+          }, [el("span", { text: tr(project.title) })])
+        );
+        return el("div", { class: `node node--${node.id}` }, [
+          el("div", { class: "node-label" }, [
+            el("span", { class: "node-index", text: `${ui.node} ${index}` }),
+            el("span", { class: "node-name", text: node.name[lang] }),
+            el("span", { class: "node-count", text: ui.projectsIn(node.projects.length) }),
+          ]),
+          el("div", { class: "node-track", role: "group", "aria-label": node.name[lang] }, blocks),
+        ]);
+      })
+    );
+  }
+
+  function renderDetail() {
+    const ui = site.ui[lang];
+    const found = findProject(selected);
+    if (!found) return;
+    const { node, project } = found;
+    detailEl.className = `detail detail--${node.id}`;
+    detailEl.replaceChildren(
+      el("p", { class: "detail-kind", text: project.kind[lang] }),
+      el("h3", { text: tr(project.title) }),
+      el("p", { class: "detail-text", text: project.text[lang] }),
+      el("p", { class: "detail-stack" }, [
+        el("span", { class: "detail-stack-label", text: `${ui.stack}: ` }),
+        project.stack.join(", "),
+      ]),
+      el("ul", { class: "detail-links" },
+        project.links.map((link) => el("li", {}, [el("a", { href: link.url, text: link[lang] })]))
+      )
+    );
+  }
+
+  function renderYears() {
+    yearsEl.replaceChildren(
+      ...site.years.map((entry) =>
+        el("li", { class: "year" }, [
+          el("span", { class: "year-number", text: entry.year }),
+          el("ul", { class: "year-items" },
+            entry.items.map((item) =>
+              el("li", {}, [
+                el("span", { class: "year-course", text: item.course }),
+                el("a", { href: item.url, text: lang === "es" ? item.es : item.project }),
+              ])
+            )
+          ),
+        ])
+      )
+    );
+  }
+
+  function renderTools() {
+    toolsEl.replaceChildren(
+      ...site.tools.flatMap((tool) => [
+        el("dt", { text: tool.term[lang] }),
+        el("dd", { text: tool.value[lang] }),
+      ])
+    );
+  }
+
+  function renderEducation() {
+    eduEl.replaceChildren(
+      ...site.education.map((entry) =>
+        el("li", {}, [
+          el("span", { class: "edu-when", text: entry.when }),
+          el("span", { class: "edu-what", text: entry.what[lang] }),
+          el("span", { class: "edu-where", text: entry.where }),
+        ])
+      )
+    );
+  }
+
+  function renderAll() {
+    renderStaticText();
+    renderNodes();
+    renderDetail();
+    renderYears();
+    renderTools();
+    renderEducation();
+  }
+
+  nodesEl.addEventListener("click", (event) => {
+    const block = event.target.closest(".block");
+    if (!block || block.dataset.id === selected) return;
+    selected = block.dataset.id;
+    nodesEl.querySelectorAll(".block").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.id === selected));
+    });
+    renderDetail();
+    detailEl.classList.remove("is-changing");
+    void detailEl.offsetWidth; // restart the transition
+    detailEl.classList.add("is-changing");
+  });
+
+  document.querySelector(".lang").addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-lang]");
+    if (!button || button.dataset.lang === lang) return;
+    lang = button.dataset.lang;
+    localStorage.setItem(STORAGE_KEY, lang);
+    nodesEl.classList.add("is-rendered"); // the allocation animation plays only on first load
+    renderAll();
+  });
+
+  renderAll();
+})();

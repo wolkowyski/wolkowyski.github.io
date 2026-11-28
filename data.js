@@ -1,0 +1,244 @@
+// All page content, in English and Spanish. app.js renders it.
+window.SITE = {
+  ui: {
+    en: {
+      title: "Braian Wolkowyski · Backend developer",
+      skip: "Skip to content",
+      role: "Backend developer. Information Systems Engineering student at UTN FRRe, in Resistencia, Chaco, Argentina.",
+      lede: "I build REST APIs, ingestion pipelines and LLM workflows, and I like going down to the metal when a problem asks for it: NUMA topology, Bluetooth LE protocols, CPU scheduling. Every course I take turns into a project, and every project ships with tests, documentation and a way to run it.",
+      email: "Email me",
+      topologyTitle: "Projects",
+      topologyNote: "Laid out like the NUMA nodes my monitor draws: one node per kind of work, one block per project. Pick a block to see what it does.",
+      uniTitle: "University, year by year",
+      uniNote: "Information Systems Engineering at Universidad Tecnológica Nacional, Facultad Regional Resistencia. Most of these were team projects, documented in Spanish.",
+      toolsTitle: "Toolbox",
+      eduTitle: "Education and certificates",
+      foot: "Written by hand, no framework. Hosted on GitHub Pages.",
+      source: "Source code",
+      node: "Node",
+      stack: "Built with",
+      projectsIn: (n) => (n === 1 ? "1 project" : `${n} projects`),
+    },
+    es: {
+      title: "Braian Wolkowyski · Desarrollador backend",
+      skip: "Ir al contenido",
+      role: "Desarrollador backend. Estudiante de Ingeniería en Sistemas de Información en la UTN FRRe, en Resistencia, Chaco, Argentina.",
+      lede: "Hago APIs REST, pipelines de ingesta y flujos con LLMs, y me gusta bajar al hardware cuando el problema lo pide: topología NUMA, protocolos Bluetooth LE, planificación de CPU. Cada materia que curso termina en un proyecto, y cada proyecto sale con pruebas, documentación y una forma de ejecutarlo.",
+      email: "Escribime",
+      topologyTitle: "Proyectos",
+      topologyNote: "Ordenados como los nodos NUMA que dibuja mi monitor: un nodo por tipo de trabajo, un bloque por proyecto. Elegí un bloque para ver qué hace.",
+      uniTitle: "La facultad, año por año",
+      uniNote: "Ingeniería en Sistemas de Información en la Universidad Tecnológica Nacional, Facultad Regional Resistencia. Casi todos fueron trabajos en equipo, documentados en español.",
+      toolsTitle: "Herramientas",
+      eduTitle: "Formación y certificados",
+      foot: "Hecho a mano, sin frameworks. Publicado en GitHub Pages.",
+      source: "Código fuente",
+      node: "Nodo",
+      stack: "Hecho con",
+      projectsIn: (n) => (n === 1 ? "1 proyecto" : `${n} proyectos`),
+    },
+  },
+
+  nodes: [
+    {
+      id: "systems",
+      name: { en: "Systems and hardware", es: "Sistemas y hardware" },
+      projects: [
+        {
+          id: "numa",
+          title: "Monitor NUMA",
+          kind: { en: "Personal project, 2026", es: "Proyecto personal, 2026" },
+          text: {
+            en: "Live RAM and CPU per NUMA node for Windows and Linux, including the memory-only nodes that Task Manager hides. It answers a concrete question: is the NUMA option in my BIOS actually doing anything? History charts, topology, CSV recording and a Spanish and English interface.",
+            es: "RAM y CPU por nodo NUMA en vivo, para Windows y Linux, incluidos los nodos de solo memoria que el Administrador de tareas no muestra. Responde una pregunta concreta: ¿la opción NUMA de mi BIOS hace algo? Gráficos de historial, topología, grabación en CSV e interfaz en español e inglés.",
+          },
+          stack: ["Rust", "egui", "Win32", "Linux sysfs", "GitHub Actions"],
+          links: [
+            { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/numa-monitor" },
+            { en: "Download", es: "Descargar", url: "https://github.com/wolkowyski/numa-monitor/releases/latest" },
+          ],
+        },
+        {
+          id: "openrgb",
+          title: { en: "OpenRGB BLEDOM driver", es: "Driver BLEDOM para OpenRGB" },
+          kind: { en: "Open-source fork, 2026", es: "Fork de código abierto, 2026" },
+          text: {
+            en: "A native Bluetooth LE driver for ELK-BLEDOM LED strips inside OpenRGB, built on a reverse-engineered protocol: direct color, the strip's own effects with speed control, and automatic reconnection. It also fixes EVGA RTX 30 cards resetting their ARGB header to a single LED. Tested on real hardware.",
+            es: "Un driver Bluetooth LE nativo para tiras LED ELK-BLEDOM dentro de OpenRGB, sobre un protocolo obtenido por ingeniería inversa: color directo, los efectos propios de la tira con control de velocidad y reconexión automática. También corrige que las placas EVGA RTX 30 reinicien su header ARGB a un solo LED. Probado con hardware real.",
+          },
+          stack: ["C++", "Qt 6", "WinRT GATT"],
+          links: [
+            { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/OpenRGB_Custom" },
+            { en: "Windows build", es: "Versión para Windows", url: "https://github.com/wolkowyski/OpenRGB_Custom/releases/latest" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "backend",
+      name: { en: "Backend and data", es: "Backend y datos" },
+      projects: [
+        {
+          id: "idempotency",
+          title: { en: "Idempotency and concurrency", es: "Idempotencia y concurrencia" },
+          kind: { en: "Research demo, Desarrollo de Software, 2026", es: "Demo de investigación, Desarrollo de Software, 2026" },
+          text: {
+            en: "A booking API that accepts an Idempotency-Key header (IETF draft) and replays the original response on retries, and uses row locks in PostgreSQL so two clients can never book the same driver. Five cases run against the real database in CI, with a visual timeline of every request.",
+            es: "Una API de reservas que acepta el header Idempotency-Key (draft de la IETF) y repite la respuesta original ante reintentos, y que usa bloqueos de fila en PostgreSQL para que dos clientes nunca reserven al mismo conductor. Cinco casos corren contra la base real en CI, con una línea de tiempo visual de cada petición.",
+          },
+          stack: ["Java 21", "Spring Boot", "PostgreSQL", "Flyway", "Docker Compose"],
+          links: [
+            { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/demo-idempotencia-concurrencia" },
+            { en: "Terminal version in Python", es: "Versión por terminal en Python", url: "https://github.com/wolkowyski/tp-investigacion-grupo2-ds" },
+          ],
+        },
+        {
+          id: "competitor",
+          title: "CompetitorWatch API",
+          kind: { en: "FlyRank capstone, 2026", es: "Proyecto final de FlyRank, 2026" },
+          text: {
+            en: "Ingests a competitor's catalog page by page, normalizes prices and stock, caches the raw pages and upserts everything into SQLite, so the catalog can be filtered instead of checked by hand. Signed, expiring JWTs protect the write routes.",
+            es: "Ingiere el catálogo de un competidor página por página, normaliza precios y stock, guarda las páginas en caché y hace upsert de todo en SQLite, para filtrar el catálogo en vez de revisarlo a mano. Las rutas que modifican datos están protegidas con JWT firmados y con vencimiento.",
+          },
+          stack: ["Python", "FastAPI", "SQLite", "PyJWT", "pytest"],
+          links: [
+            { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/competitor-watch-api" },
+          ],
+        },
+        {
+          id: "inventario",
+          title: "Inventario Electromisiones",
+          kind: { en: "Desktop tool, 2026", es: "Herramienta de escritorio, 2026" },
+          text: {
+            en: "Extracts a full PrestaShop catalog with concurrent requests, compares it with the previous run to report new, removed and renamed products, and exports a searchable PDF and a CSV ready for Excel.",
+            es: "Extrae el catálogo completo de una tienda PrestaShop con peticiones concurrentes, lo compara con la corrida anterior para informar altas, bajas y cambios, y exporta un PDF con búsqueda y un CSV listo para Excel.",
+          },
+          stack: ["Python", "Tkinter", "BeautifulSoup", "fpdf2"],
+          links: [
+            { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/inventario-electromisiones" },
+            { en: "Download", es: "Descargar", url: "https://github.com/wolkowyski/inventario-electromisiones/releases/latest" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "university",
+      name: { en: "University", es: "Facultad" },
+      projects: [
+        {
+          id: "kernelflow",
+          title: "KernelFlow",
+          kind: { en: "Sistemas Operativos, 2026, team of 7", es: "Sistemas Operativos, 2026, equipo de 7" },
+          text: {
+            en: "Simulates variable-partition memory with Best-Fit and preemptive shortest-remaining-time scheduling, step by step. A second simulator, written separately, checks it instant by instant over 800 random batches.",
+            es: "Simula memoria con particiones variables y Best-Fit, y planificación SRTF apropiativa, paso a paso. Un segundo simulador, escrito aparte, lo verifica instante por instante en 800 lotes al azar.",
+          },
+          stack: ["Python", "unittest", "PyInstaller"],
+          links: [
+            { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/KernelFlow-SO-Grupo15" },
+            { en: "Download", es: "Descargar", url: "https://github.com/wolkowyski/KernelFlow-SO-Grupo15/releases/latest" },
+          ],
+        },
+        {
+          id: "ssl",
+          title: { en: "JSON lexer and parser", es: "Lexer y parser de JSON" },
+          kind: { en: "Sintaxis y Semántica de los Lenguajes, 2025, team lead", es: "Sintaxis y Semántica de los Lenguajes, 2025, líder del grupo" },
+          text: {
+            en: "Tokenizes a JSON format for work teams, validates its grammar with an LALR parser and its meaning against a schema, and translates it to HTML, all from a desktop interface.",
+            es: "Tokeniza un formato JSON de equipos de trabajo, valida su gramática con un parser LALR y su significado contra un esquema, y lo traduce a HTML, todo desde una interfaz de escritorio.",
+          },
+          stack: ["Python", "PLY", "Tkinter"],
+          links: [
+            { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/TPI-SSL-2025" },
+          ],
+        },
+        {
+          id: "conquista",
+          title: "La Conquista",
+          kind: { en: "Paradigmas de Programación, 2024, team of 4", es: "Paradigmas de Programación, 2024, equipo de 4" },
+          text: {
+            en: "A turn-based trivia game where 16 players win territory through timed question duels, modelled with objects in Pharo and played through a Morphic menu.",
+            es: "Un juego de trivia por turnos donde 16 jugadores ganan territorio en duelos de preguntas con reloj, modelado con objetos en Pharo y jugado desde un menú Morphic.",
+          },
+          stack: ["Pharo", "Smalltalk", "Morphic"],
+          links: [
+            { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/la-conquista-pharo" },
+            { en: "Windows build", es: "Versión para Windows", url: "https://github.com/wolkowyski/la-conquista-pharo/releases/latest" },
+          ],
+        },
+        {
+          id: "listas",
+          title: { en: "Linked lists, step by step", es: "Listas enlazadas, paso a paso" },
+          kind: { en: "Study tool for Algoritmos y Estructuras de Datos", es: "Herramienta de estudio para Algoritmos y Estructuras de Datos" },
+          text: {
+            en: "Runs insertion and deletion on singly, doubly and circular linked lists one line of pseudocode at a time, animating every node and pointer. Written in the course's own notation, for first-year students.",
+            es: "Ejecuta inserción y eliminación en listas simples, dobles y circulares de a una línea de pseudocódigo, animando cada nodo y cada puntero. Usa la notación de la cátedra, pensado para primer año.",
+          },
+          stack: ["JavaScript", "SVG", "Node test scripts"],
+          links: [
+            { en: "Try it", es: "Probarlo", url: "https://wolkowyski.github.io/listas-enlazadas-paso-a-paso/" },
+            { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/listas-enlazadas-paso-a-paso" },
+          ],
+        },
+        {
+          id: "aed",
+          title: { en: "Algorithms course archive", es: "Archivo de Algoritmos" },
+          kind: { en: "Algoritmos y Estructuras de Datos, 2023–2026", es: "Algoritmos y Estructuras de Datos, 2023–2026" },
+          text: {
+            en: "The full exercise guide solved, exams, finals and labs in Pascal and C, reviewed and commented: 391 files of pseudocode, with the C and Pascal programs compiled in CI.",
+            es: "La guía de trabajos prácticos resuelta completa, parciales, finales y laboratorios en Pascal y C, revisados y comentados: 391 archivos de pseudocódigo, con los programas en C y Pascal compilados en CI.",
+          },
+          stack: ["Pseudocode", "Pascal", "C"],
+          links: [
+            { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/algoritmos-y-estructuras-de-datos" },
+          ],
+        },
+      ],
+    },
+  ],
+
+  years: [
+    {
+      year: "2026",
+      items: [
+        { course: "Desarrollo de Software", project: "Idempotency and concurrency demo, and the course's team project", es: "Demo de idempotencia y concurrencia, y el TPI del curso", url: "https://github.com/wolkowyski/demo-idempotencia-concurrencia" },
+        { course: "Sistemas Operativos", project: "KernelFlow, a memory and CPU scheduling simulator", es: "KernelFlow, simulador de memoria y planificación de CPU", url: "https://github.com/wolkowyski/KernelFlow-SO-Grupo15" },
+      ],
+    },
+    {
+      year: "2025",
+      items: [
+        { course: "Sintaxis y Semántica de los Lenguajes", project: "Lexer, LALR parser and HTML translator for JSON", es: "Lexer, parser LALR y traductor a HTML para JSON", url: "https://github.com/wolkowyski/TPI-SSL-2025" },
+      ],
+    },
+    {
+      year: "2024",
+      items: [
+        { course: "Paradigmas de Programación", project: "La Conquista, a trivia game in Pharo", es: "La Conquista, juego de trivia en Pharo", url: "https://github.com/wolkowyski/la-conquista-pharo" },
+      ],
+    },
+    {
+      year: "2023",
+      items: [
+        { course: "Algoritmos y Estructuras de Datos", project: "Course archive and a linked-list visualizer", es: "Archivo de la materia y un visualizador de listas", url: "https://github.com/wolkowyski/algoritmos-y-estructuras-de-datos" },
+      ],
+    },
+  ],
+
+  tools: [
+    { term: { en: "Languages", es: "Lenguajes" }, value: { en: "Python, Java, Rust, C++, C, SQL, JavaScript, Bash. At university, also Pascal and Smalltalk.", es: "Python, Java, Rust, C++, C, SQL, JavaScript, Bash. En la facultad, también Pascal y Smalltalk." } },
+    { term: { en: "Backend", es: "Backend" }, value: { en: "FastAPI, Django, Spring Boot, REST, JWT, Pydantic, Flyway", es: "FastAPI, Django, Spring Boot, REST, JWT, Pydantic, Flyway" } },
+    { term: { en: "Data", es: "Datos" }, value: { en: "PostgreSQL, SQLite, MySQL, relational modeling, locking and isolation levels", es: "PostgreSQL, SQLite, MySQL, modelado relacional, bloqueos y niveles de aislamiento" } },
+    { term: { en: "Systems and desktop", es: "Sistemas y escritorio" }, value: { en: "Rust with egui, Qt 6, Tkinter, Bluetooth LE through WinRT, Win32 and Linux sysfs", es: "Rust con egui, Qt 6, Tkinter, Bluetooth LE con WinRT, Win32 y sysfs de Linux" } },
+    { term: { en: "Testing and delivery", es: "Pruebas y entrega" }, value: { en: "pytest, unittest, integration scripts, GitHub Actions, Docker Compose, PyInstaller", es: "pytest, unittest, scripts de integración, GitHub Actions, Docker Compose, PyInstaller" } },
+    { term: { en: "Applied AI", es: "IA aplicada" }, value: { en: "MCP (Model Context Protocol), RAG, token and context-window optimization", es: "MCP (Model Context Protocol), RAG, optimización de tokens y ventana de contexto" } },
+  ],
+
+  education: [
+    { what: { en: "Information Systems Engineering, 3rd year, Beca Manuel Belgrano", es: "Ingeniería en Sistemas de Información, 3er año, Beca Manuel Belgrano" }, where: "UTN, Facultad Regional Resistencia", when: "2024–" },
+    { what: { en: "Backend AI Engineering and AI Fluency tracks, as an intern", es: "Trayectos Backend AI Engineering y AI Fluency, como pasante" }, where: "FlyRank AI", when: "2026" },
+    { what: { en: "Web Development: Python, Django, SQL, OOP and functional programming (200 h)", es: "Desarrollo Web: Python, Django, SQL, POO y programación funcional (200 h)" }, where: "Informatorio, Gobierno del Chaco", when: "2025" },
+    { what: { en: "Introduction to Programming: HTML, CSS, Git and GitHub (56 h)", es: "Introducción a la Programación: HTML, CSS, Git y GitHub (56 h)" }, where: "Informatorio, Gobierno del Chaco", when: "2025" },
+    { what: { en: "Yo puedo programar (16 h)", es: "Yo puedo programar (16 h)" }, where: "Junior Achievement Argentina and Microsoft", when: "2023" },
+  ],
+};

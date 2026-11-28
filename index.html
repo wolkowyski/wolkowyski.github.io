@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Braian Wolkowyski · Backend developer</title>
+  <meta name="description" content="Backend developer and Information Systems Engineering student at UTN FRRe. APIs, data pipelines, systems programming and applied AI.">
+  <meta property="og:title" content="Braian Wolkowyski · Backend developer">
+  <meta property="og:description" content="APIs, data pipelines, systems programming and applied AI. Resistencia, Chaco, Argentina.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wolkowyski.github.io/">
+  <meta name="theme-color" content="#E9EDEA">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="top">
+    <nav class="lang" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="es" aria-pressed="false">Español</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="intro" aria-labelledby="name">
+      <h1 id="name">Braian<br>Wolkowyski</h1>
+      <p class="role" data-i18n="role">Backend developer. Information Systems Engineering student at UTN FRRe, in Resistencia, Chaco, Argentina.</p>
+      <p class="lede" data-i18n="lede">I build REST APIs, ingestion pipelines and LLM workflows, and I like going down to the metal when a problem asks for it: NUMA topology, Bluetooth LE protocols, CPU scheduling. Every course I take turns into a project, and every project ships with tests, documentation and a way to run it.</p>
+      <ul class="contact">
+        <li><a href="https://github.com/wolkowyski">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/wolkowyski/">LinkedIn</a></li>
+        <li><a href="mailto:braianwolkowyski2005@gmail.com" data-i18n="email">Email me</a></li>
+      </ul>
+    </section>
+
+    <section class="topology" aria-labelledby="topology-title">
+      <div class="section-head">
+        <h2 id="topology-title" data-i18n="topologyTitle">Projects</h2>
+        <p data-i18n="topologyNote">Laid out like the NUMA nodes my monitor draws: one node per kind of work, one block per project. Pick a block to see what it does.</p>
+      </div>
+      <div class="nodes" id="nodes"></div>
+      <article class="detail" id="detail" aria-live="polite"></article>
+      <noscript><p><a href="https://github.com/wolkowyski?tab=repositories">See every project on GitHub</a>.</p></noscript>
+    </section>
+
+    <section class="university" aria-labelledby="uni-title">
+      <div class="section-head">
+        <h2 id="uni-title" data-i18n="uniTitle">University, year by year</h2>
+        <p data-i18n="uniNote">Information Systems Engineering at Universidad Tecnológica Nacional, Facultad Regional Resistencia. Most of these were team projects, documented in Spanish.</p>
+      </div>
+      <ol class="years" id="years"></ol>
+    </section>
+
+    <section class="toolbox" aria-labelledby="tools-title">
+      <h2 id="tools-title" data-i18n="toolsTitle">Toolbox</h2>
+      <dl id="tools"></dl>
+    </section>
+
+    <section class="education" aria-labelledby="edu-title">
+      <h2 id="edu-title" data-i18n="eduTitle">Education and certificates</h2>
+      <ul class="edu" id="edu"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p data-i18n="foot">Written by hand, no framework. Hosted on GitHub Pages.</p>
+    <p><a href="https://github.com/wolkowyski/wolkowyski.github.io" data-i18n="source">Source code</a></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
