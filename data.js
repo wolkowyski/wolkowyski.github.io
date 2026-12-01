@@ -140,6 +140,19 @@ window.SITE = {
           ],
         },
         {
+          id: "bdsql",
+          title: { en: "SQL and relational algebra", es: "SQL y álgebra relacional" },
+          kind: { en: "Bases de Datos, 2026, team of 6", es: "Bases de Datos, 2026, equipo de 6" },
+          text: {
+            en: "The course's 39 SQL exercises, each checked on SQLite and PostgreSQL against results worked out by hand, on sample data built so that a wrong query cannot pass by chance. The relational algebra solutions run on an evaluator written for the repo and must return the same rows as the SQL.",
+            es: "Los 39 ejercicios de SQL de la materia, cada uno comprobado en SQLite y PostgreSQL contra resultados calculados a mano, con datos de prueba armados para que una consulta mal hecha no pase por casualidad. Las soluciones de álgebra relacional corren en un evaluador propio y tienen que devolver las mismas filas que el SQL.",
+          },
+          stack: ["SQL", "PostgreSQL", "SQLite", "Python", "pytest"],
+          links: [
+            { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/bases-de-datos-sql" },
+          ],
+        },
+        {
           id: "vitales",
           title: "EcoSys Vitales",
           kind: { en: "Análisis de Sistemas de Información: requirements by a team of 5 in 2024, built in 2026", es: "Análisis de Sistemas de Información: requisitos de un equipo de 5 en 2024, implementado en 2026" },
@@ -229,6 +242,7 @@ window.SITE = {
       items: [
         { course: "Desarrollo de Software", project: "Idempotency and concurrency demo, and the course's team project", es: "Demo de idempotencia y concurrencia, y el TPI del curso", url: "https://github.com/wolkowyski/demo-idempotencia-concurrencia" },
         { course: "Sistemas Operativos", project: "KernelFlow, a memory and CPU scheduling simulator", es: "KernelFlow, simulador de memoria y planificación de CPU", url: "https://github.com/wolkowyski/KernelFlow-SO-Grupo15" },
+        { course: "Bases de Datos", project: "SQL and relational algebra exercises, tested on SQLite and PostgreSQL", es: "Ejercicios de SQL y álgebra relacional, probados en SQLite y PostgreSQL", url: "https://github.com/wolkowyski/bases-de-datos-sql" },
       ],
     },
     {
