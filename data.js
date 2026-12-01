@@ -246,6 +246,7 @@ window.SITE = {
         { course: "Sistemas Operativos", project: "KernelFlow, a memory and CPU scheduling simulator", es: "KernelFlow, simulador de memoria y planificación de CPU", url: "https://github.com/wolkowyski/KernelFlow-SO-Grupo15" },
         { course: "Bases de Datos", project: "SQL and relational algebra exercises, tested on SQLite and PostgreSQL", es: "Ejercicios de SQL y álgebra relacional, probados en SQLite y PostgreSQL", url: "https://github.com/wolkowyski/bases-de-datos-sql" },
         { course: "Diseño de Sistemas de Información", project: "SquatGym design (TPI 1 and 2): use cases, Realizar Pago, architecture, State pattern and report layouts, built into the app", es: "Diseño de SquatGym (TPI 1 y 2): casos de uso, Realizar Pago, arquitectura, patrón State y layouts de informes, implementados en la app", url: "https://github.com/wolkowyski/squatgym-manager/tree/main/docs/diseno-2026" },
+        { course: "Diseño de Sistemas de Información", project: "Class practice diagrams: Warnier, class, sequence and state diagrams, use case realization and patterns", es: "Diagramas de las prácticas: Warnier, clases, secuencia, estados, realización de casos de uso y patrones", url: "https://github.com/wolkowyski/diseno-de-sistemas-2026" },
         { course: "Diseño de Sistemas de Información", project: "SquatGym clickable prototype in HTML, CSS and JavaScript, team of 6", es: "Prototipo navegable de SquatGym en HTML, CSS y JavaScript, equipo de 6", url: "https://github.com/wolkowyski/SquatGym" },
       ],
     },
