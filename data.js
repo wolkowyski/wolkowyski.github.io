@@ -168,7 +168,7 @@ window.SITE = {
         {
           id: "ssl",
           title: { en: "JSON lexer and parser", es: "Lexer y parser de JSON" },
-          kind: { en: "Sintaxis y Semántica de los Lenguajes, 2025, team lead", es: "Sintaxis y Semántica de los Lenguajes, 2025, líder del grupo" },
+          kind: { en: "Sintaxis y Semántica de los Lenguajes, 2025, team of 4", es: "Sintaxis y Semántica de los Lenguajes, 2025, equipo de 4" },
           text: {
             en: "Tokenizes a JSON format for work teams, validates its grammar with an LALR parser and its meaning against a schema, and translates it to HTML, all from a desktop interface.",
             es: "Tokeniza un formato JSON de equipos de trabajo, valida su gramática con un parser LALR y su significado contra un esquema, y lo traduce a HTML, todo desde una interfaz de escritorio.",
