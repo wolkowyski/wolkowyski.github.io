@@ -168,14 +168,16 @@ window.SITE = {
         {
           id: "squatgym",
           title: "SquatGym Manager",
-          kind: { en: "Análisis de Sistemas de Información: requirements by a team of 4 in 2025, built in 2026", es: "Análisis de Sistemas de Información: requisitos de un equipo de 4 en 2025, implementado en 2026" },
+          kind: { en: "Análisis de Sistemas de Información (2025, team of 4) and Diseño de Sistemas de Información (2026, team of 6), built in 2026", es: "Análisis de Sistemas de Información (2025, equipo de 4) y Diseño de Sistemas de Información (2026, equipo de 6), implementado en 2026" },
           text: {
-            en: "A gym with two branches, from the requirements document to running code: members, fees, entry control that blocks overdue members, classes, the kiosk and the gym machines. A traceability matrix links each of the 83 requirements to the code and the test that covers it.",
-            es: "Un gimnasio con dos sucursales, del documento de requisitos al código funcionando: socios, cuotas, control de ingreso que bloquea a quien debe, clases, kiosco y máquinas. Una matriz de trazabilidad une cada uno de los 83 requisitos con el código y la prueba que lo cubre.",
+            en: "A gym with two branches, from the requirements document to running code: members, fees, entry control that blocks overdue members, classes, the kiosk and the gym machines. A traceability matrix links each of the 83 requirements to the code and the test that covers it. The member portal follows our 2026 design: the Realizar Pago use case with a simulated payment provider, and the account modeled with the State pattern.",
+            es: "Un gimnasio con dos sucursales, del documento de requisitos al código funcionando: socios, cuotas, control de ingreso que bloquea a quien debe, clases, kiosco y máquinas. Una matriz de trazabilidad une cada uno de los 83 requisitos con el código y la prueba que lo cubre. El portal del socio sigue nuestro diseño de 2026: el caso de uso Realizar Pago con una entidad financiera simulada y la cuenta modelada con el patrón State.",
           },
           stack: ["Python", "FastAPI", "PostgreSQL", "React", "Docker"],
           links: [
             { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/squatgym-manager" },
+            { en: "2026 design", es: "Diseño 2026", url: "https://github.com/wolkowyski/squatgym-manager/tree/main/docs/diseno-2026" },
+            { en: "Prototype", es: "Prototipo", url: "https://github.com/wolkowyski/SquatGym" },
           ],
         },
         {
@@ -243,6 +245,8 @@ window.SITE = {
         { course: "Desarrollo de Software", project: "Idempotency and concurrency demo, and the course's team project", es: "Demo de idempotencia y concurrencia, y el TPI del curso", url: "https://github.com/wolkowyski/demo-idempotencia-concurrencia" },
         { course: "Sistemas Operativos", project: "KernelFlow, a memory and CPU scheduling simulator", es: "KernelFlow, simulador de memoria y planificación de CPU", url: "https://github.com/wolkowyski/KernelFlow-SO-Grupo15" },
         { course: "Bases de Datos", project: "SQL and relational algebra exercises, tested on SQLite and PostgreSQL", es: "Ejercicios de SQL y álgebra relacional, probados en SQLite y PostgreSQL", url: "https://github.com/wolkowyski/bases-de-datos-sql" },
+        { course: "Diseño de Sistemas de Información", project: "SquatGym design: the Realizar Pago use case, architecture and the State pattern, built into the app", es: "Diseño de SquatGym: el caso de uso Realizar Pago, la arquitectura y el patrón State, implementados en la app", url: "https://github.com/wolkowyski/squatgym-manager/tree/main/docs/diseno-2026" },
+        { course: "Diseño de Sistemas de Información", project: "SquatGym clickable prototype in HTML, CSS and JavaScript, team of 6", es: "Prototipo navegable de SquatGym en HTML, CSS y JavaScript, equipo de 6", url: "https://github.com/wolkowyski/SquatGym" },
       ],
     },
     {
