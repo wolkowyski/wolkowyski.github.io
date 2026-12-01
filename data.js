@@ -140,6 +140,32 @@ window.SITE = {
           ],
         },
         {
+          id: "vitales",
+          title: "EcoSys Vitales",
+          kind: { en: "Análisis de Sistemas de Información: requirements by a team of 5 in 2024, built in 2026", es: "Análisis de Sistemas de Información: requisitos de un equipo de 5 en 2024, implementado en 2026" },
+          text: {
+            en: "The requirements specification our team wrote for a nursing home, turned into a working system: versioned medical records that need a second approval, kitchen menus by diet, stock with low-stock alerts, orders, fees and reports, with roles and two-factor login. 33 integration tests run against a real PostgreSQL, one of them hitting the stock from 20 threads at once.",
+            es: "La especificación de requisitos que escribimos en equipo para una residencia geriátrica, convertida en un sistema que funciona: fichas médicas versionadas que necesitan una segunda aprobación, menús por dieta, stock con alertas, pedidos, cuotas e informes, con roles y segundo factor de ingreso. 33 pruebas de integración corren contra un PostgreSQL real, una de ellas con 20 hilos consumiendo stock a la vez.",
+          },
+          stack: ["Java 21", "Spring Boot", "PostgreSQL", "React", "Testcontainers"],
+          links: [
+            { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/ecosys-vitales" },
+          ],
+        },
+        {
+          id: "squatgym",
+          title: "SquatGym Manager",
+          kind: { en: "Análisis de Sistemas de Información: requirements by a team of 4 in 2025, built in 2026", es: "Análisis de Sistemas de Información: requisitos de un equipo de 4 en 2025, implementado en 2026" },
+          text: {
+            en: "A gym with two branches, from the requirements document to running code: members, fees, entry control that blocks overdue members, classes, the kiosk and the gym machines. A traceability matrix links each of the 83 requirements to the code and the test that covers it.",
+            es: "Un gimnasio con dos sucursales, del documento de requisitos al código funcionando: socios, cuotas, control de ingreso que bloquea a quien debe, clases, kiosco y máquinas. Una matriz de trazabilidad une cada uno de los 83 requisitos con el código y la prueba que lo cubre.",
+          },
+          stack: ["Python", "FastAPI", "PostgreSQL", "React", "Docker"],
+          links: [
+            { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/squatgym-manager" },
+          ],
+        },
+        {
           id: "ssl",
           title: { en: "JSON lexer and parser", es: "Lexer y parser de JSON" },
           kind: { en: "Sintaxis y Semántica de los Lenguajes, 2025, team lead", es: "Sintaxis y Semántica de los Lenguajes, 2025, líder del grupo" },
@@ -209,18 +235,28 @@ window.SITE = {
       year: "2025",
       items: [
         { course: "Sintaxis y Semántica de los Lenguajes", project: "Lexer, LALR parser and HTML translator for JSON", es: "Lexer, parser LALR y traductor a HTML para JSON", url: "https://github.com/wolkowyski/TPI-SSL-2025" },
+        { course: "Análisis de Sistemas de Información", project: "SquatGym, requirements for a gym, later built as a web app", es: "SquatGym, requisitos de un gimnasio, después implementado como app web", url: "https://github.com/wolkowyski/squatgym-manager" },
       ],
     },
     {
       year: "2024",
       items: [
         { course: "Paradigmas de Programación", project: "La Conquista, a trivia game in Pharo", es: "La Conquista, juego de trivia en Pharo", url: "https://github.com/wolkowyski/la-conquista-pharo" },
+        { course: "Paradigmas de Programación", project: "Functional and logic programming exercises in Haskell and Prolog", es: "Ejercicios de programación funcional y lógica en Haskell y Prolog", url: "https://github.com/wolkowyski/paradigmas-haskell-prolog" },
+        { course: "Sintaxis y Semántica de los Lenguajes", project: "JSON interpreter with PLY that translates to HTML", es: "Intérprete JSON con PLY que traduce a HTML", url: "https://github.com/wolkowyski/TPI-SSL-2024" },
+        { course: "Análisis de Sistemas de Información", project: "EcoSys Vitales, requirements for a nursing home, later built as a web app", es: "EcoSys Vitales, requisitos de una residencia geriátrica, después implementado como app web", url: "https://github.com/wolkowyski/ecosys-vitales" },
       ],
     },
     {
       year: "2023",
       items: [
         { course: "Algoritmos y Estructuras de Datos", project: "Course archive and a linked-list visualizer", es: "Archivo de la materia y un visualizador de listas", url: "https://github.com/wolkowyski/algoritmos-y-estructuras-de-datos" },
+      ],
+    },
+    {
+      year: "2022",
+      items: [
+        { course: "Seminario de Ingreso", project: "First algorithms in PSeInt, with flowcharts and desk checks", es: "Primeros algoritmos en PSeInt, con diagramas de flujo y pruebas de escritorio", url: "https://github.com/wolkowyski/seminario-ingreso-2022" },
       ],
     },
   ],
