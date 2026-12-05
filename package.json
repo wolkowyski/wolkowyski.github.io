@@ -1,0 +1,17 @@
+{
+  "name": "wolkowyski.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio page of Braian Wolkowyski, in English and Spanish",
+  "author": "Braian Wolkowyski",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/site.test.js"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -205,9 +205,11 @@ h2 {
 }
 
 /* A node is a strip of memory; each project is a partition in it.
-   Nodes hold different numbers of partitions, so strips differ in length. */
+   Nodes hold different numbers of partitions, so strips differ in length.
+   A node with more partitions than fit in a row continues on the next one. */
 .node-track {
   display: flex;
+  flex-wrap: wrap;
   gap: 3px;
   padding: 3px;
   background: var(--paper-deep);
