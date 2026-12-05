@@ -12,8 +12,18 @@
   let lang = pickLanguage();
   let selected = site.nodes[0].projects[0].id;
 
+  // localStorage throws when the browser blocks storage (some privacy settings and
+  // embedded views); the page must still work, it just won't remember the language.
+  function loadLanguage() {
+    try { return localStorage.getItem(STORAGE_KEY); } catch { return null; }
+  }
+
+  function saveLanguage(value) {
+    try { localStorage.setItem(STORAGE_KEY, value); } catch { /* not remembered */ }
+  }
+
   function pickLanguage() {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = loadLanguage();
     if (saved === "en" || saved === "es") return saved;
     return (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en";
   }
@@ -134,7 +144,9 @@
         el("li", {}, [
           el("span", { class: "edu-when", text: entry.when }),
           el("span", { class: "edu-what", text: entry.what[lang] }),
-          el("span", { class: "edu-where", text: entry.where }),
+          el("span", { class: "edu-where" }, entry.url
+            ? [entry.where, " · ", el("a", { href: entry.url, text: site.ui[lang].verify })]
+            : [entry.where]),
         ])
       )
     );
@@ -166,7 +178,7 @@
     const button = event.target.closest("button[data-lang]");
     if (!button || button.dataset.lang === lang) return;
     lang = button.dataset.lang;
-    localStorage.setItem(STORAGE_KEY, lang);
+    saveLanguage(lang);
     nodesEl.classList.add("is-rendered"); // the allocation animation plays only on first load
     renderAll();
   });
