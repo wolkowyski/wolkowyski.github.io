@@ -60,7 +60,7 @@ GitHub Actions runs them on every push and pull request, and also checks every l
 ## Limits
 
 - **Without JavaScript the page is almost empty:** only the intro, the section titles and a link to my GitHub repositories. All the content lives in `data.js`.
-- **LinkedIn is not link-checked:** it answers every automated client with an error, so that link is checked by hand.
+- **Two sites are not link-checked in CI:** LinkedIn answers every automated client with an error, and the Informatorio campus (two certificate links) does not answer GitHub's servers, although it does from Argentina. Those links are checked by hand.
 - **The numbers in the project texts (tests, exercises, requirements) are written by hand.** They match each repository's README as of December 2026; nothing updates them automatically.
 - **Fonts come from Google Fonts.** Without them the page falls back to the system font.
 

@@ -34,12 +34,13 @@ jobs:
         with:
           persist-credentials: false
       # Every link of the page: the repositories, releases and certificate pages in
-      # data.js, and the ones in index.html and the README. LinkedIn answers 999 to
-      # any client that is not a logged-in browser, so it is only checked by hand.
+      # data.js, and the ones in index.html and the README. Checked by hand instead:
+      # LinkedIn answers 999 to any client that is not a logged-in browser, and the
+      # Informatorio campus does not answer GitHub's runners (it does from Argentina).
       - uses: lycheeverse/lychee-action@v2.9.0
         with:
           args: >-
             --no-progress --max-retries 3 --timeout 30
-            --exclude "linkedin\.com" --exclude "^mailto:" --exclude "localhost"
+            --exclude "linkedin\.com" --exclude "campus-informatorio\.chaco\.gob\.ar" --exclude "^mailto:" --exclude "localhost"
             index.html data.js README.md
           fail: true
