@@ -13,6 +13,7 @@ window.SITE = {
       uniNote: "Information Systems Engineering at Universidad Tecnológica Nacional, Facultad Regional Resistencia. Most of these were team projects, documented in Spanish.",
       toolsTitle: "Toolbox",
       eduTitle: "Education and certificates",
+      verify: "verify",
       foot: "Written by hand, no framework. Hosted on GitHub Pages.",
       source: "Source code",
       node: "Node",
@@ -31,6 +32,7 @@ window.SITE = {
       uniNote: "Ingeniería en Sistemas de Información en la Universidad Tecnológica Nacional, Facultad Regional Resistencia. Casi todos fueron trabajos en equipo, documentados en español.",
       toolsTitle: "Herramientas",
       eduTitle: "Formación y certificados",
+      verify: "verificar",
       foot: "Hecho a mano, sin frameworks. Publicado en GitHub Pages.",
       source: "Código fuente",
       node: "Nodo",
@@ -157,10 +159,10 @@ window.SITE = {
           title: "EcoSys Vitales",
           kind: { en: "Análisis de Sistemas de Información: requirements by a team of 5 in 2024, built in 2026", es: "Análisis de Sistemas de Información: requisitos de un equipo de 5 en 2024, implementado en 2026" },
           text: {
-            en: "The requirements specification our team wrote for a nursing home, turned into a working system: versioned medical records that need a second approval, kitchen menus by diet, stock with low-stock alerts, orders, fees and reports, with roles and two-factor login. 33 integration tests run against a real PostgreSQL, one of them hitting the stock from 20 threads at once.",
-            es: "La especificación de requisitos que escribimos en equipo para una residencia geriátrica, convertida en un sistema que funciona: fichas médicas versionadas que necesitan una segunda aprobación, menús por dieta, stock con alertas, pedidos, cuotas e informes, con roles y segundo factor de ingreso. 33 pruebas de integración corren contra un PostgreSQL real, una de ellas con 20 hilos consumiendo stock a la vez.",
+            en: "The requirements specification our team wrote for a nursing home, turned into a working system: versioned medical records that need a second approval, kitchen menus by diet, stock with low-stock alerts, orders, fees and reports, with roles and two-factor login. 36 integration tests run against a real PostgreSQL, one of them hitting the stock from 20 threads at once.",
+            es: "La especificación de requisitos que escribimos en equipo para una residencia geriátrica, convertida en un sistema que funciona: fichas médicas versionadas que necesitan una segunda aprobación, menús por dieta, stock con alertas, pedidos, cuotas e informes, con roles y segundo factor de ingreso. 36 pruebas de integración corren contra un PostgreSQL real, una de ellas con 20 hilos consumiendo stock a la vez.",
           },
-          stack: ["Java 21", "Spring Boot", "PostgreSQL", "React", "Testcontainers"],
+          stack: ["Java 25", "Spring Boot", "PostgreSQL", "React", "Testcontainers"],
           links: [
             { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/ecosys-vitales" },
           ],
@@ -290,10 +292,12 @@ window.SITE = {
   ],
 
   education: [
-    { what: { en: "Information Systems Engineering, 3rd year, Beca Manuel Belgrano", es: "Ingeniería en Sistemas de Información, 3er año, Beca Manuel Belgrano" }, where: "UTN, Facultad Regional Resistencia", when: "2024–" },
-    { what: { en: "Backend AI Engineering and AI Fluency tracks, as an intern", es: "Trayectos Backend AI Engineering y AI Fluency, como pasante" }, where: "FlyRank AI", when: "2026" },
-    { what: { en: "Web Development: Python, Django, SQL, OOP and functional programming (200 h)", es: "Desarrollo Web: Python, Django, SQL, POO y programación funcional (200 h)" }, where: "Informatorio, Gobierno del Chaco", when: "2025" },
-    { what: { en: "Introduction to Programming: HTML, CSS, Git and GitHub (56 h)", es: "Introducción a la Programación: HTML, CSS, Git y GitHub (56 h)" }, where: "Informatorio, Gobierno del Chaco", when: "2025" },
-    { what: { en: "Yo puedo programar (16 h)", es: "Yo puedo programar (16 h)" }, where: "Junior Achievement Argentina and Microsoft", when: "2023" },
+    { what: { en: "Information Systems Engineering, 4th year, Beca Manuel Belgrano", es: "Ingeniería en Sistemas de Información, 4.º año, Beca Manuel Belgrano" }, where: "UTN, Facultad Regional Resistencia", when: "2023–" },
+    { what: { en: "Backend AI Engineering track, as an intern", es: "Trayecto Backend AI Engineering, como pasante" }, where: "FlyRank AI", when: "2026", url: "https://internship.flyrank.ai/verify/FR-D11-17E5A-519AB?first_name=Braian" },
+    { what: { en: "AI Fluency track, as an intern", es: "Trayecto AI Fluency, como pasante" }, where: "FlyRank AI", when: "2026", url: "https://internship.flyrank.ai/verify/FR-D11-C2310-32E8F?first_name=Braian" },
+    { what: { en: "Generative AI Foundations (12 h)", es: "Generative AI Foundations (12 h)" }, where: "AWS Academy", when: "2026", url: "https://www.credly.com/badges/45460ab6-fbf3-4e7f-88d4-d617ce499073" },
+    { what: { en: "Web Development: Python, Django, SQL, OOP and functional programming (200 h)", es: "Desarrollo Web: Python, Django, SQL, POO y programación funcional (200 h)" }, where: "Informatorio, Gobierno del Chaco", when: "2025", url: "https://campus-informatorio.chaco.gob.ar/mod/customcert/verify_certificate.php?code=8t2eyH3d4r&qrcode=1" },
+    { what: { en: "Introduction to Programming: HTML, CSS, Git and GitHub (56 h)", es: "Introducción a la Programación: HTML, CSS, Git y GitHub (56 h)" }, where: "Informatorio, Gobierno del Chaco", when: "2025", url: "https://campus-informatorio.chaco.gob.ar/mod/customcert/verify_certificate.php?code=xCQI2jhhQb&qrcode=1" },
+    { what: { en: "Yo puedo programar (16 h)", es: "Yo puedo programar (16 h)" }, where: "Junior Achievement Argentina · Microsoft", when: "2023" },
   ],
 };
