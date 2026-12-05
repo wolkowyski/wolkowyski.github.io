@@ -1,27 +1,68 @@
 # wolkowyski.github.io
 
+[![CI](https://github.com/wolkowyski/wolkowyski.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/wolkowyski/wolkowyski.github.io/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 My portfolio page: **[wolkowyski.github.io](https://wolkowyski.github.io/)**, in English and Spanish.
 
 The projects are laid out like the NUMA nodes that [Monitor NUMA](https://github.com/wolkowyski/numa-monitor) draws: one node per kind of work, one block per project. Pick a block to see what it does.
 
+![The projects section: three nodes (systems and hardware, backend and data, university) with one block per project, and the detail of the selected one](docs/projects.png)
+
 ## How it is built
 
-Plain HTML, CSS and JavaScript, with no framework and no build step.
+Plain HTML, CSS and JavaScript, with no framework and no build step. GitHub Pages serves the `main` branch as it is.
+
+```mermaid
+flowchart LR
+    D["data.js<br/>all the text, in English and Spanish"] --> A["app.js<br/>renders nodes, detail,<br/>years and certificates"]
+    I["index.html<br/>page structure"] --> A
+    A --> P(["the page"])
+    L{"language"} -->|"saved choice,<br/>else the browser's"| A
+    T["test/site.test.js<br/>Chromium with Playwright"] -.->|"checks"| P
+```
 
 | File | What it has |
 |---|---|
-| `index.html` | Page structure |
+| `index.html` | Page structure and the tags for link previews (`og.png`) |
 | `data.js` | All the content, in English and Spanish |
 | `app.js` | Renders the content, the project selector and the language switch |
 | `styles.css` | Styles: palette, type and layout |
 
-To change a project or add one, edit `data.js`. To run it locally:
+To change a project or add one, edit `data.js`. To run it locally, open `index.html`, or serve the folder:
 
 ```bash
 python -m http.server 8000
 ```
 
 and open <http://localhost:8000>.
+
+## Tests
+
+[`test/site.test.js`](test/site.test.js) opens the page in Chromium and checks, among other things, that:
+
+- every project, year, tool and certificate in `data.js` is drawn, with its text in both languages;
+- clicking each block shows that project and its links;
+- the language follows the browser, can be switched and is remembered;
+- the page still works when the browser blocks `localStorage`;
+- nothing scrolls sideways, from 375 px to 1600 px wide, and there are no JavaScript errors.
+
+```bash
+npm ci
+npx playwright install chromium
+npm test
+```
+
+(`CHANNEL=chrome npm test` uses an installed Google Chrome instead of downloading Chromium.)
+
+GitHub Actions runs them on every push and pull request, and also checks every link of the page (repositories, releases, certificate verification pages) with [lychee](https://github.com/lycheeverse/lychee), on every push and every Monday.
+
+## Limits
+
+- **Without JavaScript the page is almost empty:** only the intro, the section titles and a link to my GitHub repositories. All the content lives in `data.js`.
+- **LinkedIn is not link-checked:** it answers every automated client with an error, so that link is checked by hand.
+- **The numbers in the project texts (tests, exercises, requirements) are written by hand.** They match each repository's README as of December 2026; nothing updates them automatically.
+- **Fonts come from Google Fonts.** Without them the page falls back to the system font.
 
 ## License
 
