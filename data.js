@@ -91,7 +91,7 @@ window.SITE = {
           stack: ["Java 21", "Spring Boot", "PostgreSQL", "Flyway", "Docker Compose"],
           links: [
             { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/demo-idempotencia-concurrencia" },
-            { en: "Terminal version in Python", es: "Versión por terminal en Python", url: "https://github.com/wolkowyski/tp-investigacion-grupo2-ds" },
+            { en: "Python version: terminal and HTTP API", es: "Versión en Python: terminal y API HTTP", url: "https://github.com/wolkowyski/tp-investigacion-grupo2-ds" },
           ],
         },
         {
