@@ -22,10 +22,14 @@ window.SITE = {
       stack: "Built with",
       projectsIn: (n) => (n === 1 ? "1 project" : `${n} projects`),
       academyTitle: "Anthropic Academy",
-      academyNote: "20 courses from Anthropic's education program, completed in July 2026 during the FlyRank internship. Each certificate links to its verification page on Skilljar, the platform where Anthropic issued it. Where a certificate and its verification page name a course differently, this list uses the page's name.",
+      academyNote: "20 courses from Anthropic's education program, completed in July 2026 during the FlyRank internship. The four closest to backend work come first, and the rest are in the list below. Each certificate links to its verification page on Skilljar, the platform where Anthropic issued it, and uses that page's name for the course.",
+      academyFeatured: "Closest to backend work",
+      academyRest: (n) => `The other ${n} courses`,
       pdf: "PDF",
       coursesIn: (n) => (n === 1 ? "1 course" : `${n} courses`),
       certificateOf: (title) => `Certificate of completion: ${title}`,
+      expTitle: "Experience",
+      myPart: "My part",
     },
     es: {
       title: "Braian Wolkowyski · Desarrollador backend",
@@ -48,48 +52,56 @@ window.SITE = {
       stack: "Hecho con",
       projectsIn: (n) => (n === 1 ? "1 proyecto" : `${n} proyectos`),
       academyTitle: "Anthropic Academy",
-      academyNote: "20 cursos del programa educativo de Anthropic, completados en julio de 2026 durante la pasantía en FlyRank. Cada certificado enlaza a su página de verificación en Skilljar, la plataforma donde Anthropic lo emitió. Cuando el certificado y su página de verificación nombran distinto un curso, acá figura el nombre de la página.",
+      academyNote: "20 cursos del programa educativo de Anthropic, completados en julio de 2026 durante la pasantía en FlyRank. Primero van los cuatro más cercanos al backend, y el resto está en la lista de abajo. Cada certificado enlaza a su página de verificación en Skilljar, la plataforma donde Anthropic lo emitió, y lleva el nombre del curso que figura en esa página.",
+      academyFeatured: "Los más cercanos al backend",
+      academyRest: (n) => `Los otros ${n} cursos`,
       pdf: "PDF",
       coursesIn: (n) => (n === 1 ? "1 curso" : `${n} cursos`),
       certificateOf: (title) => `Certificado de finalización: ${title}`,
+      expTitle: "Experiencia",
+      myPart: "Mi parte",
     },
   },
 
-  nodes: [
+  // Same entries as the CV (cv/en.html and cv/es.html), newest first.
+  experience: [
     {
-      id: "systems",
-      name: { en: "Systems and hardware", es: "Sistemas y hardware" },
-      projects: [
-        {
-          id: "numa",
-          title: "Monitor NUMA",
-          kind: { en: "Personal project, 2026", es: "Proyecto personal, 2026" },
-          text: {
-            en: "Live RAM and CPU per NUMA node for Windows and Linux, including the memory-only nodes that Task Manager hides. It answers a concrete question: is the NUMA option in my BIOS actually doing anything? History charts, topology, CSV recording and a Spanish and English interface.",
-            es: "RAM y CPU por nodo NUMA en vivo, para Windows y Linux, incluidos los nodos de solo memoria que el Administrador de tareas no muestra. Responde una pregunta concreta: ¿la opción NUMA de mi BIOS hace algo? Gráficos de historial, topología, grabación en CSV e interfaz en español e inglés.",
-          },
-          stack: ["Rust", "egui", "Win32", "Linux sysfs", "GitHub Actions"],
-          links: [
-            { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/numa-monitor" },
-            { en: "Download", es: "Descargar", url: "https://github.com/wolkowyski/numa-monitor/releases/latest" },
-          ],
-        },
-        {
-          id: "openrgb",
-          title: { en: "OpenRGB BLEDOM driver", es: "Driver BLEDOM para OpenRGB" },
-          kind: { en: "Open-source fork, 2026", es: "Fork de código abierto, 2026" },
-          text: {
-            en: "A native Bluetooth LE driver for ELK-BLEDOM LED strips inside OpenRGB, built on a reverse-engineered protocol: direct color, the strip's own effects with speed control, and automatic reconnection. It also fixes EVGA RTX 30 cards resetting their ARGB header to a single LED. Tested on real hardware.",
-            es: "Un driver Bluetooth LE nativo para tiras LED ELK-BLEDOM dentro de OpenRGB, sobre un protocolo obtenido por ingeniería inversa: color directo, los efectos propios de la tira con control de velocidad y reconexión automática. También corrige que las placas EVGA RTX 30 reinicien su header ARGB a un solo LED. Probado con hardware real.",
-          },
-          stack: ["C++", "Qt 6", "WinRT GATT"],
-          links: [
-            { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/OpenRGB_Custom" },
-            { en: "Windows build", es: "Versión para Windows", url: "https://github.com/wolkowyski/OpenRGB_Custom/releases/latest" },
-          ],
-        },
+      role: { en: "Backend AI Engineering Intern", es: "Pasante de Backend AI Engineering" },
+      org: "FlyRank AI",
+      place: { en: "Remote", es: "Remoto" },
+      when: { en: "Jul 2026 – present", es: "jul. 2026 – actualidad" },
+      text: {
+        en: "Completed the Backend AI Engineering and AI Fluency tracks: backend services, data pipelines and LLM workflows. My capstone, CompetitorWatch API, ingests a competitor's catalog page by page, normalizes prices and stock, caches the raw pages and upserts the results, with signed, expiring tokens on the write routes.",
+        es: "Completé los trayectos Backend AI Engineering y AI Fluency: servicios backend, pipelines de datos y flujos con LLMs. Mi proyecto final, CompetitorWatch API, ingiere el catálogo de un competidor página por página, normaliza precios y stock, guarda las páginas en caché y hace upsert de los resultados, con tokens firmados y con vencimiento en las rutas que modifican datos.",
+      },
+      stack: ["Python", "FastAPI", "SQLite", "JWT"],
+      links: [
+        { en: "CompetitorWatch API", es: "CompetitorWatch API", url: "https://github.com/wolkowyski/competitor-watch-api" },
       ],
     },
+    {
+      role: { en: "IT Laboratory Assistant, part-time (5 h/week)", es: "Auxiliar de Laboratorio de Informática, medio tiempo (5 h/semana)" },
+      org: "UTN FRRe",
+      place: "Resistencia, Chaco",
+      when: { en: "Aug 2026 – present", es: "ago. 2026 – actualidad" },
+      text: {
+        en: "Keep the faculty's computer lab running: workstations, software installation and equipment for classes.",
+        es: "Mantengo funcionando el laboratorio de informática de la facultad: puestos, instalación de software y equipos para las clases.",
+      },
+    },
+    {
+      role: { en: "Operations and Administrative Assistant, part-time", es: "Asistente administrativo y de operaciones, medio tiempo" },
+      org: { en: "Family business", es: "Empresa familiar" },
+      place: "Juan José Castelli, Chaco",
+      when: { en: "Jan 2020 – present", es: "ene. 2020 – actualidad" },
+      text: {
+        en: "Handle day-to-day operations, client scheduling, billing records and inventory for a local service business.",
+        es: "Me ocupo de la operación diaria, la agenda de clientes, la facturación y el inventario de un negocio de servicios local.",
+      },
+    },
+  ],
+
+  nodes: [
     {
       id: "backend",
       name: { en: "Backend and data", es: "Backend y datos" },
@@ -101,6 +113,10 @@ window.SITE = {
           text: {
             en: "A booking API that accepts an Idempotency-Key header (IETF draft) and replays the original response on retries, and uses row locks in PostgreSQL so two clients can never book the same driver. Five cases run against the real database in CI, with a visual timeline of every request.",
             es: "Una API de reservas que acepta el header Idempotency-Key (draft de la IETF) y repite la respuesta original ante reintentos, y que usa bloqueos de fila en PostgreSQL para que dos clientes nunca reserven al mismo conductor. Cinco casos corren contra la base real en CI, con una línea de tiempo visual de cada petición.",
+          },
+          role: {
+            en: "I wrote this demo on my own for my team's research on idempotency and concurrency.",
+            es: "Escribí esta demo por mi cuenta para la investigación de mi grupo sobre idempotencia y concurrencia.",
           },
           stack: ["Java 21", "Spring Boot", "PostgreSQL", "Flyway", "Docker Compose"],
           links: [
@@ -138,6 +154,40 @@ window.SITE = {
       ],
     },
     {
+      id: "systems",
+      name: { en: "Systems and hardware", es: "Sistemas y hardware" },
+      projects: [
+        {
+          id: "numa",
+          title: "Monitor NUMA",
+          kind: { en: "Personal project, 2026", es: "Proyecto personal, 2026" },
+          text: {
+            en: "Live RAM and CPU per NUMA node for Windows and Linux, including the memory-only nodes that Task Manager hides. It answers a concrete question: is the NUMA option in my BIOS actually doing anything? History charts, topology, CSV recording and a Spanish and English interface.",
+            es: "RAM y CPU por nodo NUMA en vivo, para Windows y Linux, incluidos los nodos de solo memoria que el Administrador de tareas no muestra. Responde una pregunta concreta: ¿la opción NUMA de mi BIOS hace algo? Gráficos de historial, topología, grabación en CSV e interfaz en español e inglés.",
+          },
+          stack: ["Rust", "egui", "Win32", "Linux sysfs", "GitHub Actions"],
+          links: [
+            { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/numa-monitor" },
+            { en: "Download", es: "Descargar", url: "https://github.com/wolkowyski/numa-monitor/releases/latest" },
+          ],
+        },
+        {
+          id: "openrgb",
+          title: { en: "OpenRGB BLEDOM driver", es: "Driver BLEDOM para OpenRGB" },
+          kind: { en: "Open-source fork, 2026", es: "Fork de código abierto, 2026" },
+          text: {
+            en: "A native Bluetooth LE driver for ELK-BLEDOM LED strips inside OpenRGB, built on a reverse-engineered protocol: direct color, the strip's own effects with speed control, and automatic reconnection. It also fixes EVGA RTX 30 cards resetting their ARGB header to a single LED. Tested on real hardware.",
+            es: "Un driver Bluetooth LE nativo para tiras LED ELK-BLEDOM dentro de OpenRGB, sobre un protocolo obtenido por ingeniería inversa: color directo, los efectos propios de la tira con control de velocidad y reconexión automática. También corrige que las placas EVGA RTX 30 reinicien su header ARGB a un solo LED. Probado con hardware real.",
+          },
+          stack: ["C++", "Qt 6", "WinRT GATT"],
+          links: [
+            { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/OpenRGB_Custom" },
+            { en: "Windows build", es: "Versión para Windows", url: "https://github.com/wolkowyski/OpenRGB_Custom/releases/latest" },
+          ],
+        },
+      ],
+    },
+    {
       id: "university",
       name: { en: "University", es: "Facultad" },
       projects: [
@@ -148,6 +198,10 @@ window.SITE = {
           text: {
             en: "Simulates variable-partition memory with Best-Fit and preemptive shortest-remaining-time scheduling, step by step. A second simulator, written separately, checks it instant by instant over 800 random batches.",
             es: "Simula memoria con particiones variables y Best-Fit, y planificación SRTF apropiativa, paso a paso. Un segundo simulador, escrito aparte, lo verifica instante por instante en 800 lotes al azar.",
+          },
+          role: {
+            en: "I worked on the simulator, the second simulator that checks it, the interface and the release builds, and the report, together with the team.",
+            es: "Participé, junto con el equipo, en el simulador, el segundo simulador que lo verifica, la interfaz y los ejecutables, y el informe.",
           },
           stack: ["Python", "unittest", "PyInstaller"],
           links: [
@@ -163,6 +217,10 @@ window.SITE = {
             en: "The course's 39 SQL exercises, each checked on SQLite and PostgreSQL against results worked out by hand, on sample data built so that a wrong query cannot pass by chance. The relational algebra solutions run on an evaluator written for the repo and must return the same rows as the SQL.",
             es: "Los 39 ejercicios de SQL de la materia, cada uno comprobado en SQLite y PostgreSQL contra resultados calculados a mano, con datos de prueba armados para que una consulta mal hecha no pase por casualidad. Las soluciones de álgebra relacional corren en un evaluador propio y tienen que devolver las mismas filas que el SQL.",
           },
+          role: {
+            en: "I worked on the queries, the relational algebra evaluator and the test data together with the team. After the course I fixed five queries and put this repository together.",
+            es: "Participé, junto con el equipo, en las consultas, el evaluador de álgebra relacional y los datos de prueba. Después de la entrega corregí cinco consultas y armé este repositorio.",
+          },
           stack: ["SQL", "PostgreSQL", "SQLite", "Python", "pytest"],
           links: [
             { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/bases-de-datos-sql" },
@@ -176,6 +234,10 @@ window.SITE = {
             en: "The requirements specification our team wrote for a nursing home, turned into a working system: versioned medical records that need a second approval, kitchen menus by diet, stock with low-stock alerts, orders, fees and reports, with roles and two-factor login. Of its 36 tests, 30 are integration tests against a real PostgreSQL, one of them hitting the stock from 20 threads at once.",
             es: "La especificación de requisitos que escribimos en equipo para una residencia geriátrica, convertida en un sistema que funciona: fichas médicas versionadas que necesitan una segunda aprobación, menús por dieta, stock con alertas, pedidos, cuotas e informes, con roles y segundo factor de ingreso. De sus 36 pruebas, 30 son de integración contra un PostgreSQL real, una de ellas con 20 hilos consumiendo stock a la vez.",
           },
+          role: {
+            en: "The requirements were teamwork. I built the system on my own in 2026: backend, frontend, tests and Docker.",
+            es: "Los requisitos fueron en equipo. El sistema lo implementé solo en 2026: backend, frontend, pruebas y Docker.",
+          },
           stack: ["Java 25", "Spring Boot", "PostgreSQL", "React", "Testcontainers"],
           links: [
             { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/ecosys-vitales" },
@@ -188,6 +250,10 @@ window.SITE = {
           text: {
             en: "A gym with two branches, from the requirements document to running code: members, fees, entry control that blocks overdue members, classes, the kiosk and the gym machines. A traceability matrix follows each of the 83 requirements to the code and the test that covers it: 74 are built, 7 in part and 2 were left out of scope. In 2026 it gained what our design course specified: a member portal with every use case of the student (online payment with the State pattern, schedule, attendance, health declaration), the branch manager's restock orders and logbook, kiosk coupons, class planning and the report layouts.",
             es: "Un gimnasio con dos sucursales, del documento de requisitos al código funcionando: socios, cuotas, control de ingreso que bloquea a quien debe, clases, kiosco y máquinas. Una matriz de trazabilidad sigue cada uno de los 83 requisitos hasta el código y la prueba que lo cubre: 74 están implementados, 7 en parte y 2 quedaron fuera de alcance. En 2026 sumó lo que especificamos en Diseño de Sistemas: un portal del socio con todos los casos de uso del alumno (pago en línea con el patrón State, cronograma, asistencia, declaración de salud), pedidos de reposición y novedades del encargado, cupones en el kiosco, planificación de clases y los informes con sus layouts.",
+          },
+          role: {
+            en: "The requirements and the 2026 design were teamwork. I built the app on my own: backend, frontend, tests and deployment.",
+            es: "Los requisitos y el diseño de 2026 fueron en equipo. La app la implementé solo: backend, frontend, pruebas y despliegue.",
           },
           stack: ["Python", "FastAPI", "PostgreSQL", "React", "Docker"],
           links: [
@@ -204,6 +270,10 @@ window.SITE = {
             en: "Tokenizes a JSON format for work teams, validates its grammar with an LALR parser and its meaning against a schema, and translates it to HTML, all from a desktop interface.",
             es: "Tokeniza un formato JSON de equipos de trabajo, valida su gramática con un parser LALR y su significado contra un esquema, y lo traduce a HTML, todo desde una interfaz de escritorio.",
           },
+          role: {
+            en: "I worked on the lexer, the LALR grammar, the schema checks and the interface with its HTML output, together with the team.",
+            es: "Participé, junto con el equipo, en el lexer, la gramática LALR, la validación contra el esquema y la interfaz con su salida en HTML.",
+          },
           stack: ["Python", "PLY", "Tkinter"],
           links: [
             { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/TPI-SSL-2025" },
@@ -216,6 +286,10 @@ window.SITE = {
           text: {
             en: "A turn-based trivia game where 16 players win territory through timed question duels, modelled with objects in Pharo and played through a Morphic menu.",
             es: "Un juego de trivia por turnos donde 16 jugadores ganan territorio en duelos de preguntas con reloj, modelado con objetos en Pharo y jugado desde un menú Morphic.",
+          },
+          role: {
+            en: "I worked on the object model, the duels and turns, the Morphic interface and the Windows package, together with the team.",
+            es: "Participé, junto con el equipo, en el modelo de objetos, los duelos y turnos, la interfaz Morphic y el paquete para Windows.",
           },
           stack: ["Pharo", "Smalltalk", "Morphic"],
           links: [
@@ -312,10 +386,10 @@ window.SITE = {
       id: "api",
       name: { en: "Building on the Claude platform", es: "Desarrollo sobre la plataforma de Claude" },
       courses: [
-        { id: "building-with-the-claude-api", title: "Building with the Claude API", date: "2026-07-28", url: "https://verify.skilljar.com/c/hode8qkmys8e" },
+        { id: "building-with-the-claude-api", featured: true, title: "Building with the Claude API", date: "2026-07-28", url: "https://verify.skilljar.com/c/hode8qkmys8e" },
         { id: "claude-platform-101", title: "Claude Platform 101", date: "2026-07-28", url: "https://verify.skilljar.com/c/pz2vg57pgefr" },
         { id: "mcp-introduction", title: "Introduction to Model Context Protocol", date: "2026-07-29", url: "https://verify.skilljar.com/c/rfbdvhsya3no" },
-        { id: "mcp-advanced-topics", title: "Model Context Protocol: Advanced Topics", date: "2026-07-29", url: "https://verify.skilljar.com/c/gkug5yywkbnt" },
+        { id: "mcp-advanced-topics", featured: true, title: "Model Context Protocol: Advanced Topics", date: "2026-07-29", url: "https://verify.skilljar.com/c/gkug5yywkbnt" },
         { id: "claude-amazon-bedrock", title: "Claude with Amazon Bedrock", date: "2026-07-30", url: "https://verify.skilljar.com/c/tcz3sxwxmhmc" },
         { id: "claude-google-cloud", title: "Claude on Google Cloud", date: "2026-07-29", url: "https://verify.skilljar.com/c/7qdg8wppqkpe" },
       ],
@@ -325,9 +399,9 @@ window.SITE = {
       name: { en: "Claude Code and agents", es: "Claude Code y agentes" },
       courses: [
         { id: "claude-code-101", title: "Claude Code 101", date: "2026-07-27", url: "https://verify.skilljar.com/c/gmn3sewox3e7" },
-        { id: "claude-code-in-action", title: "Claude Code in Action", date: "2026-07-27", url: "https://verify.skilljar.com/c/fdkisc7uuj53" },
+        { id: "claude-code-in-action", featured: true, title: "Claude Code in Action", date: "2026-07-27", url: "https://verify.skilljar.com/c/fdkisc7uuj53" },
         { id: "agent-skills", title: "Introduction to agent skills", date: "2026-07-29", url: "https://verify.skilljar.com/c/qsbjsdkmpeiy" },
-        { id: "subagents", title: "Introduction to subagents", date: "2026-07-29", url: "https://verify.skilljar.com/c/gjcfozq93njh" },
+        { id: "subagents", featured: true, title: "Introduction to subagents", date: "2026-07-29", url: "https://verify.skilljar.com/c/gjcfozq93njh" },
       ],
     },
     {

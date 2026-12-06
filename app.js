@@ -9,6 +9,7 @@
   const toolsEl = document.getElementById("tools");
   const eduEl = document.getElementById("edu");
   const academyEl = document.getElementById("academy-groups");
+  const jobsEl = document.getElementById("jobs");
 
   let lang = pickLanguage();
   let selected = site.nodes[0].projects[0].id;
@@ -107,12 +108,40 @@
       el("p", { class: "detail-kind", text: project.kind[lang] }),
       el("h3", { text: tr(project.title) }),
       el("p", { class: "detail-text", text: project.text[lang] }),
+      // Team projects say which part was mine.
+      ...(project.role ? [el("p", { class: "detail-role" }, [
+        el("span", { class: "detail-role-label", text: `${ui.myPart}: ` }),
+        project.role[lang],
+      ])] : []),
       el("p", { class: "detail-stack" }, [
         el("span", { class: "detail-stack-label", text: `${ui.stack}: ` }),
         project.stack.join(", "),
       ]),
       el("ul", { class: "detail-links" },
         project.links.map((link) => el("li", {}, [el("a", { href: link.url, text: link[lang] })]))
+      )
+    );
+  }
+
+  function renderExperience() {
+    const ui = site.ui[lang];
+    jobsEl.replaceChildren(
+      ...site.experience.map((job) =>
+        el("li", { class: "job" }, [
+          el("span", { class: "job-when", text: tr(job.when) }),
+          el("div", { class: "job-body" }, [
+            el("h3", { class: "job-role", text: tr(job.role) }),
+            el("p", { class: "job-org", text: `${tr(job.org)} · ${tr(job.place)}` }),
+            el("p", { class: "job-text", text: tr(job.text) }),
+            ...(job.stack ? [el("p", { class: "job-stack" }, [
+              el("span", { class: "job-stack-label", text: `${ui.stack}: ` }),
+              job.stack.join(", "),
+            ])] : []),
+            ...(job.links ? [el("ul", { class: "job-links" },
+              job.links.map((link) => el("li", {}, [el("a", { href: link.url, text: link[lang] })]))
+            )] : []),
+          ]),
+        ])
       )
     );
   }
@@ -166,44 +195,59 @@
     }).format(new Date(Date.UTC(y, m - 1, d)));
   }
 
+  function certCard(course) {
+    const ui = site.ui[lang];
+    return el("li", { class: "cert", "data-id": course.id }, [
+      el("img", {
+        src: `academy/${course.id}.webp`,
+        width: "480",
+        height: "364",
+        loading: "lazy",
+        decoding: "async",
+        alt: ui.certificateOf(course.title),
+      }),
+      el("span", { class: "cert-title", text: course.title }),
+      el("span", { class: "cert-meta" }, [
+        el("time", { datetime: course.date, text: formatDate(course.date) }),
+        " · ",
+        el("a", { href: course.url, text: ui.verify }),
+        " · ",
+        el("a", { href: `academy/${course.id}.pdf`, text: ui.pdf }),
+      ]),
+    ]);
+  }
+
+  function certGroup(id, name, courses) {
+    return el("div", { class: `cert-group cert-group--${id}` }, [
+      el("h3", { class: "cert-group-name" }, [
+        name,
+        el("span", { class: "cert-group-count", text: site.ui[lang].coursesIn(courses.length) }),
+      ]),
+      el("ul", { class: "certs" }, courses.map(certCard)),
+    ]);
+  }
+
+  // The courses closest to backend work stay in view; the other 16 wait in a closed
+  // <details>, so the section stays short and every certificate is still one click away.
   function renderAcademy() {
     const ui = site.ui[lang];
-    academyEl.replaceChildren(
-      ...site.academy.map((group) =>
-        el("div", { class: `cert-group cert-group--${group.id}` }, [
-          el("h3", { class: "cert-group-name" }, [
-            group.name[lang],
-            el("span", { class: "cert-group-count", text: ui.coursesIn(group.courses.length) }),
-          ]),
-          el("ul", { class: "certs" },
-            group.courses.map((course) =>
-              el("li", { class: "cert", "data-id": course.id }, [
-                el("img", {
-                  src: `academy/${course.id}.webp`,
-                  width: "480",
-                  height: "364",
-                  loading: "lazy",
-                  decoding: "async",
-                  alt: ui.certificateOf(course.title),
-                }),
-                el("span", { class: "cert-title", text: course.title }),
-                el("span", { class: "cert-meta" }, [
-                  el("time", { datetime: course.date, text: formatDate(course.date) }),
-                  " · ",
-                  el("a", { href: course.url, text: ui.verify }),
-                  " · ",
-                  el("a", { href: `academy/${course.id}.pdf`, text: ui.pdf }),
-                ]),
-              ])
-            )
-          ),
-        ])
-      )
-    );
+    const wasOpen = Boolean(academyEl.querySelector("details[open]"));
+    const featured = site.academy.flatMap((group) => group.courses.filter((c) => c.featured));
+    const rest = site.academy
+      .map((group) => ({ group, courses: group.courses.filter((c) => !c.featured) }))
+      .filter((entry) => entry.courses.length > 0);
+    const restCount = rest.reduce((sum, entry) => sum + entry.courses.length, 0);
+    const details = el("details", { class: "cert-rest" }, [
+      el("summary", { text: ui.academyRest(restCount) }),
+      ...rest.map((entry) => certGroup(entry.group.id, entry.group.name[lang], entry.courses)),
+    ]);
+    details.open = wasOpen; // switching the language keeps the list as the visitor left it
+    academyEl.replaceChildren(certGroup("featured", ui.academyFeatured, featured), details);
   }
 
   function renderAll() {
     renderStaticText();
+    renderExperience();
     renderNodes();
     renderDetail();
     renderYears();
