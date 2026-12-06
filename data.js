@@ -21,6 +21,11 @@ window.SITE = {
       node: "Node",
       stack: "Built with",
       projectsIn: (n) => (n === 1 ? "1 project" : `${n} projects`),
+      academyTitle: "Anthropic Academy",
+      academyNote: "20 courses from Anthropic's education program, completed in July 2026 during the FlyRank internship. Each certificate links to its verification page on Skilljar, the platform where Anthropic issued it. Where a certificate and its verification page name a course differently, this list uses the page's name.",
+      pdf: "PDF",
+      coursesIn: (n) => (n === 1 ? "1 course" : `${n} courses`),
+      certificateOf: (title) => `Certificate of completion: ${title}`,
     },
     es: {
       title: "Braian Wolkowyski · Desarrollador backend",
@@ -42,6 +47,11 @@ window.SITE = {
       node: "Nodo",
       stack: "Hecho con",
       projectsIn: (n) => (n === 1 ? "1 proyecto" : `${n} proyectos`),
+      academyTitle: "Anthropic Academy",
+      academyNote: "20 cursos del programa educativo de Anthropic, completados en julio de 2026 durante la pasantía en FlyRank. Cada certificado enlaza a su página de verificación en Skilljar, la plataforma donde Anthropic lo emitió. Cuando el certificado y su página de verificación nombran distinto un curso, acá figura el nombre de la página.",
+      pdf: "PDF",
+      coursesIn: (n) => (n === 1 ? "1 curso" : `${n} cursos`),
+      certificateOf: (title) => `Certificado de finalización: ${title}`,
     },
   },
 
@@ -293,6 +303,49 @@ window.SITE = {
     { term: { en: "Systems and desktop", es: "Sistemas y escritorio" }, value: { en: "Rust with egui, Qt 6, Tkinter, Bluetooth LE through WinRT, Win32 and Linux sysfs", es: "Rust con egui, Qt 6, Tkinter, Bluetooth LE con WinRT, Win32 y sysfs de Linux" } },
     { term: { en: "Testing and delivery", es: "Pruebas y entrega" }, value: { en: "pytest, unittest, integration scripts, GitHub Actions, Docker Compose, PyInstaller", es: "pytest, unittest, scripts de integración, GitHub Actions, Docker Compose, PyInstaller" } },
     { term: { en: "Applied AI", es: "IA aplicada" }, value: { en: "MCP (Model Context Protocol), RAG, token and context-window optimization", es: "MCP (Model Context Protocol), RAG, optimización de tokens y ventana de contexto" } },
+  ],
+
+  // Anthropic Academy certificates. Each one has its Skilljar verification page,
+  // a thumbnail and the original PDF in academy/.
+  academy: [
+    {
+      id: "api",
+      name: { en: "Building on the Claude platform", es: "Desarrollo sobre la plataforma de Claude" },
+      courses: [
+        { id: "building-with-the-claude-api", title: "Building with the Claude API", date: "2026-07-28", url: "https://verify.skilljar.com/c/hode8qkmys8e" },
+        { id: "claude-platform-101", title: "Claude Platform 101", date: "2026-07-28", url: "https://verify.skilljar.com/c/pz2vg57pgefr" },
+        { id: "mcp-introduction", title: "Introduction to Model Context Protocol", date: "2026-07-29", url: "https://verify.skilljar.com/c/rfbdvhsya3no" },
+        { id: "mcp-advanced-topics", title: "Model Context Protocol: Advanced Topics", date: "2026-07-29", url: "https://verify.skilljar.com/c/gkug5yywkbnt" },
+        { id: "claude-amazon-bedrock", title: "Claude with Amazon Bedrock", date: "2026-07-30", url: "https://verify.skilljar.com/c/tcz3sxwxmhmc" },
+        { id: "claude-google-cloud", title: "Claude on Google Cloud", date: "2026-07-29", url: "https://verify.skilljar.com/c/7qdg8wppqkpe" },
+      ],
+    },
+    {
+      id: "code",
+      name: { en: "Claude Code and agents", es: "Claude Code y agentes" },
+      courses: [
+        { id: "claude-code-101", title: "Claude Code 101", date: "2026-07-27", url: "https://verify.skilljar.com/c/gmn3sewox3e7" },
+        { id: "claude-code-in-action", title: "Claude Code in Action", date: "2026-07-27", url: "https://verify.skilljar.com/c/fdkisc7uuj53" },
+        { id: "agent-skills", title: "Introduction to agent skills", date: "2026-07-29", url: "https://verify.skilljar.com/c/qsbjsdkmpeiy" },
+        { id: "subagents", title: "Introduction to subagents", date: "2026-07-29", url: "https://verify.skilljar.com/c/gjcfozq93njh" },
+      ],
+    },
+    {
+      id: "fluency",
+      name: { en: "AI Fluency and everyday Claude", es: "AI Fluency y uso de Claude" },
+      courses: [
+        { id: "ai-fluency-framework-foundations", title: "AI Fluency: Framework & Foundations", date: "2026-07-27", url: "https://verify.skilljar.com/c/2tek5p3me734" },
+        { id: "ai-capabilities-limitations", title: "AI Capabilities and Limitations", date: "2026-07-27", url: "https://verify.skilljar.com/c/ro8ahd4xqu98" },
+        { id: "ai-fluency-builders", title: "AI Fluency for Builders", date: "2026-07-27", url: "https://verify.skilljar.com/c/ipkq3wbi3udr" },
+        { id: "claude-101", title: "Claude 101", date: "2026-07-27", url: "https://verify.skilljar.com/c/4n9hztx8qsqh" },
+        { id: "claude-cowork", title: "Introduction to Claude Cowork", date: "2026-07-27", url: "https://verify.skilljar.com/c/3dq5hak3tnye" },
+        { id: "ai-fluency-students", title: "AI Fluency for students", date: "2026-07-27", url: "https://verify.skilljar.com/c/cp6jeyv8nrpb" },
+        { id: "ai-fluency-small-businesses", title: "AI Fluency for Small Businesses", date: "2026-07-27", url: "https://verify.skilljar.com/c/7xiept9viwf8" },
+        { id: "ai-fluency-educators", title: "AI Fluency for educators", date: "2026-07-27", url: "https://verify.skilljar.com/c/vgdikmp4qp3y" },
+        { id: "teaching-ai-fluency", title: "Teaching AI Fluency", date: "2026-07-27", url: "https://verify.skilljar.com/c/b4pwferfgg8v" },
+        { id: "ai-fluency-nonprofits", title: "AI Fluency for nonprofits", date: "2026-07-27", url: "https://verify.skilljar.com/c/gsavjhuez2ss" },
+      ],
+    },
   ],
 
   education: [

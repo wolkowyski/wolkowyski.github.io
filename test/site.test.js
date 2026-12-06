@@ -71,6 +71,22 @@ async function open(browser, options = {}, initScript, realFonts = false) {
   const certificates = await page.evaluate(() => window.SITE.education.filter((e) => e.url).map((e) => e.url));
   const shown = await page.$$eval("#edu a", (as) => as.map((a) => a.getAttribute("href")));
   check(shown.join() === certificates.join(), `${certificates.length} certificates link to their verification page`);
+  const academy = await page.evaluate(() => window.SITE.academy.flatMap((g) => g.courses));
+  const academyIds = academy.map((c) => c.id);
+  check(academy.length === 20 && new Set(academyIds).size === 20, "20 Anthropic Academy courses, with unique ids");
+  const badAcademy = academy.filter((c) => !/^https:\/\/verify\.skilljar\.com\/c\/[a-z0-9]{12}$/.test(c.url) || !/^2026-07-\d\d$/.test(c.date)
+    || !["webp", "pdf"].every((ext) => require("fs").existsSync(path.join(__dirname, "..", "academy", `${c.id}.${ext}`))));
+  check(badAcademy.length === 0, "every Anthropic Academy course has its Skilljar verification link, its date, and its thumbnail and PDF in academy/",
+    badAcademy.map((c) => c.id).join(", "));
+  const cards = await page.$$eval("#academy .cert", (lis) => lis.map((li) => ({
+    id: li.dataset.id,
+    alt: li.querySelector("img").getAttribute("alt"),
+    links: [...li.querySelectorAll("a")].map((a) => a.getAttribute("href")),
+  })));
+  check(cards.length === academy.length && cards.every((c, i) => c.id === academyIds[i] && c.alt.includes(academy[i].title)
+    && c.links.join() === `${academy[i].url},academy/${c.id}.pdf`),
+    `${academy.length} certificate cards, each with its thumbnail, verification link and PDF`);
+  check(await page.textContent("#academy time") === "Jul 28, 2026", "certificate dates keep their day in every time zone");
   const ogImage = await page.getAttribute('meta[property="og:image"]', "content");
   check(ogImage === "https://wolkowyski.github.io/og.png" && require("fs").existsSync(path.join(__dirname, "..", "og.png")), "og:image points to og.png, which is in the repository");
 
@@ -97,6 +113,8 @@ async function open(browser, options = {}, initScript, realFonts = false) {
   check(await page.getAttribute('button[data-lang="es"]', "aria-pressed") === "true", "the Español button is marked as pressed");
   const cvLinks = { es: await page.getAttribute("[data-i18n-href=cvUrl]", "href") };
   check(/proyecto/.test(await page.textContent(".node-count")), "the node labels are translated");
+  check(/curso/.test(await page.textContent(".cert-group-count")) && (await page.textContent("#academy time")).includes("jul"),
+    "the certificate groups and dates are translated");
   check(cvEn.endsWith("-en.pdf") && cvLinks.es.endsWith("-es.pdf") && [cvEn, cvLinks.es].every((f) => require("fs").existsSync(path.join(__dirname, "..", f))),
     "the CV link opens the PDF in the page's language, and both PDFs are in the repository", `${cvEn}, ${cvLinks.es}`);
   await page.reload();

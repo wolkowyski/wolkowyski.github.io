@@ -434,6 +434,63 @@ h2 {
   font-size: 0.9375rem;
 }
 
+/* Anthropic Academy ------------------------------------------------ */
+
+.cert-group + .cert-group {
+  margin-top: 2.5rem;
+}
+
+.cert-group-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.cert-group-count {
+  color: var(--graphite);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.certs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(13.5rem, 100%), 1fr));
+  gap: 1.5rem 1.25rem;
+}
+
+.cert {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.cert img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  margin-bottom: 0.35rem;
+}
+
+.cert-title {
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.cert-meta {
+  color: var(--graphite);
+  font-size: 0.9375rem;
+}
+
 /* Footer ----------------------------------------------------------- */
 
 .foot {
@@ -477,6 +534,20 @@ h2 {
 
   #tools dd {
     margin-bottom: 0.8rem;
+  }
+
+  /* Two certificates per row keep the 20 of them from becoming a very long scroll. */
+  .certs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 0.9rem;
+  }
+
+  .cert-title {
+    font-size: 0.9375rem;
+  }
+
+  .cert-meta {
+    font-size: 0.875rem;
   }
 }
 
