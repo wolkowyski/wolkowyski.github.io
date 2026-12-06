@@ -1,0 +1,70 @@
+/* One A4 page, single column, real text (readable by applicant tracking systems).
+   Same type and palette as the portfolio. */
+@page { size: A4; margin: 11mm 13mm 10mm; }
+
+:root {
+  --ink: #18201d;
+  --graphite: #4f5954;
+  --rule: #bcc6c0;
+  --accent: #2747a8;
+  --font: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 9pt; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.3;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* On screen the page is shown as a sheet; in print it is the sheet. */
+@media screen {
+  html { background: #e9edea; }
+  body { max-width: 210mm; margin: 2rem auto; padding: 11mm 13mm 10mm; background: #fff; box-shadow: 0 1px 6px rgb(0 0 0 / 0.15); }
+}
+
+a { color: inherit; text-decoration: none; }
+@media screen { a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 2px; } }
+
+header { margin-bottom: 0.9rem; }
+h1 { margin: 0; font-size: 2.15rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; }
+.role { margin: 0.15rem 0 0.45rem; font-size: 1.12rem; font-weight: 600; color: var(--accent); }
+.contact { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; margin: 0; padding: 0; list-style: none; color: var(--graphite); }
+.summary { margin: 0.55rem 0 0; }
+
+section { margin-top: 0.6rem; }
+h2 {
+  margin: 0 0 0.35rem;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.item { margin-bottom: 0.38rem; break-inside: avoid; }
+.item:last-child { margin-bottom: 0; }
+.line { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.what { font-weight: 700; }
+.what .sub { font-weight: 400; }
+.when { flex: none; color: var(--graphite); }
+.meta { color: var(--graphite); }
+ul.points { margin: 0.12rem 0 0; padding-left: 1.05rem; }
+ul.points li { margin: 0.05rem 0; }
+.project p { margin: 0.08rem 0 0; }
+.stack { color: var(--graphite); font-weight: 400; }
+
+dl.skills { display: grid; grid-template-columns: max-content 1fr; gap: 0.12rem 0.8rem; margin: 0; }
+dl.skills dt { font-weight: 700; }
+dl.skills dd { margin: 0; }
+
+ul.certs { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 1.4rem; }
+ul.certs li { margin-bottom: 0.12rem; break-inside: avoid; }

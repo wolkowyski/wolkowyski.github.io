@@ -90,11 +90,15 @@ async function open(browser, options = {}, initScript, realFonts = false) {
 
   console.log("Languages");
   check(await page.getAttribute("html", "lang") === "en", "an English browser gets the page in English");
+  const cvEn = await page.getAttribute("[data-i18n-href=cvUrl]", "href");
   await page.click('button[data-lang="es"]');
   check(await page.getAttribute("html", "lang") === "es", "the Español button switches <html lang>");
   check(await page.textContent("#topology-title") === "Proyectos" && (await page.title()).includes("Desarrollador"), "titles change to Spanish");
   check(await page.getAttribute('button[data-lang="es"]', "aria-pressed") === "true", "the Español button is marked as pressed");
+  const cvLinks = { es: await page.getAttribute("[data-i18n-href=cvUrl]", "href") };
   check(/proyecto/.test(await page.textContent(".node-count")), "the node labels are translated");
+  check(cvEn.endsWith("-en.pdf") && cvLinks.es.endsWith("-es.pdf") && [cvEn, cvLinks.es].every((f) => require("fs").existsSync(path.join(__dirname, "..", f))),
+    "the CV link opens the PDF in the page's language, and both PDFs are in the repository", `${cvEn}, ${cvLinks.es}`);
   await page.reload();
   check(await page.getAttribute("html", "lang") === "es", "the chosen language is kept after reloading");
   await context.close();
