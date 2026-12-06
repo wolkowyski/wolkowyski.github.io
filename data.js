@@ -179,7 +179,7 @@ window.SITE = {
           links: [
             { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/squatgym-manager" },
             { en: "2026 design", es: "Diseño 2026", url: "https://github.com/wolkowyski/squatgym-manager/tree/main/docs/diseno-2026" },
-            { en: "Prototype", es: "Prototipo", url: "https://github.com/wolkowyski/SquatGym" },
+            { en: "Try the prototype", es: "Probar el prototipo", url: "https://wolkowyski.github.io/SquatGym/" },
           ],
         },
         {
