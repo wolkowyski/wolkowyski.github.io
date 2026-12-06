@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Braian Wolkowyski · CV</title>
+  <meta name="description" content="CV of Braian Wolkowyski, backend developer and Information Systems Engineering student at UTN FRRe.">
+  <link rel="alternate" hreflang="es" href="es.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cv.css">
+</head>
+<body>
+  <header>
+    <h1>Braian Wolkowyski</h1>
+    <p class="role">Backend developer · Information Systems Engineering student</p>
+    <ul class="contact">
+      <li>Resistencia, Chaco, Argentina</li>
+      <li data-phone hidden></li>
+      <li><a href="mailto:braianwolkowyski2005@gmail.com">braianwolkowyski2005@gmail.com</a></li>
+      <li><a href="https://wolkowyski.github.io/">wolkowyski.github.io</a></li>
+      <li><a href="https://github.com/wolkowyski">github.com/wolkowyski</a></li>
+      <li><a href="https://www.linkedin.com/in/wolkowyski/">linkedin.com/in/wolkowyski</a></li>
+    </ul>
+    <p class="summary">Fourth-year Information Systems Engineering student at UTN FRRe. I build REST APIs, data pipelines and systems tools, and every project ships with tests, documentation and a way to run it. Looking for backend roles (APIs, data, concurrency) where tests and clear design matter.</p>
+  </header>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="item">
+      <div class="line"><span class="what">FlyRank AI <span class="sub">· Backend AI Engineering Intern · Remote</span></span><span class="when">Jul 2026 – Present</span></div>
+      <ul class="points">
+        <li>Completed the Backend AI Engineering and AI Fluency tracks: backend services, data pipelines and LLM workflows.</li>
+        <li>Capstone, <a href="https://github.com/wolkowyski/competitor-watch-api">CompetitorWatch API</a> (FastAPI, SQLite, JWT): ingests a competitor's catalog page by page, normalizes prices and stock, caches the raw pages and upserts the results. Signed, expiring tokens protect the write routes.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="line"><span class="what">UTN FRRe <span class="sub">· IT Laboratory Assistant · Part-time, 5 h/week</span></span><span class="when">Aug 2026 – Present</span></div>
+      <ul class="points">
+        <li>Keep the faculty's computer lab running: workstations, software installation and equipment for classes.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="line"><span class="what">Family business <span class="sub">· Operations and Administrative Assistant · Part-time, Juan José Castelli, Chaco</span></span><span class="when">Jan 2020 – Present</span></div>
+      <ul class="points">
+        <li>Handle day-to-day operations, client scheduling, billing records and inventory for a local service business.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="item project">
+      <div class="line"><span class="what"><a href="https://github.com/wolkowyski/ecosys-vitales">EcoSys Vitales</a> <span class="stack">· Java 25, Spring Boot 4, PostgreSQL, React</span></span><span class="when">2026</span></div>
+      <p>Our team's requirements specification for a nursing home, built as a working system: versioned medical records that need a second approval, menus by diet, stock with alerts, roles and two-factor login. 36 integration tests run against a real PostgreSQL, one with 20 threads using the stock at once.</p>
+    </div>
+    <div class="item project">
+      <div class="line"><span class="what"><a href="https://github.com/wolkowyski/squatgym-manager">SquatGym Manager</a> <span class="stack">· FastAPI, PostgreSQL, React</span></span><span class="when">2026</span></div>
+      <p>A gym with two branches, from the requirements document to running code. A traceability matrix follows each of the 83 requirements to the code and the test that covers it: 74 built, 7 in part, 2 out of scope.</p>
+    </div>
+    <div class="item project">
+      <div class="line"><span class="what"><a href="https://github.com/wolkowyski/demo-idempotencia-concurrencia">Idempotency and concurrency demo</a> <span class="stack">· Java 21, Spring Boot 4, PostgreSQL, Testcontainers</span></span><span class="when">2026</span></div>
+      <p>A booking API that replays the original response when a request is retried with the same Idempotency-Key, and uses row locks so two clients can never book the same driver. Five cases run against a real database in CI.</p>
+    </div>
+    <div class="item project">
+      <div class="line"><span class="what"><a href="https://github.com/wolkowyski/inventario-electromisiones">Inventario Electromisiones</a> <span class="stack">· Python, Requests, Beautiful Soup, Tkinter</span></span><span class="when">2026</span></div>
+      <p>A desktop tool built for a relative's store: extracts its whole PrestaShop catalog with concurrent requests, reports new, removed and renamed products since the last run, and exports a searchable PDF and a CSV.</p>
+    </div>
+    <div class="item project">
+      <div class="line"><span class="what"><a href="https://github.com/wolkowyski/numa-monitor">Monitor NUMA</a> <span class="stack">· Rust, egui</span></span><span class="when">2026</span></div>
+      <p>Live RAM and CPU per NUMA node on Windows and Linux, including the memory-only nodes that Task Manager hides.</p>
+    </div>
+    <div class="item project">
+      <div class="line"><span class="what"><a href="https://github.com/wolkowyski/OpenRGB_Custom">OpenRGB BLEDOM driver</a> <span class="stack">· C++, Qt 6, Bluetooth LE</span></span><span class="when">2026</span></div>
+      <p>A native driver for ELK-BLEDOM LED strips in OpenRGB, built on a reverse-engineered protocol and tested on real hardware.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="item">
+      <div class="line"><span class="what">Universidad Tecnológica Nacional, Facultad Regional Resistencia <span class="sub">(UTN FRRe)</span></span><span class="when">2023 – Present</span></div>
+      <div>Information Systems Engineering, 4th year · GPA 8.07/10 · Beca Manuel Belgrano (national scholarship for strategic fields)</div>
+      <div class="meta">Coursework with projects: Databases, Operating Systems, Systems Analysis and Design, Software Development</div>
+    </div>
+    <div class="item">
+      <div class="line"><span class="what">U.E.G.P. N.º 24 “San José”, Juan José Castelli, Chaco</span><span class="when">2018 – 2022</span></div>
+      <div>High School Diploma in Natural Sciences · GPA 9.93/10 · First escort of the national flag</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt><dd>Python, Java, Rust, C++, C, SQL, JavaScript, Bash</dd>
+      <dt>Backend</dt><dd>FastAPI, Django, Spring Boot, REST, JWT, Pydantic, Flyway</dd>
+      <dt>Data</dt><dd>PostgreSQL, SQLite, MySQL, relational modeling, locking and isolation levels</dd>
+      <dt>Testing and delivery</dt><dd>pytest, Testcontainers, GitHub Actions, Docker, Docker Compose, Git, Linux</dd>
+      <dt>Applied AI</dt><dd>MCP (Model Context Protocol), RAG, token and context-window optimization</dd>
+      <dt>Spoken</dt><dd>Spanish (native), English (intermediate, technical proficiency), sign language (elementary)</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Certifications</h2>
+    <ul class="certs">
+      <li><a href="https://internship.flyrank.ai/verify/FR-D11-17E5A-519AB?first_name=Braian">Backend AI Engineering track</a> · FlyRank AI, 2026</li>
+      <li><a href="https://internship.flyrank.ai/verify/FR-D11-C2310-32E8F?first_name=Braian">AI Fluency track</a> · FlyRank AI, 2026</li>
+      <li><a href="https://www.credly.com/badges/45460ab6-fbf3-4e7f-88d4-d617ce499073">Generative AI Foundations (12 h)</a> · AWS Academy, 2026</li>
+      <li><a href="https://campus-informatorio.chaco.gob.ar/mod/customcert/verify_certificate.php?code=8t2eyH3d4r&amp;qrcode=1">Web Development (200 h)</a> · Informatorio, 2025</li>
+      <li><a href="https://campus-informatorio.chaco.gob.ar/mod/customcert/verify_certificate.php?code=xCQI2jhhQb&amp;qrcode=1">Introduction to Programming (56 h)</a> · Informatorio, 2025</li>
+      <li>Yo puedo programar (16 h) · Junior Achievement and Microsoft, 2023</li>
+    </ul>
+  </section>
+</body>
+</html>

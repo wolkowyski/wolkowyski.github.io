@@ -26,6 +26,22 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
 
+  cv:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Each CV still fits on one page, with the real font, and shows no phone number.
+      - run: npm run cv -- --check
+
   links:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -42,5 +58,5 @@ jobs:
           args: >-
             --no-progress --max-retries 3 --timeout 30
             --exclude "linkedin\.com" --exclude "campus-informatorio\.chaco\.gob\.ar" --exclude "^mailto:" --exclude "localhost"
-            index.html data.js README.md
+            index.html data.js README.md cv/en.html cv/es.html
           fail: true

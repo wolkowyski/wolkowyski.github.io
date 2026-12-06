@@ -28,6 +28,7 @@ flowchart LR
 | `data.js` | All the content, in English and Spanish |
 | `app.js` | Renders the content, the project selector and the language switch |
 | `styles.css` | Styles: palette, type and layout |
+| `cv/` | The CV in English and Spanish: `en.html` and `es.html`, and the PDFs printed from them |
 
 To change a project or add one, edit `data.js`. To run it locally, open `index.html`, or serve the folder:
 
@@ -36,6 +37,16 @@ python -m http.server 8000
 ```
 
 and open <http://localhost:8000>.
+
+## CV
+
+The CV is two HTML pages, [`cv/en.html`](cv/en.html) and [`cv/es.html`](cv/es.html), printed to PDF with Chromium. The page links to the PDF in the language it is showing.
+
+```bash
+npm run cv
+```
+
+writes `cv/braian-wolkowyski-cv-en.pdf` and `cv/braian-wolkowyski-cv-es.pdf`, after checking that each one fits on one A4 page, uses the real font and shows no phone number. The published CV has no phone on purpose; `CV_PHONE="..." npm run cv` also writes a copy with the phone to `cv/private/`, which git ignores.
 
 ## Tests
 

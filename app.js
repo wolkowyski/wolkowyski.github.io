@@ -60,6 +60,11 @@
       const value = ui[node.dataset.i18n];
       if (typeof value === "string") node.textContent = value;
     });
+    // Links whose target depends on the language, such as the CV in English or Spanish.
+    document.querySelectorAll("[data-i18n-href]").forEach((node) => {
+      const value = ui[node.dataset.i18nHref];
+      if (typeof value === "string") node.setAttribute("href", value);
+    });
     document.querySelectorAll(".lang button").forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
     });
