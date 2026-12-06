@@ -15,7 +15,7 @@ function check(ok, name, detail = "") {
 }
 
 // Opens the page in a new context and collects JavaScript errors.
-async function open(browser, options = {}, initScript) {
+async function open(browser, options = {}, initScript, realFonts = false) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: "en-US", ...options });
   if (initScript) await context.addInitScript(initScript);
   const page = await context.newPage();
@@ -25,9 +25,11 @@ async function open(browser, options = {}, initScript) {
     const where = m.location().url || "";
     if (m.type() === "error" && !/fonts\.(googleapis|gstatic)/.test(m.text() + where)) errors.push(m.text() + " " + where);
   });
-  // The page has to work without Google Fonts (offline, or blocked).
-  await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  // The page has to work without Google Fonts (offline, or blocked). The width checks
+  // load them, because the real font is wider than the fallback.
+  if (!realFonts) await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
   await page.goto(PAGE_URL);
+  if (realFonts) await page.evaluate(() => document.fonts.ready);
   return { context, page, errors };
 }
 
@@ -111,15 +113,43 @@ async function open(browser, options = {}, initScript) {
   await noStorage.context.close();
 
   console.log("Widths");
-  for (const width of [1600, 1280, 1024, 800]) {
-    const wide = await open(browser, { viewport: { width, height: 900 } });
+  // 320 px is the WCAG reflow width (1.4.10): a 1280 px screen at 400% zoom.
+  for (const width of [1600, 1280, 1024, 800, 320]) {
+    const wide = await open(browser, { viewport: { width, height: 900 } }, null, true);
     const extra = await wide.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     check(extra <= 0, `no sideways scroll at ${width} px`, `${extra}px wider`);
     await wide.context.close();
   }
+  // Text at 200% (WCAG 1.4.4), as with a bigger default font in the browser settings.
+  const bigText = await open(browser, { viewport: { width: 1280, height: 900 } }, null, true);
+  const bigExtra = await bigText.page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+    return document.documentElement.scrollWidth - window.innerWidth;
+  });
+  check(bigExtra <= 0, "no sideways scroll with text at 200%", `${bigExtra}px wider`);
+  await bigText.context.close();
 
   console.log("Phone");
-  const phone = await open(browser, { viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+  // No project name may stick out of its block, from the narrowest phone up.
+  for (const width of [320, 360, 375, 414]) {
+    const narrow = await open(browser, { viewport: { width, height: 800 } }, null, true);
+    for (const lang of ["en", "es"]) {
+      await narrow.page.click(`button[data-lang="${lang}"]`);
+      await narrow.page.evaluate(() => Promise.all(document.getAnimations().map((x) => x.finished)));
+      const sticking = await narrow.page.evaluate(() => [...document.querySelectorAll(".block")].filter((el) => {
+        const box = el.getBoundingClientRect(); const right = box.right - parseFloat(getComputedStyle(el).paddingRight);
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const range = document.createRange(); range.selectNodeContents(walker.currentNode);
+          if ([...range.getClientRects()].some((r) => r.right > right + 0.5)) return true;
+        }
+        return false;
+      }).map((el) => el.textContent.trim()));
+      check(sticking.length === 0, `project names fit their blocks at ${width} px (${lang})`, sticking.join(", "));
+    }
+    await narrow.context.close();
+  }
+  const phone = await open(browser, { viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true }, null, true);
   const overflow = await phone.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   check(overflow <= 0, "no sideways scroll at 375 px", `${overflow}px wider`);
   await phone.page.tap(".block >> nth=-1");

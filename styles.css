@@ -135,7 +135,7 @@ h2 {
 /* Intro ------------------------------------------------------------ */
 
 .intro h1 {
-  font-size: clamp(3.25rem, 9.5vw, 7.5rem);
+  font-size: clamp(3rem, 9.5vw, 7.5rem);
   font-weight: 850;
   line-height: 0.88;
   letter-spacing: -0.045em;
@@ -477,5 +477,17 @@ h2 {
 
   #tools dd {
     margin-bottom: 0.8rem;
+  }
+}
+
+/* Narrow phones: two blocks per row leave no room for long names such as
+   "CompetitorWatch API", so each project gets the full width. */
+@media (max-width: 23.5rem) {
+  .node-track {
+    grid-template-columns: 1fr;
+  }
+
+  .block {
+    min-height: 3.25rem;
   }
 }

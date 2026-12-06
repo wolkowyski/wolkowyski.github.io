@@ -45,7 +45,8 @@ and open <http://localhost:8000>.
 - clicking each block shows that project and its links;
 - the language follows the browser, can be switched and is remembered;
 - the page still works when the browser blocks `localStorage`;
-- nothing scrolls sideways, from 375 px to 1600 px wide, and there are no JavaScript errors.
+- nothing scrolls sideways from 320 px (the WCAG reflow width) to 1600 px, nor with text at 200%, and every project name fits its block on phones;
+- there are no JavaScript errors.
 
 ```bash
 npm ci
