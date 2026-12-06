@@ -29,6 +29,7 @@ flowchart LR
 | `app.js` | Renders the content, the project selector and the language switch |
 | `styles.css` | Styles: palette, type and layout |
 | `cv/` | The CV in English and Spanish: `en.html` and `es.html`, and the PDFs printed from them |
+| `academy/` | The 20 Anthropic Academy certificates: a thumbnail (`.webp`) and the original PDF of each |
 
 To change a project or add one, edit `data.js`. To run it locally, open `index.html`, or serve the folder:
 
@@ -37,6 +38,10 @@ python -m http.server 8000
 ```
 
 and open <http://localhost:8000>.
+
+## Anthropic Academy
+
+The [Anthropic Academy section](https://wolkowyski.github.io/#academy) shows the 20 courses I completed in July 2026, grouped as building on the Claude platform, Claude Code and agents, and AI Fluency. Each card has the certificate's thumbnail, its date, the link to its verification page on Skilljar and the original PDF. The list lives in `data.js` (`academy`), and the tests check that every course has a Skilljar link and both files in `academy/`.
 
 ## CV
 

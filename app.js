@@ -8,6 +8,7 @@
   const yearsEl = document.getElementById("years");
   const toolsEl = document.getElementById("tools");
   const eduEl = document.getElementById("edu");
+  const academyEl = document.getElementById("academy-groups");
 
   let lang = pickLanguage();
   let selected = site.nodes[0].projects[0].id;
@@ -157,6 +158,50 @@
     );
   }
 
+  // Dates are stored as YYYY-MM-DD; formatting in UTC keeps the same day in every time zone.
+  function formatDate(iso) {
+    const [y, m, d] = iso.split("-").map(Number);
+    return new Intl.DateTimeFormat(lang === "es" ? "es-AR" : "en-US", {
+      day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+    }).format(new Date(Date.UTC(y, m - 1, d)));
+  }
+
+  function renderAcademy() {
+    const ui = site.ui[lang];
+    academyEl.replaceChildren(
+      ...site.academy.map((group) =>
+        el("div", { class: `cert-group cert-group--${group.id}` }, [
+          el("h3", { class: "cert-group-name" }, [
+            group.name[lang],
+            el("span", { class: "cert-group-count", text: ui.coursesIn(group.courses.length) }),
+          ]),
+          el("ul", { class: "certs" },
+            group.courses.map((course) =>
+              el("li", { class: "cert", "data-id": course.id }, [
+                el("img", {
+                  src: `academy/${course.id}.webp`,
+                  width: "480",
+                  height: "364",
+                  loading: "lazy",
+                  decoding: "async",
+                  alt: ui.certificateOf(course.title),
+                }),
+                el("span", { class: "cert-title", text: course.title }),
+                el("span", { class: "cert-meta" }, [
+                  el("time", { datetime: course.date, text: formatDate(course.date) }),
+                  " · ",
+                  el("a", { href: course.url, text: ui.verify }),
+                  " · ",
+                  el("a", { href: `academy/${course.id}.pdf`, text: ui.pdf }),
+                ]),
+              ])
+            )
+          ),
+        ])
+      )
+    );
+  }
+
   function renderAll() {
     renderStaticText();
     renderNodes();
@@ -164,6 +209,7 @@
     renderYears();
     renderTools();
     renderEducation();
+    renderAcademy();
   }
 
   nodesEl.addEventListener("click", (event) => {
