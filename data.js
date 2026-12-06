@@ -163,8 +163,8 @@ window.SITE = {
           title: "EcoSys Vitales",
           kind: { en: "Análisis de Sistemas de Información: requirements by a team of 5 in 2024, built in 2026", es: "Análisis de Sistemas de Información: requisitos de un equipo de 5 en 2024, implementado en 2026" },
           text: {
-            en: "The requirements specification our team wrote for a nursing home, turned into a working system: versioned medical records that need a second approval, kitchen menus by diet, stock with low-stock alerts, orders, fees and reports, with roles and two-factor login. 36 integration tests run against a real PostgreSQL, one of them hitting the stock from 20 threads at once.",
-            es: "La especificación de requisitos que escribimos en equipo para una residencia geriátrica, convertida en un sistema que funciona: fichas médicas versionadas que necesitan una segunda aprobación, menús por dieta, stock con alertas, pedidos, cuotas e informes, con roles y segundo factor de ingreso. 36 pruebas de integración corren contra un PostgreSQL real, una de ellas con 20 hilos consumiendo stock a la vez.",
+            en: "The requirements specification our team wrote for a nursing home, turned into a working system: versioned medical records that need a second approval, kitchen menus by diet, stock with low-stock alerts, orders, fees and reports, with roles and two-factor login. Of its 36 tests, 30 are integration tests against a real PostgreSQL, one of them hitting the stock from 20 threads at once.",
+            es: "La especificación de requisitos que escribimos en equipo para una residencia geriátrica, convertida en un sistema que funciona: fichas médicas versionadas que necesitan una segunda aprobación, menús por dieta, stock con alertas, pedidos, cuotas e informes, con roles y segundo factor de ingreso. De sus 36 pruebas, 30 son de integración contra un PostgreSQL real, una de ellas con 20 hilos consumiendo stock a la vez.",
           },
           stack: ["Java 25", "Spring Boot", "PostgreSQL", "React", "Testcontainers"],
           links: [
