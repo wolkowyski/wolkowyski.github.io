@@ -5,9 +5,9 @@
 
 My portfolio page: **[wolkowyski.github.io](https://wolkowyski.github.io/)**, in English and Spanish.
 
-The projects are laid out like the NUMA nodes that [Monitor NUMA](https://github.com/wolkowyski/numa-monitor) draws: one node per kind of work, one block per project. Pick a block to see what it does.
+It opens with my work experience (the FlyRank internship, the UTN FRRe computer lab and the family business), and then the projects, laid out like the NUMA nodes that [Monitor NUMA](https://github.com/wolkowyski/numa-monitor) draws: one node per kind of work, one block per project. Backend and data comes first, and the page opens with a backend project selected. Pick a block to see what it does; team projects also say which part was mine.
 
-![The projects section: three nodes (systems and hardware, backend and data, university) with one block per project, and the detail of the selected one](docs/projects.png)
+![The projects section: three nodes (backend and data, systems and hardware, university) with one block per project, and the detail of the selected one](docs/projects.png)
 
 ## How it is built
 
@@ -15,7 +15,7 @@ Plain HTML, CSS and JavaScript, with no framework and no build step. GitHub Page
 
 ```mermaid
 flowchart LR
-    D["data.js<br/>all the text, in English and Spanish"] --> A["app.js<br/>renders nodes, detail,<br/>years and certificates"]
+    D["data.js<br/>all the text, in English and Spanish"] --> A["app.js<br/>renders experience, nodes,<br/>detail, years and certificates"]
     I["index.html<br/>page structure"] --> A
     A --> P(["the page"])
     L{"language"} -->|"saved choice,<br/>else the browser's"| A
@@ -26,7 +26,7 @@ flowchart LR
 |---|---|
 | `index.html` | Page structure and the tags for link previews (`og.png`) |
 | `data.js` | All the content, in English and Spanish |
-| `app.js` | Renders the content, the project selector and the language switch |
+| `app.js` | Renders the experience, the projects, the project selector and the language switch |
 | `styles.css` | Styles: palette, type and layout |
 | `cv/` | The CV in English and Spanish: `en.html` and `es.html`, and the PDFs printed from them |
 | `academy/` | The 20 Anthropic Academy certificates: a thumbnail (`.webp`) and the original PDF of each |
@@ -41,7 +41,7 @@ and open <http://localhost:8000>.
 
 ## Anthropic Academy
 
-The [Anthropic Academy section](https://wolkowyski.github.io/#academy) shows the 20 courses I completed in July 2026, grouped as building on the Claude platform, Claude Code and agents, and AI Fluency. Each card has the certificate's thumbnail, its date, the link to its verification page on Skilljar and the original PDF. The list lives in `data.js` (`academy`), and the tests check that every course has a Skilljar link and both files in `academy/`.
+The [Anthropic Academy section](https://wolkowyski.github.io/#academy) shows the 20 courses I completed in July 2026. The four closest to backend work (marked `featured` in `data.js`) are always in view; the other 16 sit in a closed list, grouped as building on the Claude platform, Claude Code and agents, and AI Fluency. Each card has the certificate's thumbnail, its date, the link to its verification page on Skilljar and the original PDF. The list lives in `data.js` (`academy`), and the tests check that every course has a Skilljar link and both files in `academy/`, and that each one is shown exactly once.
 
 ## CV
 
@@ -57,7 +57,10 @@ writes `cv/braian-wolkowyski-cv-en.pdf` and `cv/braian-wolkowyski-cv-es.pdf`, af
 
 [`test/site.test.js`](test/site.test.js) opens the page in Chromium and checks, among other things, that:
 
-- every project, year, tool and certificate in `data.js` is drawn, with its text in both languages;
+- every job, project, year, tool and certificate in `data.js` is drawn, with its text in both languages;
+- the experience comes before the projects, the backend node comes first and the page opens with a backend project selected;
+- every team project says which part was mine;
+- four Anthropic Academy courses are in view and the other 16 open from a closed list;
 - clicking each block shows that project and its links;
 - the language follows the browser, can be switched and is remembered;
 - the page still works when the browser blocks `localStorage`;

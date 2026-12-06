@@ -42,15 +42,21 @@ async function open(browser, options = {}, initScript, realFonts = false) {
   const site = await page.evaluate(() => {
     const s = window.SITE;
     return {
-      nodes: s.nodes.map((n) => ({ id: n.id, projects: n.projects.map((p) => ({ id: p.id, title: p.title, links: p.links.map((l) => l.url) })) })),
+      nodes: s.nodes.map((n) => ({ id: n.id, projects: n.projects.map((p) => ({ id: p.id, title: p.title, role: p.role, links: p.links.map((l) => l.url) })) })),
       years: s.years.reduce((sum, y) => sum + y.items.length, 0),
       tools: s.tools.length,
       education: s.education.length,
+      experience: s.experience.length,
+      missingExperience: s.experience.flatMap((job, i) =>
+        ["role", "org", "place", "when", "text"].flatMap((k) => ["en", "es"].filter((l) => !(typeof job[k] === "string" ? job[k] : job[k] && job[k][l])).map((l) => `experience[${i}].${k}.${l}`))),
+      // Team projects must say which part was mine.
+      teamWithoutRole: s.nodes.flatMap((n) => n.projects.filter((p) => /team/.test(p.kind.en) && !(p.role && p.role.en && p.role.es)).map((p) => p.id)),
       uiKeys: { en: Object.keys(s.ui.en).sort(), es: Object.keys(s.ui.es).sort() },
       i18nKeys: [...document.querySelectorAll("[data-i18n]")].map((e) => e.dataset.i18n),
       missing: s.nodes.flatMap((n) => n.projects.flatMap((p) =>
         ["kind", "text"].flatMap((k) => ["en", "es"].filter((l) => !p[k] || !p[k][l]).map((l) => `${p.id}.${k}.${l}`))
           .concat(typeof p.title === "string" || (p.title.en && p.title.es) ? [] : [`${p.id}.title`])
+          .concat(!p.role || (p.role.en && p.role.es) ? [] : [`${p.id}.role`])
           .concat(p.links.flatMap((l, i) => (l.en && l.es && l.url ? [] : [`${p.id}.links[${i}]`]))))),
     };
   });
@@ -62,6 +68,24 @@ async function open(browser, options = {}, initScript, realFonts = false) {
   check(new Set(ids).size === ids.length, "project ids are unique");
   const links = site.nodes.flatMap((n) => n.projects.flatMap((p) => p.links));
   check(links.every((u) => u.startsWith("https://")), "every project link is https", links.filter((u) => !u.startsWith("https://")).join(", "));
+
+  check((await page.textContent("#name")).replace(/\s+/g, " ").trim() === "Braian Wolkowyski",
+    "the name in the heading keeps the space between first name and surname", JSON.stringify(await page.textContent("#name")));
+  check(site.nodes[0].id === "backend" && await page.getAttribute(".node >> nth=0", "class") === "node node--backend",
+    "the backend node comes first, matching the backend developer headline");
+  const firstProject = site.nodes[0].projects[0];
+  check(await page.getAttribute(`.block[data-id="${firstProject.id}"]`, "aria-pressed") === "true"
+    && await page.textContent("#detail h3") === (typeof firstProject.title === "string" ? firstProject.title : firstProject.title.en),
+    `the page opens with a backend project selected (${firstProject.id})`);
+
+  check(site.experience > 0 && await page.locator("#jobs > li").count() === site.experience, `${site.experience} experience entries`);
+  check(site.missingExperience.length === 0, "every experience entry has its role, organization, place, dates and text in both languages", site.missingExperience.join(", "));
+  check(await page.evaluate(() => Boolean(document.querySelector(".experience").compareDocumentPosition(document.querySelector(".topology")) & Node.DOCUMENT_POSITION_FOLLOWING)),
+    "the experience section comes before the projects");
+  const jobLinks = await page.$$eval("#jobs a", (as) => as.map((a) => a.getAttribute("href")));
+  check(jobLinks.every((u) => u.startsWith("https://")), "every experience link is https", jobLinks.join(", "));
+
+  check(site.teamWithoutRole.length === 0, "every team project says which part was mine, in both languages", site.teamWithoutRole.join(", "));
 
   check(await page.locator(".node").count() === site.nodes.length, `${site.nodes.length} nodes are drawn`);
   check(await page.locator(".block").count() === total, `${total} project blocks are drawn`);
@@ -82,10 +106,23 @@ async function open(browser, options = {}, initScript, realFonts = false) {
     id: li.dataset.id,
     alt: li.querySelector("img").getAttribute("alt"),
     links: [...li.querySelectorAll("a")].map((a) => a.getAttribute("href")),
+    inside: Boolean(li.closest("details")),
   })));
-  check(cards.length === academy.length && cards.every((c, i) => c.id === academyIds[i] && c.alt.includes(academy[i].title)
-    && c.links.join() === `${academy[i].url},academy/${c.id}.pdf`),
-    `${academy.length} certificate cards, each with its thumbnail, verification link and PDF`);
+  const byId = Object.fromEntries(academy.map((c) => [c.id, c]));
+  check(cards.length === academy.length && new Set(cards.map((c) => c.id)).size === academy.length
+    && cards.every((c) => byId[c.id] && c.alt.includes(byId[c.id].title) && c.links.join() === `${byId[c.id].url},academy/${c.id}.pdf`),
+    `${academy.length} certificate cards, each shown once, with its thumbnail, verification link and PDF`);
+  // The courses closest to backend work are in view; the rest wait in a closed <details>.
+  const featured = academy.filter((c) => c.featured).map((c) => c.id);
+  check(featured.length === 4 && cards.filter((c) => !c.inside).map((c) => c.id).join() === featured.join(),
+    "the 4 highlighted courses are shown first, outside the list of the rest", featured.join(", "));
+  check(await page.locator("#academy details").count() === 1 && !(await page.getAttribute("#academy details", "open") !== null)
+    && cards.filter((c) => c.inside).length === academy.length - featured.length,
+    `the other ${academy.length - featured.length} courses are in a closed <details>`);
+  check(!(await page.isVisible(`#academy details .cert >> nth=0`)), "the rest of the courses are hidden until the list is opened");
+  await page.click("#academy summary");
+  check(await page.isVisible(`#academy details .cert >> nth=0`), "opening the list shows the rest of the courses");
+  await page.click("#academy summary");
   check(await page.textContent("#academy time") === "Jul 28, 2026", "certificate dates keep their day in every time zone");
   const ogImage = await page.getAttribute('meta[property="og:image"]', "content");
   check(ogImage === "https://wolkowyski.github.io/og.png" && require("fs").existsSync(path.join(__dirname, "..", "og.png")), "og:image points to og.png, which is in the repository");
@@ -102,6 +139,14 @@ async function open(browser, options = {}, initScript, realFonts = false) {
     }
   }
   check(wrong.length === 0, "clicking each block shows its title and links and marks it as pressed", wrong.join(", "));
+  let wrongRole = [];
+  for (const project of site.nodes.flatMap((n) => n.projects)) {
+    await page.click(`.block[data-id="${project.id}"]`);
+    const shown = await page.locator("#detail .detail-role").count() === 1
+      ? await page.textContent("#detail .detail-role") : null;
+    if (project.role ? shown !== `My part: ${project.role.en}` : shown !== null) wrongRole.push(project.id);
+  }
+  check(wrongRole.length === 0, "a project with a role shows it under \"My part\", and only those do", wrongRole.join(", "));
   check(await page.locator('.block[aria-pressed="true"]').count() === 1, "only one block is pressed at a time");
 
   console.log("Languages");
@@ -113,6 +158,12 @@ async function open(browser, options = {}, initScript, realFonts = false) {
   check(await page.getAttribute('button[data-lang="es"]', "aria-pressed") === "true", "the Español button is marked as pressed");
   const cvLinks = { es: await page.getAttribute("[data-i18n-href=cvUrl]", "href") };
   check(/proyecto/.test(await page.textContent(".node-count")), "the node labels are translated");
+  check(await page.textContent("#exp-title") === "Experiencia" && /actualidad/.test(await page.textContent("#jobs")),
+    "the experience section is translated");
+  const withRole = site.nodes.flatMap((n) => n.projects).find((p) => p.role);
+  await page.click(`.block[data-id="${withRole.id}"]`);
+  check(await page.textContent("#detail .detail-role") === `Mi parte: ${withRole.role.es}`, "the role is shown in Spanish under \"Mi parte\"");
+  check(/cursos/.test(await page.textContent("#academy summary")), "the list of the other courses is translated");
   check(/curso/.test(await page.textContent(".cert-group-count")) && (await page.textContent("#academy time")).includes("jul"),
     "the certificate groups and dates are translated");
   check(cvEn.endsWith("-en.pdf") && cvLinks.es.endsWith("-es.pdf") && [cvEn, cvLinks.es].every((f) => require("fs").existsSync(path.join(__dirname, "..", f))),

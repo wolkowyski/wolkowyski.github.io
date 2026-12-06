@@ -166,6 +166,78 @@ h2 {
   font-weight: 600;
 }
 
+/* Experience ------------------------------------------------------- */
+
+.experience h2 {
+  margin-bottom: 1.5rem;
+}
+
+.jobs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 62rem;
+}
+
+/* Same rhythm as the university years: dates on the left, the job on the right. */
+.job {
+  display: grid;
+  grid-template-columns: 12.5rem 1fr; /* fits "ago. 2026 – actualidad" on one line */
+  gap: 0.35rem 1.5rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.job:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.job-when {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.15rem;
+}
+
+.job-body > * {
+  margin: 0;
+}
+
+.job-role {
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.job-org {
+  color: var(--graphite);
+  margin-bottom: 0.55rem;
+}
+
+.job-text {
+  max-width: var(--measure);
+}
+
+.job-stack {
+  color: var(--graphite);
+  margin-top: 0.55rem;
+}
+
+.job-stack-label {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.job-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.55rem;
+  font-weight: 650;
+}
+
 /* Topology: the memorable part ------------------------------------- */
 
 .nodes {
@@ -298,6 +370,18 @@ h2 {
 .detail-text {
   max-width: var(--measure);
   margin: 0 0 0.85rem;
+}
+
+.detail-role {
+  max-width: var(--measure);
+  margin: 0 0 0.85rem;
+  padding-left: 0.85rem;
+  border-left: 2px solid color-mix(in srgb, var(--node) 45%, var(--paper));
+}
+
+.detail-role-label {
+  font-weight: 650;
+  color: var(--node);
 }
 
 .detail-stack {
@@ -440,6 +524,47 @@ h2 {
   margin-top: 2.5rem;
 }
 
+/* The rest of the courses, one click away */
+.cert-rest {
+  margin-top: 2.25rem;
+}
+
+.cert-rest summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 650;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper-deep);
+  cursor: pointer;
+  list-style: none;
+}
+
+.cert-rest summary::-webkit-details-marker {
+  display: none;
+}
+
+.cert-rest summary::before {
+  content: "+";
+  font-weight: 700;
+  width: 0.8em;
+  text-align: center;
+}
+
+.cert-rest[open] summary::before {
+  content: "−";
+}
+
+.cert-rest summary:hover {
+  border-color: var(--graphite);
+}
+
+.cert-rest[open] > .cert-group:first-of-type {
+  margin-top: 1.75rem;
+}
+
 .cert-group-name {
   display: flex;
   flex-wrap: wrap;
@@ -525,6 +650,17 @@ h2 {
   .year,
   .edu li {
     grid-template-columns: 4.5rem 1fr;
+  }
+
+  /* "Jul 2026 – present" does not fit a narrow left column: dates go above the job. */
+  .job {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .job-when {
+    padding-top: 0;
+    color: var(--graphite);
   }
 
   #tools {
