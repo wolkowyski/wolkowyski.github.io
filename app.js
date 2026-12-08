@@ -10,6 +10,10 @@
   const eduEl = document.getElementById("edu");
   const academyEl = document.getElementById("academy-groups");
   const jobsEl = document.getElementById("jobs");
+  const trackRowsEl = document.getElementById("track-rows");
+  // Only on flyrank/: the home page has the elements above, the internship page these two.
+  const trackNodesEl = document.getElementById("track-nodes");
+  const trackListEl = document.getElementById("track-list");
 
   let lang = pickLanguage();
   let selected = site.nodes[0].projects[0].id;
@@ -46,10 +50,11 @@
     return typeof value === "string" ? value : value[lang];
   }
 
-  function findProject(id) {
-    for (const node of site.nodes) {
-      const project = node.projects.find((p) => p.id === id);
-      if (project) return { node, project };
+  // Finds an item and its group by id: a project in its node, or a task in its track.
+  function findIn(groups, key, id) {
+    for (const group of groups) {
+      const item = group[key].find((x) => x.id === id);
+      if (item) return { group, item };
     }
     return null;
   }
@@ -57,7 +62,6 @@
   function renderStaticText() {
     const ui = site.ui[lang];
     document.documentElement.lang = lang;
-    document.title = ui.title;
     document.querySelectorAll("[data-i18n]").forEach((node) => {
       const value = ui[node.dataset.i18n];
       if (typeof value === "string") node.textContent = value;
@@ -72,11 +76,29 @@
     });
   }
 
+  function linkList(className, links) {
+    return el("ul", { class: className },
+      links.map((link) => el("li", {}, [el("a", { href: link.url, text: link[lang] })]))
+    );
+  }
+
+  // A node: a labelled strip of memory with one block per piece of work.
+  function nodeStrip(id, index, name, count, blocks) {
+    return el("div", { class: `node node--${id}` }, [
+      el("div", { class: "node-label" }, [
+        el("span", { class: "node-index", text: index }),
+        el("span", { class: "node-name", text: name }),
+        el("span", { class: "node-count", text: count }),
+      ]),
+      el("div", { class: "node-track", role: "group", "aria-label": name }, blocks),
+    ]);
+  }
+
   function renderNodes() {
     const ui = site.ui[lang];
     nodesEl.replaceChildren(
-      ...site.nodes.map((node, index) => {
-        const blocks = node.projects.map((project, i) =>
+      ...site.nodes.map((node, index) => nodeStrip(node.id, `${ui.node} ${index}`, node.name[lang], ui.projectsIn(node.projects.length),
+        node.projects.map((project, i) =>
           el("button", {
             type: "button",
             class: "block",
@@ -85,24 +107,15 @@
             "aria-pressed": String(project.id === selected),
             "aria-controls": "detail",
           }, [el("span", { text: tr(project.title) })])
-        );
-        return el("div", { class: `node node--${node.id}` }, [
-          el("div", { class: "node-label" }, [
-            el("span", { class: "node-index", text: `${ui.node} ${index}` }),
-            el("span", { class: "node-name", text: node.name[lang] }),
-            el("span", { class: "node-count", text: ui.projectsIn(node.projects.length) }),
-          ]),
-          el("div", { class: "node-track", role: "group", "aria-label": node.name[lang] }, blocks),
-        ]);
-      })
+        )))
     );
   }
 
   function renderDetail() {
     const ui = site.ui[lang];
-    const found = findProject(selected);
+    const found = findIn(site.nodes, "projects", selected);
     if (!found) return;
-    const { node, project } = found;
+    const { group: node, item: project } = found;
     detailEl.className = `detail detail--${node.id}`;
     detailEl.replaceChildren(
       el("p", { class: "detail-kind", text: project.kind[lang] }),
@@ -117,9 +130,7 @@
         el("span", { class: "detail-stack-label", text: `${ui.stack}: ` }),
         project.stack.join(", "),
       ]),
-      el("ul", { class: "detail-links" },
-        project.links.map((link) => el("li", {}, [el("a", { href: link.url, text: link[lang] })]))
-      )
+      linkList("detail-links", project.links)
     );
   }
 
@@ -137,9 +148,7 @@
               el("span", { class: "job-stack-label", text: `${ui.stack}: ` }),
               job.stack.join(", "),
             ])] : []),
-            ...(job.links ? [el("ul", { class: "job-links" },
-              job.links.map((link) => el("li", {}, [el("a", { href: link.url, text: link[lang] })]))
-            )] : []),
+            ...(job.links ? [linkList("job-links", job.links)] : []),
           ]),
         ])
       )
@@ -245,18 +254,111 @@
     academyEl.replaceChildren(certGroup("featured", ui.academyFeatured, featured), details);
   }
 
-  function renderAll() {
-    renderStaticText();
-    renderExperience();
-    renderNodes();
-    renderDetail();
-    renderYears();
-    renderTools();
-    renderEducation();
-    renderAcademy();
+  // FlyRank internship ----------------------------------------------
+
+  const tracks = site.flyrank.tracks;
+  const countOf = (tasks) => {
+    const capstones = tasks.filter((t) => t.capstone).length;
+    return { assignments: tasks.length - capstones, capstones };
+  };
+  const taskWhen = (task) => (task.week ? site.ui[lang].week(task.week) : formatDate(task.date));
+
+  function trackCount(track) {
+    const { assignments, capstones } = countOf(track.tasks);
+    return site.ui[lang].trackCount(assignments, capstones);
   }
 
-  nodesEl.addEventListener("click", (event) => {
+  // Both pages open the internship with the same summary line.
+  function renderInternshipSummary() {
+    document.getElementById("flyrank-summary").textContent = site.ui[lang].flyrankNote({
+      tracks: tracks.length,
+      ...countOf(tracks.flatMap((t) => t.tasks)),
+      hours: site.flyrank.hours,
+    });
+  }
+
+  // Home page: one row per track, with a small strip that previews its blocks.
+  function renderTrackRows() {
+    trackRowsEl.replaceChildren(
+      ...tracks.map((track) =>
+        el("li", { class: `track-row node--${track.id}` }, [
+          el("a", { class: "track-row-name", href: `flyrank/#${track.id}`, text: track.name }),
+          el("span", { class: "track-row-count", text: trackCount(track) }),
+          el("span", { class: "track-row-strip", "aria-hidden": "true" },
+            track.tasks.map((t) => el("i", { class: t.capstone ? "is-capstone" : "" }))),
+        ])
+      )
+    );
+  }
+
+  function taskRow(task) {
+    const ui = site.ui[lang];
+    const alsoFor = tracks.filter((t) => t.sharedCapstone === task.id);
+    return el("li", { class: `job task${task.capstone ? " task--capstone" : ""}`, id: task.id }, [
+      el("span", { class: "job-when" }, [
+        taskWhen(task),
+        el("span", { class: `task-status task-status--${task.status}`, text: ui.status[task.status] }),
+      ]),
+      el("div", { class: "job-body" }, [
+        ...(task.capstone ? [el("p", { class: "task-kind", text: ui.capstone })] : []),
+        el("h3", { class: "job-role", text: task.title }),
+        el("p", { class: "job-text", text: task.text[lang] }),
+        ...alsoFor.map((t) => el("p", { class: "task-note", text: ui.alsoCounts(t.name) })),
+        ...(task.links ? [linkList("job-links", task.links)] : []),
+      ]),
+    ]);
+  }
+
+  function trackSection(track) {
+    const ui = site.ui[lang];
+    const shared = track.sharedCapstone && findIn(tracks, "tasks", track.sharedCapstone);
+    return el("section", { class: `track node--${track.id}`, id: track.id, "aria-labelledby": `${track.id}-title` }, [
+      el("h2", { id: `${track.id}-title`, text: track.name }),
+      el("p", { class: "track-status" }, [
+        ...(track.current ? [`${ui.inProgress} `] : []),
+        ui.qualified(formatDate(track.qualified)),
+        ...(track.certificate ? [" · ", el("a", { href: track.certificate, text: ui.verifyCertificate })] : []),
+      ]),
+      ...(track.links ? [linkList("job-links", track.links)] : []),
+      el("ol", { class: "jobs" }, track.tasks.map(taskRow)),
+      ...(shared ? [el("p", { class: "track-shared" }, [
+        `${ui.sharedLead} `,
+        el("a", { href: `#${shared.item.id}`, text: shared.item.title }),
+        ui.sharedTail(shared.group.name),
+      ])] : []),
+    ]);
+  }
+
+  function renderTrackNodes() {
+    const ui = site.ui[lang];
+    trackNodesEl.replaceChildren(
+      ...tracks.map((track, index) => nodeStrip(track.id, `${ui.track} ${index + 1}`, track.name, trackCount(track),
+        track.tasks.map((task, i) =>
+          el("a", {
+            class: `block block--task${task.capstone ? " block--capstone" : ""}`,
+            href: `#${task.id}`,
+            style: `--n:${index};--i:${i}`,
+          }, [el("span", { class: "block-when", text: taskWhen(task) }), el("span", { text: task.title })])
+        )))
+    );
+  }
+
+  function renderTrackList() {
+    trackListEl.replaceChildren(...tracks.map(trackSection));
+  }
+
+  // Each page has its own containers: a part is rendered only where its container is.
+  function renderAll() {
+    renderStaticText();
+    renderInternshipSummary();
+    [
+      [jobsEl, renderExperience], [nodesEl, renderNodes], [detailEl, renderDetail], [yearsEl, renderYears],
+      [toolsEl, renderTools], [eduEl, renderEducation], [academyEl, renderAcademy],
+      [trackRowsEl, renderTrackRows], [trackNodesEl, renderTrackNodes], [trackListEl, renderTrackList],
+    ].forEach(([container, render]) => container && render());
+  }
+
+  nodesEl?.addEventListener("click", (event) => {
     const block = event.target.closest(".block");
     if (!block || block.dataset.id === selected) return;
     selected = block.dataset.id;
@@ -274,7 +376,7 @@
     if (!button || button.dataset.lang === lang) return;
     lang = button.dataset.lang;
     saveLanguage(lang);
-    nodesEl.classList.add("is-rendered"); // the allocation animation plays only on first load
+    document.querySelector(".nodes").classList.add("is-rendered"); // the allocation animation plays only on first load
     renderAll();
   });
 

@@ -8,6 +8,8 @@
   --systems: #7e2d27;
   --backend: #2747a8;
   --university: #4c6026;
+  --fluency: #80550c;
+  --frontend: #6b3a8a;
   --focus: #2747a8;
 
   --font: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
@@ -76,11 +78,17 @@ main,
 
 .top {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
   padding-top: 1.25rem;
 }
 
-main > section {
+.top-home {
+  font-weight: 700;
+}
+
+main > section,
+.track {
   padding-block: clamp(2.5rem, 6vw, 4.5rem);
   border-top: 1px solid var(--rule);
 }
@@ -113,6 +121,7 @@ h2 {
 .lang {
   display: flex;
   gap: 0.25rem;
+  margin-left: auto;
 }
 
 .lang button {
@@ -252,6 +261,8 @@ h2 {
 .node--systems { --node: var(--systems); }
 .node--backend { --node: var(--backend); }
 .node--university { --node: var(--university); }
+.node--fluency { --node: var(--fluency); }
+.node--frontend { --node: var(--frontend); }
 
 .node-label {
   display: flex;
@@ -318,9 +329,32 @@ h2 {
   --fill: color-mix(in srgb, var(--node) 24%, var(--paper));
 }
 
-.block[aria-pressed="true"] {
+.block[aria-pressed="true"],
+.block--capstone {
   background: var(--node);
   color: #fff;
+}
+
+/* On the internship page, blocks are links to the assignment, with its week on top.
+   They are narrower, so the seven pieces of a track fit one strip on a wide screen. */
+.block--task {
+  width: clamp(8.75rem, 11.2vw, 9.5rem);
+  font-size: 0.9375rem;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+/* The capstone keeps the full width: the biggest partition of its node. */
+.block--capstone {
+  width: clamp(10.75rem, 15vw, 12.5rem);
+}
+
+.block-when {
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
 
 /* One orchestrated moment: partitions get allocated left to right on load */
@@ -372,7 +406,8 @@ h2 {
   margin: 0 0 0.85rem;
 }
 
-.detail-role {
+.detail-role,
+.task-note {
   max-width: var(--measure);
   margin: 0 0 0.85rem;
   padding-left: 0.85rem;
@@ -529,7 +564,8 @@ h2 {
   margin-top: 2.25rem;
 }
 
-.cert-rest summary {
+.cert-rest summary,
+.pill {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -540,6 +576,7 @@ h2 {
   background: var(--paper-deep);
   cursor: pointer;
   list-style: none;
+  text-decoration: none;
 }
 
 .cert-rest summary::-webkit-details-marker {
@@ -557,7 +594,8 @@ h2 {
   content: "−";
 }
 
-.cert-rest summary:hover {
+.cert-rest summary:hover,
+.pill:hover {
   border-color: var(--graphite);
 }
 
@@ -616,6 +654,141 @@ h2 {
   font-size: 0.9375rem;
 }
 
+/* FlyRank internship ---------------------------------------------- */
+
+/* Home page: one row per track, with a strip that previews its blocks. */
+.track-rows {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 62rem;
+}
+
+/* Flex instead of a grid: the pieces wrap to new lines on phones and with large text. */
+.track-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--rule);
+}
+
+.track-row:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.track-row-name,
+.track-row-count {
+  flex: 0 1 15rem;
+}
+
+.track-row-name {
+  font-weight: 700;
+  color: var(--node);
+}
+
+.track-row-strip {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--paper-deep);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+.track-row-strip i {
+  width: 1.15rem;
+  height: 1.6rem;
+  background: color-mix(in srgb, var(--node) 22%, var(--paper));
+  border-left: 3px solid var(--node);
+  border-radius: 3px;
+}
+
+.track-row-strip .is-capstone {
+  background: var(--node);
+}
+
+.track-row-count {
+  color: var(--graphite);
+}
+
+.internship-more {
+  margin: 1.75rem 0 0;
+}
+
+/* Internship page */
+.intro--flyrank h1 {
+  font-size: clamp(2.75rem, 8vw, 6rem);
+}
+
+.intro--flyrank .role {
+  max-width: 48ch;
+}
+
+.track h2 {
+  color: var(--node);
+}
+
+.track-status {
+  margin: 0;
+  color: var(--graphite);
+}
+
+.track .jobs {
+  margin-top: 1.75rem;
+}
+
+.task {
+  scroll-margin-top: 1rem;
+}
+
+.task .job-when {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+/* The capstone is the filled block on the strip, and the tinted row in the list. */
+.task--capstone,
+.task:target {
+  background: color-mix(in srgb, var(--node) 8%, var(--paper));
+}
+
+.task--capstone {
+  padding-inline: 1rem;
+}
+
+.task-kind {
+  color: var(--node);
+  font-weight: 650;
+}
+
+.task-status {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--graphite);
+  padding: 0 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+
+.task-status--approved {
+  color: #fff;
+  background: var(--node);
+  border-color: var(--node);
+}
+
+.task-note {
+  margin: 0.55rem 0 0;
+}
+
+.track-shared {
+  max-width: var(--measure);
+  margin: 1.25rem 0 0;
+}
+
 /* Footer ----------------------------------------------------------- */
 
 .foot {
@@ -661,6 +834,12 @@ h2 {
   .job-when {
     padding-top: 0;
     color: var(--graphite);
+  }
+
+  .task .job-when {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
   }
 
   #tools {

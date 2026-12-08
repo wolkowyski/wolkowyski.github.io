@@ -49,14 +49,17 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      # Every link of the page: the repositories, releases and certificate pages in
+      # Every link of the two pages: the repositories, releases and certificate pages in
       # data.js, and the ones in index.html and the README. Checked by hand instead:
       # LinkedIn answers 999 to any client that is not a logged-in browser, and the
       # Informatorio campus does not answer GitHub's runners (it does from Argentina).
+      # Links to the internship page (flyrank/) are checked against this checkout: a pull
+      # request that adds the page runs before it is published.
       - uses: lycheeverse/lychee-action@v2.9.0
         with:
           args: >-
             --no-progress --max-retries 3 --timeout 30
             --exclude "linkedin\.com" --exclude "campus-informatorio\.chaco\.gob\.ar" --exclude "^mailto:" --exclude "localhost"
-            index.html data.js README.md cv/en.html cv/es.html
+            --remap "^https://wolkowyski\.github\.io/flyrank/$ file://${{ github.workspace }}/flyrank/index.html"
+            index.html flyrank/index.html data.js README.md cv/en.html cv/es.html
           fail: true

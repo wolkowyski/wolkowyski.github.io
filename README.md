@@ -7,6 +7,8 @@ My portfolio page: **[wolkowyski.github.io](https://wolkowyski.github.io/)**, in
 
 It opens with my work experience (the FlyRank internship, the UTN FRRe computer lab and the family business), and then the projects, laid out like the NUMA nodes that [Monitor NUMA](https://github.com/wolkowyski/numa-monitor) draws: one node per kind of work, one block per project. Backend and data comes first, and the page opens with a backend project selected. Pick a block to see what it does; team projects also say which part was mine.
 
+A second page, [wolkowyski.github.io/flyrank](https://wolkowyski.github.io/flyrank/), has everything I handed in during the FlyRank AI internship: one node per track (AI Fluency, Backend AI Engineering and Front-end AI Engineering), one block per assignment, and below each track its assignments by week, with the status the portal shows, the links and the capstone.
+
 ![The projects section: three nodes (backend and data, systems and hardware, university) with one block per project, and the detail of the selected one](docs/projects.png)
 
 ## How it is built
@@ -16,8 +18,8 @@ Plain HTML, CSS and JavaScript, with no framework and no build step. GitHub Page
 ```mermaid
 flowchart LR
     D["data.js<br/>all the text, in English and Spanish"] --> A["app.js<br/>renders experience, nodes,<br/>detail, years and certificates"]
-    I["index.html<br/>page structure"] --> A
-    A --> P(["the page"])
+    I["index.html and flyrank/index.html<br/>page structure"] --> A
+    A --> P(["the two pages"])
     L{"language"} -->|"saved choice,<br/>else the browser's"| A
     T["test/site.test.js<br/>Chromium with Playwright"] -.->|"checks"| P
 ```
@@ -25,8 +27,9 @@ flowchart LR
 | File | What it has |
 |---|---|
 | `index.html` | Page structure and the tags for link previews (`og.png`) |
+| `flyrank/index.html` | The internship page, with the same `data.js`, `app.js` and `styles.css` |
 | `data.js` | All the content, in English and Spanish |
-| `app.js` | Renders the experience, the projects, the project selector and the language switch |
+| `app.js` | Renders both pages: the experience, the projects, the project selector, the internship and the language switch |
 | `styles.css` | Styles: palette, type and layout |
 | `cv/` | The CV in English and Spanish: `en.html` and `es.html`, and the PDFs printed from them |
 | `academy/` | The 20 Anthropic Academy certificates: a thumbnail (`.webp`) and the original PDF of each |
@@ -38,6 +41,10 @@ python -m http.server 8000
 ```
 
 and open <http://localhost:8000>.
+
+## FlyRank internship
+
+The internship lives in `data.js` under `flyrank.tracks`. Each track lists its tasks in week order; a task has an `id`, a `week` (or a `date`), the `title` from the portal, a one-line `text` in both languages, a `status` (`approved`, `submitted` or `review`) and optional `links`. Adding an assignment is adding one entry there: the block, the row and the counts on both pages come from it. A capstone has `capstone: true`, and a track whose certificate counts another track's capstone names it in `sharedCapstone`, so it is described once.
 
 ## Anthropic Academy
 
