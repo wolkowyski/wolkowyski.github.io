@@ -1,4 +1,12 @@
-// All page content, in English and Spanish. app.js renders it.
+// All page content, in English and Spanish. app.js renders it on both pages
+// (index.html and flyrank/index.html).
+
+// FlyRank track certificates: listed under education and on each track of the internship page.
+const FLYRANK_CERTIFICATES = {
+  backend: "https://internship.flyrank.ai/verify/FR-D11-17E5A-519AB?first_name=Braian",
+  fluency: "https://internship.flyrank.ai/verify/FR-D11-C2310-32E8F?first_name=Braian",
+};
+
 window.SITE = {
   ui: {
     en: {
@@ -30,6 +38,25 @@ window.SITE = {
       certificateOf: (title) => `Certificate of completion: ${title}`,
       expTitle: "Experience",
       myPart: "My part",
+      flyrankTitle: "FlyRank internship",
+      flyrankOpen: "Every assignment, track by track",
+      flyrankNote: (c) => `Backend AI Engineering intern at FlyRank AI, remote, since July 2026: ${c.tracks} tracks, ${c.assignments} assignments and ${c.capstones} capstones so far, and ${c.hours} hours in the portal's hour log as of December 2026.`,
+      frTitle: "FlyRank internship · Braian Wolkowyski",
+      frHeading: "FlyRank AI internship",
+      frLede: "The internship is self-paced and split into tracks. A track's certificate needs five of its own assignments and an accepted capstone. Here is everything I handed in, with the status the portal shows for it.",
+      frMapTitle: "Tracks",
+      frMapNote: "One node per track, in the order I took them, and one block per assignment, by week. The filled block is the capstone. Pick a block to go to it.",
+      track: "Track",
+      week: (n) => `Week ${n}`,
+      trackCount: (assignments, capstones) => `${assignments} assignments${capstones ? " and a capstone" : ""}`,
+      qualified: (date) => `Certificate requirements met on ${date}`,
+      inProgress: "Track in progress.",
+      verifyCertificate: "verify the certificate",
+      capstone: "Capstone",
+      status: { approved: "Approved", submitted: "Submitted", review: "In review" },
+      sharedLead: "The capstone FlyRank counts for this certificate is",
+      sharedTail: (track) => `, from ${track}, where it is described.`,
+      alsoCounts: (track) => `FlyRank also counts it as the ${track} capstone.`,
     },
     es: {
       title: "Braian Wolkowyski · Desarrollador backend",
@@ -60,6 +87,25 @@ window.SITE = {
       certificateOf: (title) => `Certificado de finalización: ${title}`,
       expTitle: "Experiencia",
       myPart: "Mi parte",
+      flyrankTitle: "Pasantía en FlyRank",
+      flyrankOpen: "Todas las tareas, trayecto por trayecto",
+      flyrankNote: (c) => `Pasante de Backend AI Engineering en FlyRank AI, remoto, desde julio de 2026: ${c.tracks} trayectos, ${c.assignments} tareas y ${c.capstones} proyectos finales hasta ahora, y ${String(c.hours).replace(".", ",")} horas en el registro del portal a diciembre de 2026.`,
+      frTitle: "Pasantía en FlyRank · Braian Wolkowyski",
+      frHeading: "Pasantía en FlyRank AI",
+      frLede: "La pasantía es a ritmo propio y está dividida en trayectos. El certificado de cada trayecto pide cinco tareas propias y un proyecto final aceptado. Acá está todo lo que entregué, con el estado que muestra el portal.",
+      frMapTitle: "Trayectos",
+      frMapNote: "Un nodo por trayecto, en el orden en que los hice, y un bloque por tarea, por semana. El bloque lleno es el proyecto final. Elegí un bloque para ir a él.",
+      track: "Trayecto",
+      week: (n) => `Semana ${n}`,
+      trackCount: (assignments, capstones) => `${assignments} tareas${capstones ? " y un proyecto final" : ""}`,
+      qualified: (date) => `Requisitos del certificado cumplidos el ${date}`,
+      inProgress: "Trayecto en curso.",
+      verifyCertificate: "verificar el certificado",
+      capstone: "Proyecto final",
+      status: { approved: "Aprobada", submitted: "Enviada", review: "En revisión" },
+      sharedLead: "El proyecto final que FlyRank cuenta para este certificado es",
+      sharedTail: (track) => `, de ${track}, donde está descripto.`,
+      alsoCounts: (track) => `FlyRank también lo cuenta como proyecto final de ${track}.`,
     },
   },
 
@@ -71,11 +117,12 @@ window.SITE = {
       place: { en: "Remote", es: "Remoto" },
       when: { en: "Jul 2026 – present", es: "jul. 2026 – actualidad" },
       text: {
-        en: "Completed the Backend AI Engineering and AI Fluency tracks: backend services, data pipelines and LLM workflows. My capstone, CompetitorWatch API, ingests a competitor's catalog page by page, normalizes prices and stock, caches the raw pages and upserts the results, with signed, expiring tokens on the write routes.",
-        es: "Completé los trayectos Backend AI Engineering y AI Fluency: servicios backend, pipelines de datos y flujos con LLMs. Mi proyecto final, CompetitorWatch API, ingiere el catálogo de un competidor página por página, normaliza precios y stock, guarda las páginas en caché y hace upsert de los resultados, con tokens firmados y con vencimiento en las rutas que modifican datos.",
+        en: "Completed the Backend AI Engineering and AI Fluency tracks, and now in Front-end AI Engineering: backend services, data pipelines, LLM workflows and accessible, tested interfaces. My backend capstone, CompetitorWatch API, ingests a competitor's catalog page by page, normalizes prices and stock, caches the raw pages and upserts the results, with signed, expiring tokens on the write routes.",
+        es: "Completé los trayectos Backend AI Engineering y AI Fluency, y ahora curso Front-end AI Engineering: servicios backend, pipelines de datos, flujos con LLMs e interfaces accesibles y probadas. Mi proyecto final de backend, CompetitorWatch API, ingiere el catálogo de un competidor página por página, normaliza precios y stock, guarda las páginas en caché y hace upsert de los resultados, con tokens firmados y con vencimiento en las rutas que modifican datos.",
       },
       stack: ["Python", "FastAPI", "SQLite", "JWT"],
       links: [
+        { en: "Every assignment, by track", es: "Todas las tareas, por trayecto", url: "flyrank/" },
         { en: "CompetitorWatch API", es: "CompetitorWatch API", url: "https://github.com/wolkowyski/competitor-watch-api" },
       ],
     },
@@ -100,6 +147,276 @@ window.SITE = {
       },
     },
   ],
+
+  // The FlyRank internship, as the portal shows it (internship.flyrank.ai/intern/submissions).
+  // Rendered on the home page as a summary and in full on flyrank/. Tasks go in week order:
+  // adding an assignment is adding one entry to its track's tasks.
+  // status: "approved", "submitted" or "review" (the portal's "In Review").
+  // A capstone has capstone: true. sharedCapstone names a capstone from another track that
+  // FlyRank also counts for this one, so it is described once.
+  flyrank: {
+    hours: 107.5, // the portal's hour log, December 2026
+    tracks: [
+      {
+        id: "fluency",
+        name: "AI Fluency",
+        qualified: "2026-10-07",
+        certificate: FLYRANK_CERTIFICATES.fluency,
+        tasks: [
+          {
+            id: "fl-audit",
+            week: 1,
+            title: "AI Workflow Audit and Tool Setup",
+            status: "review",
+            text: {
+              en: "An audit of 13 of my tasks, three of them picked as targets with a definition of success, and a Claude Project set up with custom instructions.",
+              es: "Una auditoría de 13 de mis tareas, tres de ellas elegidas como objetivo con su definición de éxito, y un proyecto de Claude configurado con instrucciones propias.",
+            },
+          },
+          {
+            id: "fl-proving",
+            week: 1,
+            title: "What Are You Proving?",
+            status: "submitted",
+            text: {
+              en: "A one-paragraph proof statement for my portfolio: one claim, the one person it is for and the one action I want from them.",
+              es: "Una declaración de un párrafo para mi portafolio: una afirmación, la persona a la que va dirigida y la acción que espero de ella.",
+            },
+          },
+          {
+            id: "fl-prompt-ladder",
+            week: 2,
+            title: "The Prompt Ladder",
+            status: "submitted",
+            text: {
+              en: "A weak prompt from my own track improved over five versions, one layer at a time, comparing the output at every step.",
+              es: "Un prompt flojo de mi propio trayecto, mejorado en cinco versiones, de a una capa por vez, comparando la salida en cada paso.",
+            },
+          },
+          {
+            id: "fl-consistency",
+            date: "2026-07-24",
+            title: "Consistency, Not Talent (and Frame, Not Upstage)",
+            status: "submitted",
+            text: {
+              en: "A live session on judgment: the few design choices that make a portfolio look intentional, a design that frames the work instead of upstaging it, and when a real screenshot beats an AI image.",
+              es: "Una sesión en vivo sobre criterio: las pocas decisiones de diseño que hacen que un portafolio se vea pensado, un diseño que enmarca el trabajo en vez de taparlo, y cuándo una captura real le gana a una imagen hecha con IA.",
+            },
+          },
+          {
+            id: "fl-identity",
+            week: 3,
+            title: "Decide Once: Build Your Identity Kit",
+            status: "submitted",
+            text: {
+              en: "The identity kit for my portfolio: two typefaces, a four-color palette and one line of mood, a precision console where the case studies stay the loudest thing on the page.",
+              es: "El kit de identidad de mi portafolio: dos tipografías, una paleta de cuatro colores y una línea de clima, una consola de precisión donde los casos de estudio son lo que más se hace notar.",
+            },
+          },
+          {
+            id: "send-the-link",
+            week: 8,
+            capstone: true,
+            title: "Send the Link: Launch, Demo & Story",
+            status: "approved",
+            text: {
+              en: "A protocol for adding each new case study to my portfolio, the next one named (a resilient web scraping pipeline), a calendar reminder to do it, and an honest retrospective of the build.",
+              es: "Un protocolo para sumar cada caso de estudio nuevo al portafolio, el próximo ya elegido (un pipeline de web scraping resiliente), un recordatorio en el calendario para hacerlo y un balance honesto de lo construido.",
+            },
+          },
+        ],
+      },
+      {
+        id: "backend",
+        name: "Backend AI Engineering",
+        qualified: "2026-10-16",
+        certificate: FLYRANK_CERTIFICATES.backend,
+        tasks: [
+          {
+            id: "be-crud",
+            week: 2,
+            title: "Build your first CRUD API",
+            status: "submitted",
+            text: {
+              en: "A task API in FastAPI, in memory, with Swagger docs and every status code checked with curl.",
+              es: "Una API de tareas en FastAPI, en memoria, con documentación Swagger y cada código de estado comprobado con curl.",
+            },
+          },
+          {
+            id: "be-database",
+            week: 3,
+            title: "Connecting to the database",
+            status: "submitted",
+            text: {
+              en: "The same API on SQLite with the same contract: the table created on start, seed data, persistence across restarts and the required SQL queries.",
+              es: "La misma API sobre SQLite con el mismo contrato: la tabla creada al arrancar, datos iniciales, persistencia entre reinicios y las consultas SQL pedidas.",
+            },
+          },
+          {
+            id: "be-docker",
+            week: 3,
+            title: "Containerize your stack",
+            status: "submitted",
+            text: {
+              en: "FastAPI and PostgreSQL 16 in Docker Compose, with a Postgres repository in place of SQLite and the routes and schemas untouched. The data survives docker compose down.",
+              es: "FastAPI y PostgreSQL 16 en Docker Compose, con un repositorio de Postgres en lugar de SQLite y las rutas y esquemas intactos. Los datos sobreviven a docker compose down.",
+            },
+          },
+          {
+            id: "be-auth",
+            week: 4,
+            title: "Auth: login and protect",
+            status: "submitted",
+            text: {
+              en: "Login through Supabase Auth and JWT Bearer verification as a reusable FastAPI dependency, with the protected routes usable from Swagger.",
+              es: "Inicio de sesión con Supabase Auth y verificación de JWT Bearer como una dependencia reutilizable de FastAPI, con las rutas protegidas usables desde Swagger.",
+            },
+          },
+          {
+            id: "be-scraper",
+            week: 5,
+            title: "The polite scraper",
+            status: "submitted",
+            text: {
+              en: "Crawls the first three pages of a catalog (60 books) with a 500 ms delay, caches the HTML, validates every item with Pydantic and logs broken URLs instead of stopping. Five unit tests.",
+              es: "Recorre las tres primeras páginas de un catálogo (60 libros) con 500 ms de espera, guarda el HTML en caché, valida cada ítem con Pydantic y registra las URLs rotas en vez de frenar. Cinco pruebas unitarias.",
+            },
+          },
+          {
+            id: "be-10x",
+            week: 8,
+            capstone: true,
+            title: "Your 10x Solution: CompetitorWatch API",
+            status: "approved",
+            text: {
+              en: "Ingests a competitor's catalog page by page, normalizes prices and stock, caches the raw pages and upserts everything into SQLite, with signed, expiring JWTs on the write routes. It puts five concepts from the program together: API, database, authentication, caching and scraping.",
+              es: "Ingiere el catálogo de un competidor página por página, normaliza precios y stock, guarda las páginas en caché y hace upsert de todo en SQLite, con JWT firmados y con vencimiento en las rutas que modifican datos. Junta cinco conceptos del programa: API, base de datos, autenticación, caché y scraping.",
+            },
+            links: [
+              { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/competitor-watch-api" },
+            ],
+          },
+        ],
+      },
+      {
+        id: "frontend",
+        name: "Front-end AI Engineering",
+        qualified: "2026-12-07",
+        current: true,
+        sharedCapstone: "send-the-link",
+        links: [
+          { en: "Frontend lab", es: "Laboratorio de frontend", url: "https://wolkowyski.github.io/flyrank-frontend-lab/" },
+          { en: "Lab repository", es: "Repositorio del laboratorio", url: "https://github.com/wolkowyski/flyrank-frontend-lab" },
+        ],
+        tasks: [
+          {
+            id: "fe-toolchain",
+            week: 1,
+            title: "Environment and AI toolchain",
+            status: "submitted",
+            text: {
+              en: "The lab repository itself: license, a CLAUDE.md with the stack and the rules, Conventional Commits, and Claude Code critiquing the README, with its suggestions applied.",
+              es: "El propio repositorio del laboratorio: licencia, un CLAUDE.md con el stack y las reglas, Conventional Commits, y Claude Code criticando el README, con sus sugerencias aplicadas.",
+            },
+            links: [
+              { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/flyrank-frontend-lab" },
+              { en: "Screenshot", es: "Captura", url: "https://github.com/wolkowyski/flyrank-frontend-lab/tree/main/docs/fe-01" },
+            ],
+          },
+          {
+            id: "fe-workflow-drill",
+            week: 2,
+            title: "The AI-assisted workflow drill",
+            status: "submitted",
+            text: {
+              en: "Saved scenes for the LED strip bench, built twice, from a one-line prompt and from a precise spec, with a write-up that compares the two diffs and names the mistakes the AI made.",
+              es: "Escenas guardadas para el banco de la tira LED, hechas dos veces, con un prompt de una línea y con una especificación precisa, y un informe que compara los dos diffs y nombra los errores de la IA.",
+            },
+            links: [
+              { en: "Try it", es: "Probarlo", url: "https://wolkowyski.github.io/flyrank-frontend-lab/strip-bench/" },
+              { en: "Write-up", es: "Informe", url: "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/docs/fe-04/WORKFLOW.md" },
+              { en: "Round 1 branch", es: "Rama de la ronda 1", url: "https://github.com/wolkowyski/flyrank-frontend-lab/tree/drill/ronda-1-vaga" },
+              { en: "Round 2 branch", es: "Rama de la ronda 2", url: "https://github.com/wolkowyski/flyrank-frontend-lab/tree/drill/ronda-2-precisa" },
+            ],
+          },
+          {
+            id: "fe-accessible",
+            week: 4,
+            title: "Accessible component fundamentals",
+            status: "submitted",
+            text: {
+              en: "A modal, tabs and a disclosure written by hand against the APG patterns, shown next to shadcn/ui, with notes on what Radix handles that mine had missed.",
+              es: "Un modal, pestañas y un desplegable escritos a mano según los patrones del APG, al lado de shadcn/ui, con notas sobre lo que Radix resuelve y a los míos se les había pasado.",
+            },
+            links: [
+              { en: "Try it", es: "Probarlo", url: "https://wolkowyski.github.io/flyrank-frontend-lab/playground/" },
+              { en: "Code", es: "Código", url: "https://github.com/wolkowyski/flyrank-frontend-lab/tree/main/playground" },
+              { en: "Notes", es: "Notas", url: "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/playground/NOTES.md" },
+            ],
+          },
+          {
+            id: "fe-buttons",
+            week: 6,
+            title: "Buttons with a Brain: Motion & State Micro-interactions",
+            status: "submitted",
+            text: {
+              en: "Two buttons from one component and one set of motion timings, through loading, success, error and disabled, with a pure state machine that drops extra clicks and reduced motion respected.",
+              es: "Dos botones de un mismo componente y un mismo juego de tiempos, que pasan por carga, éxito, error y deshabilitado, con una máquina de estados pura que descarta los clics de más y respeto por el movimiento reducido.",
+            },
+            links: [
+              { en: "Try it", es: "Probarlo", url: "https://wolkowyski.github.io/flyrank-frontend-lab/buttons/" },
+              { en: "Timing notes", es: "Notas de tiempos", url: "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/buttons/README.md" },
+            ],
+          },
+          {
+            id: "fe-3d",
+            week: 7,
+            title: "Your First 3D Experience on the Web",
+            status: "submitted",
+            text: {
+              en: "The LED strip behind my monitor in React Three Fiber, driven by the real protocol from my OpenRGB driver, and loaded only when it comes into view, behind a still poster.",
+              es: "La tira LED de atrás de mi monitor en React Three Fiber, manejada con el protocolo real de mi driver de OpenRGB, y cargada recién cuando entra en pantalla, detrás de un póster fijo.",
+            },
+            links: [
+              { en: "Try it", es: "Probarlo", url: "https://wolkowyski.github.io/flyrank-frontend-lab/strip-bench/" },
+              { en: "Performance notes", es: "Notas de rendimiento", url: "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/strip-bench/README.md" },
+            ],
+          },
+          {
+            id: "fe-shader",
+            week: 8,
+            title: "Signature Hero: A Fullscreen Shader",
+            status: "submitted",
+            text: {
+              en: "A GLSL fragment shader on raw WebGL2 that draws the four nodes of this portfolio as light, leaning toward the cursor, with a still frame for reduced motion.",
+              es: "Un fragment shader en GLSL sobre WebGL2 puro que dibuja los cuatro nodos de este portafolio como luz, inclinándose hacia el cursor, con un cuadro fijo para el movimiento reducido.",
+            },
+            links: [
+              { en: "See it", es: "Verlo", url: "https://wolkowyski.github.io/flyrank-frontend-lab/hero/" },
+              { en: "Commented shader", es: "Shader comentado", url: "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/hero/hero.frag" },
+            ],
+          },
+          {
+            id: "fe-ship-it",
+            week: 8,
+            capstone: true,
+            title: "Ship It: Cursada",
+            status: "submitted",
+            text: {
+              en: "Reads each course's syllabus with Chrome's built-in AI and builds one study agenda for the term, at no cost to anyone. The audit caught the home page jumping when saved data loaded (layout shift 0.457) and brought it to 0; axe finds no WCAG 2.2 AA violations.",
+              es: "Lee los programas de cada materia con la IA que trae Chrome y arma una sola agenda de estudio del cuatrimestre, sin costo para nadie. La auditoría detectó que la página principal saltaba al cargar los datos guardados (desplazamiento de 0,457) y lo bajó a 0; axe no encuentra violaciones de WCAG 2.2 AA.",
+            },
+            links: [
+              { en: "Open the app", es: "Abrir la app", url: "https://cursada-wolkowyski.vercel.app" },
+              { en: "Repository", es: "Repositorio", url: "https://github.com/wolkowyski/cursada" },
+              { en: "Audit", es: "Auditoría", url: "https://github.com/wolkowyski/cursada/blob/main/docs/AUDIT.md" },
+              { en: "Reflection", es: "Reflexión", url: "https://github.com/wolkowyski/cursada/blob/main/docs/REFLECTION.md" },
+            ],
+          },
+        ],
+      },
+    ],
+  },
 
   nodes: [
     {
@@ -424,8 +741,8 @@ window.SITE = {
 
   education: [
     { what: { en: "Information Systems Engineering, 4th year, Beca Manuel Belgrano", es: "Ingeniería en Sistemas de Información, 4.º año, Beca Manuel Belgrano" }, where: "UTN, Facultad Regional Resistencia", when: "2023–" },
-    { what: { en: "Backend AI Engineering track, as an intern", es: "Trayecto Backend AI Engineering, como pasante" }, where: "FlyRank AI", when: "2026", url: "https://internship.flyrank.ai/verify/FR-D11-17E5A-519AB?first_name=Braian" },
-    { what: { en: "AI Fluency track, as an intern", es: "Trayecto AI Fluency, como pasante" }, where: "FlyRank AI", when: "2026", url: "https://internship.flyrank.ai/verify/FR-D11-C2310-32E8F?first_name=Braian" },
+    { what: { en: "Backend AI Engineering track, as an intern", es: "Trayecto Backend AI Engineering, como pasante" }, where: "FlyRank AI", when: "2026", url: FLYRANK_CERTIFICATES.backend },
+    { what: { en: "AI Fluency track, as an intern", es: "Trayecto AI Fluency, como pasante" }, where: "FlyRank AI", when: "2026", url: FLYRANK_CERTIFICATES.fluency },
     { what: { en: "Generative AI Foundations (12 h)", es: "Generative AI Foundations (12 h)" }, where: "AWS Academy", when: "2026", url: "https://www.credly.com/badges/45460ab6-fbf3-4e7f-88d4-d617ce499073" },
     { what: { en: "Web Development: Python, Django, SQL, OOP and functional programming (200 h)", es: "Desarrollo Web: Python, Django, SQL, POO y programación funcional (200 h)" }, where: "Informatorio, Gobierno del Chaco", when: "2025", url: "https://campus-informatorio.chaco.gob.ar/mod/customcert/verify_certificate.php?code=8t2eyH3d4r&qrcode=1" },
     { what: { en: "Introduction to Programming: HTML, CSS, Git and GitHub (56 h)", es: "Introducción a la Programación: HTML, CSS, Git y GitHub (56 h)" }, where: "Informatorio, Gobierno del Chaco", when: "2025", url: "https://campus-informatorio.chaco.gob.ar/mod/customcert/verify_certificate.php?code=xCQI2jhhQb&qrcode=1" },

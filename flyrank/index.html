@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="frTitle">FlyRank internship · Braian Wolkowyski</title>
+  <meta name="description" content="Every assignment and capstone of Braian Wolkowyski's FlyRank AI internship, by track: AI Fluency, Backend AI Engineering and Front-end AI Engineering.">
+  <meta property="og:title" content="FlyRank internship · Braian Wolkowyski">
+  <meta property="og:description" content="Every assignment and capstone, track by track: AI Fluency, Backend AI Engineering and Front-end AI Engineering.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wolkowyski.github.io/flyrank/">
+  <link rel="canonical" href="https://wolkowyski.github.io/flyrank/">
+  <meta name="theme-color" content="#E9EDEA">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="top">
+    <a class="top-home" href="../">Braian Wolkowyski</a>
+    <nav class="lang" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="es" aria-pressed="false">Español</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="intro intro--flyrank" aria-labelledby="fr-title">
+      <h1 id="fr-title" data-i18n="frHeading">FlyRank AI internship</h1>
+      <p class="role" id="flyrank-summary"></p>
+      <p class="lede" data-i18n="frLede">The internship is self-paced and split into tracks.</p>
+    </section>
+
+    <section class="topology" aria-labelledby="map-title">
+      <div class="section-head">
+        <h2 id="map-title" data-i18n="frMapTitle">Tracks</h2>
+        <p data-i18n="frMapNote">One node per track, and one block per assignment, by week.</p>
+      </div>
+      <div class="nodes" id="track-nodes"></div>
+      <noscript><p>This page needs JavaScript to list the assignments. The Frontend ones are also in the <a href="https://wolkowyski.github.io/flyrank-frontend-lab/">lab</a>.</p></noscript>
+    </section>
+
+    <div id="track-list"></div>
+  </main>
+
+  <footer class="foot">
+    <p data-i18n="foot">Written by hand, no framework. Hosted on GitHub Pages.</p>
+    <p><a href="https://github.com/wolkowyski/wolkowyski.github.io" data-i18n="source">Source code</a></p>
+  </footer>
+
+  <script src="../data.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>
