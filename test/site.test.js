@@ -103,7 +103,7 @@ async function open(browser, options = {}, initScript, realFonts = false, url = 
     `the internship section has one row per track (${tracks.length}), each linking to its part of flyrank/`, trackLinks.join(", "));
   check(await page.getAttribute(".internship-more a", "href") === "flyrank/", "the internship section links to the internship page");
   const summary = await page.textContent("#flyrank-summary");
-  check(/\b16 assignments and 3 capstones\b/.test(summary), "the internship summary counts assignments and capstones from data.js", summary);
+  check(/\b17 assignments and 3 capstones\b/.test(summary), "the internship summary counts assignments and capstones from data.js", summary);
 
   check(site.teamWithoutRole.length === 0, "every team project says which part was mine, in both languages", site.teamWithoutRole.join(", "));
 

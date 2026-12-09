@@ -340,6 +340,20 @@ window.SITE = {
             ],
           },
           {
+            id: "fe-react-ai",
+            week: 3,
+            title: "React app development with AI",
+            status: "submitted",
+            text: {
+              en: "Light hunt, a search app over artworks about light from the Cleveland Museum of Art's open API, built from six small prompts with explicit limits, plus eight fixes I made by hand, each in its own commit.",
+              es: "Light hunt, un buscador de obras sobre la luz de la API abierta del Museo de Arte de Cleveland, hecho con seis prompts chicos con límites explícitos, más ocho correcciones que hice a mano, cada una en su propio commit.",
+            },
+            links: [
+              { en: "Try it", es: "Probarlo", url: "https://wolkowyski.github.io/flyrank-frontend-lab/light-hunt/" },
+              { en: "Prompts and fixes", es: "Prompts y correcciones", url: "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/light-hunt/README.md" },
+            ],
+          },
+          {
             id: "fe-accessible",
             week: 4,
             title: "Accessible component fundamentals",
