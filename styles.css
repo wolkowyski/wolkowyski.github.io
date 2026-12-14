@@ -690,6 +690,7 @@ h2 {
 
 .track-row-strip {
   display: flex;
+  flex-wrap: wrap; /* the Frontend track has 15 blocks: they would overflow 320 px */
   gap: 3px;
   padding: 3px;
   background: var(--paper-deep);

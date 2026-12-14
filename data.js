@@ -5,6 +5,7 @@
 const FLYRANK_CERTIFICATES = {
   backend: "https://internship.flyrank.ai/verify/FR-D11-17E5A-519AB?first_name=Braian",
   fluency: "https://internship.flyrank.ai/verify/FR-D11-C2310-32E8F?first_name=Braian",
+  frontend: "https://internship.flyrank.ai/verify/FR-D11-763AD-D9E27?first_name=Braian",
 };
 
 window.SITE = {
@@ -117,8 +118,8 @@ window.SITE = {
       place: { en: "Remote", es: "Remoto" },
       when: { en: "Jul 2026 – present", es: "jul. 2026 – actualidad" },
       text: {
-        en: "Completed the Backend AI Engineering and AI Fluency tracks, and now in Front-end AI Engineering: backend services, data pipelines, LLM workflows and accessible, tested interfaces. My backend capstone, CompetitorWatch API, ingests a competitor's catalog page by page, normalizes prices and stock, caches the raw pages and upserts the results, with signed, expiring tokens on the write routes.",
-        es: "Completé los trayectos Backend AI Engineering y AI Fluency, y ahora curso Front-end AI Engineering: servicios backend, pipelines de datos, flujos con LLMs e interfaces accesibles y probadas. Mi proyecto final de backend, CompetitorWatch API, ingiere el catálogo de un competidor página por página, normaliza precios y stock, guarda las páginas en caché y hace upsert de los resultados, con tokens firmados y con vencimiento en las rutas que modifican datos.",
+        en: "Completed the Backend AI Engineering, AI Fluency and Front-end AI Engineering tracks: backend services, data pipelines, LLM workflows and accessible, tested interfaces. My backend capstone, CompetitorWatch API, ingests a competitor's catalog page by page, normalizes prices and stock, caches the raw pages and upserts the results, with signed, expiring tokens on the write routes.",
+        es: "Completé los trayectos Backend AI Engineering, AI Fluency y Front-end AI Engineering: servicios backend, pipelines de datos, flujos con LLMs e interfaces accesibles y probadas. Mi proyecto final de backend, CompetitorWatch API, ingiere el catálogo de un competidor página por página, normaliza precios y stock, guarda las páginas en caché y hace upsert de los resultados, con tokens firmados y con vencimiento en las rutas que modifican datos.",
       },
       stack: ["Python", "FastAPI", "SQLite", "JWT"],
       links: [
@@ -155,7 +156,7 @@ window.SITE = {
   // A capstone has capstone: true. sharedCapstone names a capstone from another track that
   // FlyRank also counts for this one, so it is described once.
   flyrank: {
-    hours: 107.5, // the portal's hour log, December 2026
+    hours: 148.5, // the portal's hour log, December 2026
     tracks: [
       {
         id: "fluency",
@@ -302,11 +303,12 @@ window.SITE = {
         id: "frontend",
         name: "Front-end AI Engineering",
         qualified: "2026-12-07",
-        current: true,
+        certificate: FLYRANK_CERTIFICATES.frontend,
         sharedCapstone: "send-the-link",
         links: [
           { en: "Frontend lab", es: "Laboratorio de frontend", url: "https://wolkowyski.github.io/flyrank-frontend-lab/" },
           { en: "Lab repository", es: "Repositorio del laboratorio", url: "https://github.com/wolkowyski/flyrank-frontend-lab" },
+          { en: "Light designer", es: "Light designer", url: "https://light-designer-rouge.vercel.app" },
         ],
         tasks: [
           {
@@ -354,6 +356,21 @@ window.SITE = {
             ],
           },
           {
+            id: "fe-skeleton",
+            week: 3,
+            title: "Capstone skeleton, deployed",
+            status: "submitted",
+            text: {
+              en: "Light designer starts here: a Next.js App Router app on Vercel with every screen of its spec as a route, Server Components by default, Tailwind on the lab's tokens and a health page with the deployment, the commit and the lab's last CI run.",
+              es: "Acá arranca Light designer: una app de Next.js con App Router en Vercel, con cada pantalla de su especificación como ruta, Server Components por defecto, Tailwind sobre los tokens del laboratorio y una página de estado con el deploy, el commit y la última corrida de CI del laboratorio.",
+            },
+            links: [
+              { en: "See it", es: "Verlo", url: "https://light-designer-rouge.vercel.app" },
+              { en: "Health page", es: "Página de estado", url: "https://light-designer-rouge.vercel.app/health" },
+              { en: "Spec", es: "Especificación", url: "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/light-designer/SPEC.md" },
+            ],
+          },
+          {
             id: "fe-accessible",
             week: 4,
             title: "Accessible component fundamentals",
@@ -366,6 +383,51 @@ window.SITE = {
               { en: "Try it", es: "Probarlo", url: "https://wolkowyski.github.io/flyrank-frontend-lab/playground/" },
               { en: "Code", es: "Código", url: "https://github.com/wolkowyski/flyrank-frontend-lab/tree/main/playground" },
               { en: "Notes", es: "Notas", url: "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/playground/NOTES.md" },
+            ],
+          },
+          {
+            id: "fe-streaming",
+            week: 4,
+            title: "Streaming AI chat interface",
+            status: "submitted",
+            text: {
+              en: "A chat that answers word by word through the Vercel AI SDK and Groq's free tier, with Stop mid-answer, several turns, the key kept on the server and a labeled demo mode when there is no key.",
+              es: "Un chat que responde palabra por palabra con el AI SDK de Vercel y el plan gratuito de Groq, con Stop a mitad de la respuesta, varios turnos, la clave guardada en el servidor y un modo demo rotulado cuando no hay clave.",
+            },
+            links: [
+              { en: "Try it", es: "Probarlo", url: "https://light-designer-rouge.vercel.app" },
+              { en: "Chat route", es: "Ruta del chat", url: "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/light-designer/src/app/api/chat/route.ts" },
+              { en: "Chat component", es: "Componente del chat", url: "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/light-designer/src/components/chat/Chat.tsx" },
+            ],
+          },
+          {
+            id: "fe-tools",
+            week: 5,
+            title: "Tool results and structured output in the UI",
+            status: "submitted",
+            text: {
+              en: "A designScene tool with a Zod schema that runs on the server and returns the exact protocol frames for the strip. The UI draws it as a scene card with four distinct states, error included, and applying it to the strip takes a click.",
+              es: "Una herramienta designScene con esquema de Zod que corre en el servidor y devuelve los frames exactos del protocolo para la tira. La interfaz la dibuja como una tarjeta de escena con cuatro estados distintos, error incluido, y aplicarla a la tira pide un clic.",
+            },
+            links: [
+              { en: "Try it", es: "Probarlo", url: "https://light-designer-rouge.vercel.app" },
+              { en: "The tool", es: "La herramienta", url: "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/light-designer/src/lib/ai/tools.ts" },
+              { en: "Scene card", es: "Tarjeta de escena", url: "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/light-designer/src/components/chat/ToolPart.tsx" },
+            ],
+          },
+          {
+            id: "fe-errors",
+            week: 5,
+            title: "Error states, empty states, edge cases",
+            status: "submitted",
+            text: {
+              en: "Offline, a stream cut in the middle, rate limits and bad tool output each show a designed message with a Retry that works, and the empty states lead somewhere useful. A cut stream counts as a cut even when Vercel closes it cleanly.",
+              es: "Sin conexión, un stream cortado a la mitad, límites de uso y una salida inválida de la herramienta muestran cada uno un mensaje diseñado con un Reintentar que funciona, y los estados vacíos llevan a algo útil. Un stream cortado cuenta como corte aunque Vercel lo cierre de forma prolija.",
+            },
+            links: [
+              { en: "Try it", es: "Probarlo", url: "https://light-designer-rouge.vercel.app" },
+              { en: "Error sentences", es: "Mensajes de error", url: "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/light-designer/src/lib/ai/errors.ts" },
+              { en: "Transport", es: "Transporte", url: "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/light-designer/src/lib/ai/transport.ts" },
             ],
           },
           {
@@ -383,6 +445,20 @@ window.SITE = {
             ],
           },
           {
+            id: "fe-testing",
+            week: 6,
+            title: "Testing pass",
+            status: "submitted",
+            text: {
+              en: "Component tests with Testing Library, queried by role and label, for every message part, the tool card and a validated form, the AI route mocked, and a Playwright run of the main flow. CI blocks the merge to main: 225 tests in 26 files.",
+              es: "Pruebas de componentes con Testing Library, buscando por rol y etiqueta, para cada tipo de parte del mensaje, la tarjeta de la herramienta y un formulario validado, la ruta de IA simulada y una corrida de Playwright del flujo principal. CI bloquea el merge a main: 225 pruebas en 26 archivos.",
+            },
+            links: [
+              { en: "Chat tests", es: "Pruebas del chat", url: "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/light-designer/src/components/chat/Chat.test.tsx" },
+              { en: "CI workflow", es: "Flujo de CI", url: "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/.github/workflows/ci.yml" },
+            ],
+          },
+          {
             id: "fe-3d",
             week: 7,
             title: "Your First 3D Experience on the Web",
@@ -394,6 +470,19 @@ window.SITE = {
             links: [
               { en: "Try it", es: "Probarlo", url: "https://wolkowyski.github.io/flyrank-frontend-lab/strip-bench/" },
               { en: "Performance notes", es: "Notas de rendimiento", url: "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/strip-bench/README.md" },
+            ],
+          },
+          {
+            id: "fe-audit",
+            week: 7,
+            title: "Accessibility and performance audit",
+            status: "submitted",
+            text: {
+              en: "Lighthouse, WAVE, a keyboard-only pass and NVDA's speech log against production. It found a focus drop after every answer, a streamed answer that NVDA never read aloud and a hydration error only bots saw. After the fixes, Lighthouse mobile scores 100 in all four categories.",
+              es: "Lighthouse, WAVE, un recorrido solo con teclado y el registro de voz de NVDA contra producción. Encontró que el foco se perdía después de cada respuesta, que NVDA nunca leía la respuesta en streaming y un error de hidratación que solo veían los bots. Con los arreglos, Lighthouse móvil da 100 en las cuatro categorías.",
+            },
+            links: [
+              { en: "Audit", es: "Auditoría", url: "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/light-designer/AUDIT.md" },
             ],
           },
           {
@@ -411,11 +500,26 @@ window.SITE = {
             ],
           },
           {
+            id: "fe-production",
+            week: 8,
+            title: "Production deployment and README",
+            status: "submitted",
+            text: {
+              en: "Production on Vercel with the AI route guarded against abuse (a rate limit per address, size caps and a 30-second limit), a cross-browser pass in Chrome, Firefox, Safari and an iPhone profile, and a README a stranger can run from, including where the AI got it wrong.",
+              es: "Producción en Vercel con la ruta de IA protegida contra abusos (un límite de pedidos por dirección, topes de tamaño y 30 segundos como máximo), una pasada en Chrome, Firefox, Safari y un perfil de iPhone, y un README con el que cualquiera puede correrla, incluidos los errores de la IA.",
+            },
+            links: [
+              { en: "Open the app", es: "Abrir la app", url: "https://light-designer-rouge.vercel.app" },
+              { en: "README", es: "README", url: "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/light-designer/README.md" },
+              { en: "Limits", es: "Límites", url: "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/light-designer/src/lib/ai/limits.ts" },
+            ],
+          },
+          {
             id: "fe-ship-it",
             week: 8,
             capstone: true,
             title: "Ship It: Cursada",
-            status: "submitted",
+            status: "approved",
             text: {
               en: "Reads each course's syllabus with Chrome's built-in AI and builds one study agenda for the term, at no cost to anyone. The audit caught the home page jumping when saved data loaded (layout shift 0.457) and brought it to 0; axe finds no WCAG 2.2 AA violations.",
               es: "Lee los programas de cada materia con la IA que trae Chrome y arma una sola agenda de estudio del cuatrimestre, sin costo para nadie. La auditoría detectó que la página principal saltaba al cargar los datos guardados (desplazamiento de 0,457) y lo bajó a 0; axe no encuentra violaciones de WCAG 2.2 AA.",
@@ -756,6 +860,7 @@ window.SITE = {
   education: [
     { what: { en: "Information Systems Engineering, 4th year, Beca Manuel Belgrano", es: "Ingeniería en Sistemas de Información, 4.º año, Beca Manuel Belgrano" }, where: "UTN, Facultad Regional Resistencia", when: "2023–" },
     { what: { en: "Backend AI Engineering track, as an intern", es: "Trayecto Backend AI Engineering, como pasante" }, where: "FlyRank AI", when: "2026", url: FLYRANK_CERTIFICATES.backend },
+    { what: { en: "Front-end AI Engineering track, as an intern", es: "Trayecto Front-end AI Engineering, como pasante" }, where: "FlyRank AI", when: "2026", url: FLYRANK_CERTIFICATES.frontend },
     { what: { en: "AI Fluency track, as an intern", es: "Trayecto AI Fluency, como pasante" }, where: "FlyRank AI", when: "2026", url: FLYRANK_CERTIFICATES.fluency },
     { what: { en: "Generative AI Foundations (12 h)", es: "Generative AI Foundations (12 h)" }, where: "AWS Academy", when: "2026", url: "https://www.credly.com/badges/45460ab6-fbf3-4e7f-88d4-d617ce499073" },
     { what: { en: "Web Development: Python, Django, SQL, OOP and functional programming (200 h)", es: "Desarrollo Web: Python, Django, SQL, POO y programación funcional (200 h)" }, where: "Informatorio, Gobierno del Chaco", when: "2025", url: "https://campus-informatorio.chaco.gob.ar/mod/customcert/verify_certificate.php?code=8t2eyH3d4r&qrcode=1" },
