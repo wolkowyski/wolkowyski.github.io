@@ -1,6 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#e9edea"/>
-  <rect x="4" y="7" width="12" height="18" rx="2.5" fill="#7e2d27"/>
-  <rect x="17.5" y="7" width="5" height="18" rx="2" fill="#2747a8"/>
-  <rect x="24" y="7" width="4" height="18" rx="1.5" fill="#4c6026"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>BW</title>
+  <rect width="64" height="64" rx="14" fill="#0e1311"/>
+  <g fill="none" stroke="#eef2ef" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 15v34M12 15h8.5a7.5 7.5 0 0 1 0 15H12M12 30h9.5a9.5 9.5 0 0 1 0 19H12"/>
+    <path d="M33 15l4.6 34 5.2-21 5.2 21L52.6 15"/>
+  </g>
+  <circle cx="12" cy="15" r="5" fill="#6b8fff"/>
+  <circle cx="52.6" cy="15" r="5" fill="#db6659"/>
+  <circle cx="12" cy="49" r="5" fill="#c285eb"/>
+  <circle cx="48" cy="49" r="5" fill="#a3c75c"/>
 </svg>

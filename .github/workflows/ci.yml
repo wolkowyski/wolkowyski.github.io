@@ -39,8 +39,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      # Each CV still fits on one page, with the real font, and shows no phone number.
-      - run: npm run cv -- --check
+      # Builds both PDFs and checks each still fits on one page, with the real font, and shows no phone number.
+      - run: npm run cv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cv-pdf
+          path: cv/*.pdf
 
   links:
     runs-on: ubuntu-24.04
