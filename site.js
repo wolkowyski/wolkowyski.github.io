@@ -100,10 +100,11 @@ function REVEAL() {
     for (const e of es) if (e.isIntersecting) {
       const el = e.target;
       io.unobserve(el);
-      el.classList.add("go");
+      if (el.hasAttribute("data-enter")) { el.classList.add("go"); void el.offsetWidth; el.classList.remove("pre"); continue; }
+      el.classList.add("rvon");
       void el.offsetWidth;
-      el.classList.remove("pre");
-      const done = () => { el.classList.remove("rv", "rvh", "go"); el.removeEventListener("transitionend", end); };
+      el.classList.remove("rvp");
+      const done = () => { el.classList.remove("rv", "rvh", "rvon"); el.removeEventListener("transitionend", end); };
       const end = (ev) => { if (ev.target === el) done(); };
       el.addEventListener("transitionend", end);
       setTimeout(done, 2600);
@@ -112,7 +113,7 @@ function REVEAL() {
   const below = (el) => el.getBoundingClientRect().top > innerHeight;
   const add = (el, i, cls) => {
     if (el.closest(own) || !below(el)) return;
-    el.classList.add(cls, "pre");
+    el.classList.add(cls, "rvp");
     el.style.setProperty("--ri", Math.min(i, 7));
     io.observe(el);
   };

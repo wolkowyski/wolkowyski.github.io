@@ -415,7 +415,7 @@ mask-image:linear-gradient(90deg,#0000,#000 28px,#000 calc(100% - 28px),#0000),l
 .edumk{list-style:none;margin:0;padding:0}
 .edumk li{position:absolute;left:var(--at);display:flex;flex-direction:column;gap:1px;padding-left:12px;border-left:2px solid var(--k);font-size:14.5px;white-space:nowrap}
 .edumk li.up{bottom:calc(100% - 74px);padding-bottom:8px}
-.edumk li.dn{top:86px;padding-top:44px;left:auto;right:calc(100% - var(--at));padding-left:0;padding-right:12px;border-left:0;border-right:2px solid var(--k);text-align:right;align-items:flex-end}
+.edumk li.dn{top:86px;padding-top:62px;left:auto;right:calc(100% - var(--at));padding-left:0;padding-right:12px;border-left:0;border-right:2px solid var(--k);text-align:right;align-items:flex-end}
 .edumk li::before{content:"";position:absolute;left:-7px;width:12px;height:12px;border-radius:50%;background:var(--k);box-shadow:0 0 0 4px color-mix(in srgb,var(--k) 22%,transparent)}
 .edumk li.up::before{bottom:-12px}.edumk li.dn::before{top:-12px;left:auto;right:-7px}
 .edumk time{font:12.5px var(--mono);color:var(--gr)}
@@ -907,11 +907,10 @@ background:radial-gradient(circle,var(--g) 0 4px,color-mix(in srgb,var(--g) 30%,
 .certs a{font-weight:700;color:var(--green)}
 
 /* entradas al bajar (site.js, REVEAL): suben y se enfocan una vez, en cascada dentro de cada lista */
-.rv.pre{opacity:0;transform:translateY(28px) scale(.985)}
-.rvh.pre{opacity:0;transform:translateY(.45em);filter:blur(10px);clip-path:inset(0 0 100% 0)}
-.rv.go{transition:opacity .7s cubic-bezier(.2,.7,.2,1) calc(var(--ri,0)*80ms),transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--ri,0)*80ms)}
-.rvh.go{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.8,.2,1),filter .9s ease-out,clip-path 1s cubic-bezier(.6,0,.2,1)}
-.rvh{clip-path:inset(-.3em -.3em -.3em -.3em)}
+.rv.rvp{opacity:0;transform:translateY(28px) scale(.985)}
+.rvh.rvp{opacity:0;transform:translateY(.45em);filter:blur(10px)}
+.rv.rvon{transition:opacity .7s cubic-bezier(.2,.7,.2,1) calc(var(--ri,0)*80ms),transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--ri,0)*80ms)}
+.rvh.rvon{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.8,.2,1),filter .9s ease-out}
 /* entre páginas: el enlace del área se agranda hasta ser el encabezado de la página nueva */
 @view-transition{navigation:auto}
 ::view-transition-group(area){animation-duration:.65s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
