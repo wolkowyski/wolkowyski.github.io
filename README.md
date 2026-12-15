@@ -13,7 +13,7 @@ Three more pages go deeper:
 - [facultad/](https://wolkowyski.github.io/facultad/): the 36 subjects of the Ingeniería en Sistemas plan at UTN FRRe, by year or by area, and the projects I made in each.
 - [laboratorio/](https://wolkowyski.github.io/laboratorio/): the UTN FRRe computer lab where I work, with a map of its rooms, the computers in each and what the job is.
 
-![The projects section: three nodes (backend and data, systems and hardware, university) with one block per project, and the detail of the selected one](docs/projects.png)
+![The projects section as a map of four areas (backend and data, systems and hardware, frontend, university), with one block per project and real screenshots of the biggest ones](docs/projects.png)
 
 ## How it is built
 
