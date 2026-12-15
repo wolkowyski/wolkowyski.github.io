@@ -66,15 +66,23 @@ const UNI=(function(){
  function stop(){clearTimeout(timer);timer=0;pbtn.setAttribute("aria-pressed","false");pbtn.querySelector("span").textContent=t("Reproducir");}
  function play(){
   if(map.classList.contains("byarea"))setView("year");
-  stop();if(RM()){setYear(2027,false);return;}
+  stop();if(RM()){setYear(2026,false);return;}
   pbtn.setAttribute("aria-pressed","true");pbtn.querySelector("span").textContent=t("Reproduciendo");
   let i=0;setYear(2022,false);
-  const step=()=>{setYear(YEARS[i],true);i++;if(i<YEARS.length)timer=setTimeout(step,1100);else timer=setTimeout(stop,900);};
+  const step=()=>{setYear(YEARS[i],true);i++;if(i<YEARS.length)timer=setTimeout(step,1100);else timer=setTimeout(()=>{setYear(2026,true);stop();},1300);};
   timer=setTimeout(step,250);
  }
  yrs.addEventListener("click",e=>{const b=e.target.closest("button");if(b){stop();setYear(+b.dataset.y,true);}});
  pbtn.addEventListener("click",()=>timer?stop():play());
- map.addEventListener("click",e=>{const b=e.target.closest(".ucell");if(!b)return;const n=+b.dataset.n;sel=sel===n?0:n;mark(sel);detail(sel);});
+ /* en el celular el detalle se abre debajo de la materia tocada, no arriba de la lista */
+ const home=det.parentNode,one=matchMedia("(max-width:640px)"),slot=document.createElement("li");slot.className="uslot";
+ function place(){
+  if(one.matches&&sel){cell(sel).closest("li").after(slot);slot.appendChild(det);}
+  else if(det.parentNode!==home){home.appendChild(det);slot.remove();}
+  if(sel&&!one.matches&&matchMedia("(max-width:860px)").matches&&det.getBoundingClientRect().top<0)det.scrollIntoView({block:"start",behavior:RM()?"auto":"smooth"});
+ }
+ one.addEventListener("change",place);
+ map.addEventListener("click",e=>{const b=e.target.closest(".ucell");if(!b)return;if(timer){stop();setYear(2026,false);}const n=+b.dataset.n;sel=sel===n?0:n;mark(sel);detail(sel);place();});
  map.addEventListener("pointerover",e=>{const b=e.target.closest(".ucell");if(b&&!sel&&e.pointerType==="mouse"){mark(+b.dataset.n);detail(+b.dataset.n);}});
  map.addEventListener("pointerout",e=>{const b=e.target.closest(".ucell");if(b&&!sel&&e.pointerType==="mouse"&&!b.contains(e.relatedTarget)){mark(0);detail(0);}});
  map.addEventListener("focusin",e=>{const b=e.target.closest(".ucell");if(b&&!sel){mark(+b.dataset.n);detail(+b.dataset.n);}});

@@ -1,13 +1,14 @@
 // Opens the four pages (index.html, flyrank/, facultad/, laboratorio/) in a real browser
 // (Chromium, through Playwright), in English and in Spanish, and checks that every text has
 // its English version, that relative links point to files of the repository, and that
-// nothing throws a JavaScript error.
+// nothing throws a JavaScript error. axe checks accessibility (contrast, names, headings).
 //   npm ci && npx playwright install chromium && npm test
 // PAGE points to another copy of the home page (for example the published site).
 const fs = require("fs");
 const { fileURLToPath, pathToFileURL } = require("url");
 const path = require("path");
 const { chromium } = require("playwright");
+const { default: AxeBuilder } = require("@axe-core/playwright");
 
 const ROOT = path.join(__dirname, "..");
 const PAGE_URL = process.env.PAGE || pathToFileURL(path.join(ROOT, "index.html")).href;
@@ -109,9 +110,15 @@ async function open(browser, url, lang, options = {}) {
     check(academy.filter((h) => /^https:\/\/verify\.skilljar\.com\/c\/[a-z0-9]{12}$/.test(h)).length === 20, "the Anthropic Academy folder links its 20 verifications");
     check(academy.filter((h) => h.startsWith("academy/")).every((h) => resolves(h, PAGES[0][1])), "the highlighted courses open their PDF in academy/");
     await page.click('#folds [data-pile="fr"]');
-    check((await page.locator('#clist a[href="flyrank/"]').count()) === 3, "the FlyRank folder leads to the internship page");
+    check((await page.locator('#clist a[href="flyrank/#f-cert"]').count()) === 3, "the FlyRank folder leads to the internship certificates");
     const cv = await page.getAttribute(".hcta a[data-href-en]", "href");
     check(/cv-en\.pdf$/.test(cv) && resolves(cv, PAGES[0][1]), "the CV button opens the English CV in English", cv);
+    const ld = await page.$eval('script[type="application/ld+json"]', (s) => s.textContent);
+    let person = null; try { person = JSON.parse(ld); } catch (e) { /* checked below */ }
+    check(person && person["@type"] === "Person" && !/@/.test(JSON.stringify(person.email || "")), "the search engine card is valid JSON and has no email");
+    await page.goto(PAGES[0][1] + "#p-vitales");
+    await page.waitForTimeout(700);
+    check(/EcoSys Vitales/.test(await page.textContent("#pview")) && (await page.locator('#pview .row[aria-pressed="true"]').count()) === 1, "#p-vitales opens that project");
     check(errors.length === 0, "no JavaScript errors while browsing", errors.join(" | "));
     // The switch reloads the page, so wait for that navigation and not for the current load state.
     await Promise.all([page.waitForNavigation({ waitUntil: "load" }), page.click(".hnav [data-lang-switch]")]);
@@ -133,6 +140,10 @@ async function open(browser, url, lang, options = {}) {
     await page.waitForTimeout(300);
     check(/Signature Hero/.test(await page.textContent("#fdet")), "#fe-shader opens that assignment");
     check((await page.locator("#cases .case").count()) === 3, "the three cases are drawn");
+    await page.click('#fmode [data-m="list"]');
+    const rows = await page.evaluate(() => ({ rows: document.querySelectorAll("#viz .frow, .flist .frow").length, tasks: T[cur].tasks.length }));
+    check(rows.rows > 0 && rows.rows === rows.tasks, "the list view shows one row per assignment", JSON.stringify(rows));
+    check(await page.evaluate(() => T.every((t) => t.tasks.every((k) => k[5] !== "review"))), "no assignment is marked as in review");
     check((await page.locator('#certs a[href^="https://internship.flyrank.ai/verify/"]').count()) === 3, "each track links its certificate");
     check(errors.length === 0, "no JavaScript errors", errors.join(" | "));
     await context.close();
@@ -146,6 +157,7 @@ async function open(browser, url, lang, options = {}) {
     await page.click(".ucell.gh >> nth=0");
     const links = await page.$$eval("#udet a", (as) => as.map((a) => a.href));
     check(links.length > 0 && links.every((h) => h.startsWith("https://github.com/wolkowyski/")), "a subject links its projects on GitHub", links.join(", "));
+    check((await page.locator('a[href="https://www.frre.utn.edu.ar/carreras/Carreras_de_Grado/ISI/"]').count()) === 1, "the page links the official curriculum");
     check(errors.length === 0, "no JavaScript errors", errors.join(" | "));
     await context.close();
   }
@@ -177,7 +189,26 @@ async function open(browser, url, lang, options = {}) {
     const { context, page, errors } = await open(browser, url, "es", { viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
     const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     check(over <= 0, `${name}: no sideways scroll at 375 px`, `${over}px wider`);
+    const nav = await page.$$eval("[data-area-head] .nscroll a, .hnav .nscroll a", (as) => as.filter((a) => a.getBoundingClientRect().width > 0).length);
+    check(nav >= 3, `${name}: the menu links are there on a phone`, `${nav} shown`);
+    if (name === "facultad") {
+      check((await page.evaluate(() => UNI.year())) === 2026, "facultad: with reduced motion the plan opens on 4th year");
+      await page.click(".ucell >> nth=30");
+      check((await page.locator(".uslot #udet").count()) === 1, "facultad: on a phone the detail opens under the tapped subject");
+    }
     check(errors.length === 0, `${name}: no JavaScript errors with reduced motion`, errors.join(" | "));
+    await context.close();
+  }
+
+  // Only serious and critical problems fail the run; the rest is printed so it can be fixed later.
+  console.log("Accessibility (axe)");
+  for (const [name, url] of PAGES) {
+    const { context, page } = await open(browser, url, "es", { reducedMotion: "reduce" });
+    // The number on each certificate folder repeats the count written under it and is hidden from screen readers: decoration.
+    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).exclude(".fold .fr").analyze();
+    const bad = violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+    for (const v of violations) console.log(`        ${v.impact} ${v.id} (${v.nodes.length}): ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`);
+    check(bad.length === 0, `${name}: axe finds no serious accessibility problem`, bad.map((v) => v.id).join(", "));
     await context.close();
   }
 

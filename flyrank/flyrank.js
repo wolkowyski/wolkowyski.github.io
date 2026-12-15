@@ -1,7 +1,7 @@
 // FlyRank AI internship: the three tracks, their assignments and the three cases.
 const T=[
  {id:"fluency",name:"AI Fluency",l:"#e0a43a",d:"#80550c",viz:"chain",leg:"Arriba de cada título, lo que dejó esa entrega. El punto grande es el proyecto final.",out:{"fl-audit":"13 a 3","fl-proving":"1 párrafo","fl-prompt-ladder":"5 versiones","fl-consistency":"Criterio","fl-identity":"2 + 4 + 1","send-the-link":"Protocolo"},q:"2026-10-07",cert:"https://internship.flyrank.ai/verify/FR-D11-C2310-32E8F?first_name=Braian",cap:"Seis entregas sobre cómo trabajar con IA, y cada una dejó algo concreto.",bus:null,tasks:[
-  ["fl-audit",1,"AI Workflow Audit and Tool Setup","Una auditoría de 13 de mis tareas, tres elegidas como objetivo con su definición de éxito, y un proyecto de Claude configurado con instrucciones propias.",[],"review"],
+  ["fl-audit",1,"AI Workflow Audit and Tool Setup","Una auditoría de 13 de mis tareas, tres elegidas como objetivo con su definición de éxito, y un proyecto de Claude configurado con instrucciones propias.",[]],
   ["fl-proving",1,"What Are You Proving?","Una declaración de un párrafo para mi portafolio: una afirmación, la persona a la que va dirigida y la acción que espero de ella.",[]],
   ["fl-prompt-ladder",2,"The Prompt Ladder","Un prompt flojo de mi propio trayecto, mejorado en cinco versiones, de a una capa por vez, comparando la salida en cada paso.",[]],
   ["fl-consistency",2,"Consistency, Not Talent","Una sesión en vivo sobre criterio: las pocas decisiones de diseño que hacen que un portafolio se vea pensado.",[]],
@@ -65,7 +65,17 @@ tabs.innerHTML=T.map((t,i)=>'<button type="button" class="tab" role="tab" id="ta
 $("#certs").innerHTML=T.map((t,i)=>'<div style="--d:'+t.d+'"><span class="seal" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="ring" cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="11.5"/><path d="M15 20.5l3.4 3.4L25.5 17"/></svg></span><b>'+esc(t.name)+'</b>'+tf('Requisitos cumplidos el {d}.',{d:fmtDate(t.q,1)})+' <a href="'+esc(t.cert)+'">'+I18N.t('Verificar')+'</a></div>').join("");
 function goF(id,block){goTo($("#"+id),block||64);}
 const lab=k=>esc(tf('Semana {n}',{n:k[1]}))+': '+esc(k[2])+(k[5]==="cap"?esc(t(", proyecto final")):"");
+let mode="viz";
+/* la lista muestra todas las entregas con su título y qué se puede abrir de cada una */
+function tagsOf(t,k){const g=[];if(k[5]==="cap")g.push(I18N.t("Proyecto final"));
+ if(k[4].some(l=>/^(Probarlo|Verlo)$/.test(l[0])))g.push(I18N.t("Demo"));
+ if(k[4].some(l=>/^Repositorio$/.test(l[0])))g.push(I18N.t("Repositorio"));
+ if(k[6]||(t.bus&&t.bus.ids.includes(k[0])&&k[5]!=="cap"))g.push(I18N.t("En un caso"));return g;}
+function listHTML(t){
+ return '<ol class="flist" role="group" aria-label="'+esc(tf('Entregas de {t}',{t:t.name}))+'">'+t.tasks.map((k,i)=>'<li><button type="button" class="frow tk'+(k[5]==="cap"?" cap":"")+'" data-i="'+i+'" aria-pressed="false" tabindex="-1"><span class="w">'+esc(tf('Semana {n}',{n:k[1]}))+'</span><b>'+esc(k[2])+'</b><span class="ft">'+tagsOf(t,k).map(x=>'<i>'+esc(x)+'</i>').join("")+'</span></button></li>').join("")+'</ol>';
+}
 function vizHTML(t){
+ if(mode==="list")return listHTML(t);
  const g=' role="group" aria-label="'+esc(tf('Entregas de {t}',{t:t.name}))+'"';
  if(t.viz==="leds")return '<div class="pcb"><div class="leds"'+g+'>'+t.tasks.map((k,i)=>'<button type="button" class="led tk'+(k[5]==="cap"?" cap":"")+'" style="--l:'+t.l+';--i:'+i+'" data-i="'+i+'" aria-pressed="false" aria-label="'+lab(k)+'" tabindex="-1"><i></i><span class="w">'+k[1]+'</span></button>').join("")+'</div><svg class="busv" id="bus" aria-hidden="true"></svg></div>';
  if(t.viz==="stack"){const ci=t.tasks.findIndex(k=>k[5]==="cap"),c=t.tasks[ci];
@@ -77,7 +87,7 @@ const tks=()=>[...viz.querySelectorAll(".tk")].sort((a,b)=>a.dataset.i-b.dataset
 function renderTrack(anim){
  const t=T[cur];panel.style.setProperty("--l",t.l);panel.style.setProperty("--d",t.d);panel.setAttribute("aria-labelledby","tab-"+t.id);
  [...tabs.children].forEach((b,i)=>{b.setAttribute("aria-selected",i===cur);b.tabIndex=i===cur?0:-1;});
- $("#cap1").textContent=t.cap;$("#legend").textContent=t.leg;
+ $("#cap1").textContent=t.cap;$("#legend").textContent=mode==="list"?I18N.t("En orden de semana. Tocá una para ver su detalle."):t.leg;
  viz.innerHTML=vizHTML(t);
  select(t.tasks.length-1,false);drawBus();power(anim);
 }
@@ -85,7 +95,7 @@ function select(i,focus){
  const t=T[cur],k=t.tasks[i];sel=i;
  tks().forEach(b=>{const j=+b.dataset.i;b.setAttribute("aria-pressed",j===i);b.tabIndex=j===i?0:-1;});
  if(focus)tks()[i].focus();
- const badge=k[5]==="cap"?'<span class="badge">'+I18N.t('Proyecto final aprobado')+'</span>':k[5]==="review"?'<span class="badge rv">'+I18N.t('En revisión')+'</span>':"";
+ const badge=k[5]==="cap"?'<span class="badge">'+I18N.t('Proyecto final aprobado')+'</span>':"";
  const inBus=t.bus&&t.bus.ids.includes(k[0])&&k[5]!=="cap";
  const caseId=k[6]||(inBus?t.bus.c:null);
  fdet.innerHTML=badge+'<div class="k">'+tf('Semana {n}',{n:k[1]})+(inBus?esc(tf(', parte de {t}',{t:t.bus.name})):'')+'</div><h4>'+esc(k[2])+'</h4><p>'+esc(k[3])+'</p>'+(k[4].length?'<div class="links">'+k[4].map(l=>'<a href="'+esc(l[1])+'">'+esc(l[0])+'</a>').join("")+'</div>':"")+(caseId?'<a href="#'+caseId+'" class="tocase" data-case="'+caseId+'">'+esc(tf('Ver el caso de {t}',{t:CASES.find(c=>c.id===caseId).t}))+'</a>':"");
@@ -126,6 +136,9 @@ viz.addEventListener("click",e=>{const b=e.target.closest(".tk");if(b)select(+b.
 viz.addEventListener("keydown",e=>{const n=T[cur].tasks.length;let i=sel;
  if(e.key==="ArrowRight"||e.key==="ArrowUp")i=(sel+1)%n;else if(e.key==="ArrowLeft"||e.key==="ArrowDown")i=(sel-1+n)%n;else if(e.key==="Home")i=0;else if(e.key==="End")i=n-1;else return;
  e.preventDefault();select(i,true);});
+$("#fmode").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b||b.dataset.m===mode)return;mode=b.dataset.m;
+ $("#fmode").querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===mode));
+ const keep=sel;renderTrack(false);select(keep,false);});
 fdet.addEventListener("click",e=>{const a=e.target.closest("[data-case]");if(!a)return;e.preventDefault();history.pushState(null,"","#"+a.dataset.case);goF(a.dataset.case,72);});
 renderTrack(false);tks().forEach(e=>e.classList.remove("on"));
 new IntersectionObserver(([en])=>{if(en.isIntersecting&&!seen){seen=true;power(true);}},{threshold:.5}).observe(viz);

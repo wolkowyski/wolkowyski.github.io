@@ -57,7 +57,10 @@
     const other = lang === "es" ? "en" : "es";
     b.lang = other;
     b.textContent = b.dataset.langSwitch === "long" ? (other === "en" ? "English" : "Español") : other.toUpperCase();
-    b.setAttribute("aria-label", other === "en" ? "Read this page in English" : "Ver esta página en español");
+    // The name starts with the visible text, so voice control finds the button by what it shows.
+    const say = other === "en" ? "read this page in English" : "ver esta página en español";
+    if (b.dataset.langSwitch === "long") b.removeAttribute("aria-label");
+    else b.setAttribute("aria-label", b.textContent + ", " + say);
     b.addEventListener("click", (e) => { e.preventDefault(); set(other); });
   });
   // Links whose target depends on the language, such as the CV.

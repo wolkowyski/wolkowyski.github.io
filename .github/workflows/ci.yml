@@ -58,13 +58,14 @@ jobs:
       # the HTML and in the scripts that render them, and the ones in the README. Checked by hand instead:
       # LinkedIn answers 999 to any client that is not a logged-in browser, and the
       # Informatorio campus does not answer GitHub's runners (it does from Argentina).
+      # The UTN FRRe site sends an incomplete certificate chain: browsers complete it, lychee does not.
       # Links to the pages of this site (flyrank/, facultad/, laboratorio/) are checked against
       # this checkout: a pull request that adds a page runs before it is published.
       - uses: lycheeverse/lychee-action@v2.9.0
         with:
           args: >-
             --no-progress --max-retries 3 --timeout 30
-            --exclude "linkedin\.com" --exclude "campus-informatorio\.chaco\.gob\.ar" --exclude "^mailto:" --exclude "localhost"
+            --exclude "linkedin\.com" --exclude "campus-informatorio\.chaco\.gob\.ar" --exclude "frre\.utn\.edu\.ar" --exclude "^mailto:" --exclude "localhost"
             --remap "^https://wolkowyski\.github\.io/flyrank/$ file://${{ github.workspace }}/flyrank/index.html"
             --remap "^https://wolkowyski\.github\.io/facultad/$ file://${{ github.workspace }}/facultad/index.html"
             --remap "^https://wolkowyski\.github\.io/laboratorio/$ file://${{ github.workspace }}/laboratorio/index.html"
