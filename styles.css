@@ -155,12 +155,8 @@ background:#f6f5f0;color:#1b201d;border:1px solid #cbc9bd;border-top:3px solid v
 .cell[aria-current=true] .pico{background:#fff}
 .det h4{display:flex;align-items:center;gap:10px}
 .det h4 .pico{width:36px;height:36px;border-radius:6px}.det h4 .pico svg{width:23px;height:23px}
-.pv-ld{align-content:start}
-.pv-ld .bub{margin:0;justify-self:end;max-width:88%;background:#fff;border:1px solid var(--rule);border-radius:9px 9px 2px 9px;padding:5px 9px;font:12px/1.3 "Schibsted Grotesk",sans-serif;color:var(--ink)}
-.pv-ld .strp{display:flex;gap:3px;padding:5px;background:#fbfaf6;border:1px solid var(--rule);border-radius:3px}
-.pv-ld .strp i{flex:1;height:13px;border-radius:2px;background:radial-gradient(circle,#fff4d8 0 16%,#efa63a 58%,#d4831f);box-shadow:0 0 7px #efa63a80}
-.pv-ld .scn{display:flex;justify-content:space-between;gap:8px}
-.pv.shot-pv{display:block;padding:0;height:132px;background:#fff url(img/light-designer.webp) top center/cover no-repeat;border:1px solid #0001}
+.pv.shot-pv{display:block;padding:0;height:132px;background:#fff top center/cover no-repeat;border:1px solid #0001}
+.shot-ld{background-image:url(img/light-designer.webp)}.shot-numa-es{background-image:url(img/numa-monitor-es.webp)}.shot-numa-en{background-image:url(img/numa-monitor-en.webp)}.shot-tab{background-image:url(img/competitor-watch.webp)}.shot-cal{background-image:url(img/cursada.webp)}
 .det .pv.shot-pv{height:230px}
 .origin{font-size:14px;color:var(--gr);margin:14px 0 0}
 .origin a{color:var(--green);font-weight:700}
@@ -643,16 +639,7 @@ background:radial-gradient(circle,var(--g) 0 4px,color-mix(in srgb,var(--g) 30%,
 /* dibujos de muestra */
 .pv{border-radius:4px;background:var(--paper);padding:8px;font:10.5px var(--mono);color:var(--gr);display:grid;gap:5px}
 .pv small{font:11px var(--sans);opacity:.85;grid-column:1/-1}
-.pv-numa{grid-template-columns:repeat(3,minmax(0,1fr))}
-.pv-numa div{border:1px solid currentColor;border-radius:3px;padding:4px;display:grid;gap:3px;align-content:start}
-.pv-numa i{display:block;height:6px;background:#0002;border-radius:1px;position:relative}
-.pv-numa i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c);border-radius:1px}
-.pv-tab div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
-.pv-tab i{height:6px;background:#0002;border-radius:1px}
-.pv-tab .d{color:var(--c)}
-.pv-cal{grid-template-columns:repeat(5,minmax(0,1fr))}
-.pv-cal i{height:14px;border-radius:2px;background:#0001}
-.pv-cal i.on{background:var(--c);opacity:.75}.pv-cal i.on2{background:var(--c);opacity:.4}
+
 .pv-gan div{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;align-items:center}
 .pv-gan p{margin:0;height:8px;position:relative;background:#0001;border-radius:1px}
 .pv-gan p::after{content:"";position:absolute;top:0;bottom:0;left:var(--a);width:var(--w);background:var(--c);border-radius:1px}
@@ -821,7 +808,6 @@ background:radial-gradient(circle,var(--g) 0 4px,color-mix(in srgb,var(--g) 30%,
 .refl div{border-top:2px solid var(--ink);padding-top:10px}
 .refl b{display:block;font-size:16px;margin-bottom:8px}
 .refl p{margin:0;font-size:15px;line-height:1.5}
-.refl .rdraft{display:inline-block;margin:0 0 8px;padding:1px 6px;border:1px dashed var(--gr);border-radius:2px;font-size:12px;color:var(--gr)}
 .ph-note{font-size:13.5px;color:var(--gr);margin-top:12px}
 .certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media (max-width:760px){.certs{grid-template-columns:minmax(0,1fr)}}

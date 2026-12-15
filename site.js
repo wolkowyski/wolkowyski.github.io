@@ -74,14 +74,14 @@ function labSVG(uid,labels){
   LOTH.map(o=>'<rect class="ot" style="fill:url(#'+uid+')" x="'+o[0]+'" y="'+o[1]+'" width="'+o[2]+'" height="'+o[3]+'" rx="6"/>').join("")+
   '<path class="hall" d="M530 10V807"/>'+LABS.map(r=>'<rect class="rm" x="'+(r.b[0]+2)+'" y="'+(r.b[1]+2)+'" width="'+(r.b[2]-4)+'" height="'+(r.b[3]-4)+'" rx="6"/>'+(labels?'':'<text x="'+(r.b[0]+18)+'" y="'+(r.b[1]+44)+'">'+esc(t(r.name))+'</text>')).join("")+pcs+'</svg>';}
 
-/* Drawn stand-ins for screenshots that are still missing (used in Proyectos and on FlyRank). */
-const PH=t("Dibujo de muestra: acá va una captura real");
+/* Project previews: real screenshots, and a drawing where there is no screenshot (KernelFlow). */
+const shot=(k,alt)=>'<div class="pv shot-pv shot-'+k+'" role="img" aria-label="'+esc(alt)+'"></div>';
 const pv={
- numa:'<div class="pv pv-numa"><div>'+t('nodo 0')+'<i style="--w:62%"></i><i style="--w:48%"></i></div><div>'+t('nodo 1')+'<i style="--w:35%"></i><i style="--w:71%"></i></div><div>'+t('solo memoria')+'<i style="--w:0"></i><i style="--w:22%"></i></div><small>'+PH+'</small></div>',
- tab:'<div class="pv pv-tab"><div><i></i><span>$ 41.900</span><span class="d">-8%</span></div><div><i style="width:70%"></i><span>$ 12.300</span><span>0%</span></div><div><i style="width:85%"></i><span>$ 7.050</span><span class="d">+3%</span></div><div><i style="width:60%"></i><span>'+t('sin stock')+'</span><span></span></div><small>'+PH+'</small></div>',
- cal:'<div class="pv pv-cal">'+[1,0,2,0,1,0,1,0,2,0,2,0,0,1,0,1,0,0,2,0].map(v=>'<i class="'+(v==1?"on":v==2?"on2":"")+'"></i>').join("")+'<small>'+PH+'</small></div>',
- ld:'<div class="pv pv-ld"><p class="bub">'+t('Una luz cálida para leer de noche')+'</p><div class="scn"><span>Warm Reading</span><span>'+t('frames listos')+'</span></div><div class="strp">'+'<i></i>'.repeat(12)+'</div><small>'+PH+'</small></div>',
- gan:'<div class="pv pv-gan">'+[[0,22],[22,18],[40,34],[74,20]].map((b,i)=>'<div><span>P'+(i+1)+'</span><p style="--a:'+b[0]+'%;--w:'+b[1]+'%"></p></div>').join("")+'<small>'+PH+'</small></div>'
+ numa:shot("numa-"+(I18N.lang==="en"?"en":"es"),t("Captura real de Monitor NUMA: el resumen con la RAM y la CPU de cada nodo, y el nodo 1 de solo memoria.")),
+ tab:shot("tab",t("Captura real de la documentación Swagger de CompetitorWatch API.")),
+ cal:shot("cal",t("Captura real de Cursada: la semana de estudio armada con las materias de ejemplo.")),
+ ld:shot("ld",t("Captura real de Light designer: la escena Warm Reading lista, con la tira encendida en ámbar.")),
+ gan:'<div class="pv pv-gan">'+[[0,22],[22,18],[40,34],[74,20]].map((b,i)=>'<div><span>P'+(i+1)+'</span><p style="--a:'+b[0]+'%;--w:'+b[1]+'%"></p></div>').join("")+'<small>'+t("Esquema de cómo se reparte la CPU entre procesos")+'</small></div>'
 };
 
 /* t() with {name} placeholders: tf("Ver los {n} en el mapa", { n: 5 }) */

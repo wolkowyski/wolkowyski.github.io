@@ -163,6 +163,14 @@ async function open(browser, url, lang, options = {}) {
     await context.close();
   }
 
+  console.log("Files");
+  {
+    const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
+    const urls = [...css.matchAll(/url\((?!["']?(?:data:|https?:|#))["']?([^)"']+)/g)].map((m) => m[1]);
+    const lost = urls.filter((u) => !fs.existsSync(path.join(ROOT, u)));
+    check(urls.length > 0 && lost.length === 0, "every image named in styles.css is in the repository", lost.join(", "));
+  }
+
   console.log("Phone width, reduced motion");
   for (const [name, url] of PAGES) {
     const { context, page, errors } = await open(browser, url, "es", { viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });

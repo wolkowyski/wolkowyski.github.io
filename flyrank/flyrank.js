@@ -41,17 +41,21 @@ const CASES=[
  {id:"c-cursada",tr:2,k:"Front-end AI Engineering, proyecto final",t:"Cursada",lede:"Lee los programas de cada materia con la IA que trae Chrome y arma una sola agenda de estudio del cuatrimestre, sin costo para nadie.",
   facts:[["0,457 a 0","desplazamiento de diseño acumulado, después de la auditoría"],["0","violaciones de WCAG 2.2 AA según axe"]],
   did:["La IA corre en el navegador de quien la usa: no hay servidor de modelos ni clave que pagar.","La auditoría encontró el desplazamiento de diseño y lo llevó a cero."],
-  l:[["Abrir la app","https://cursada-wolkowyski.vercel.app"],["Repositorio","https://github.com/wolkowyski/cursada"]],pv:"cal",hit:["fe-ship-it"]},
+  l:[["Abrir la app","https://cursada-wolkowyski.vercel.app"],["Repositorio","https://github.com/wolkowyski/cursada"]],
+  img:"../img/cursada.webp",w:960,h:645,alt:"Pantalla principal de Cursada con las materias de ejemplo: Esta semana estudiá esto cuenta 7 días al primer parcial de Bases de Datos y lista sus unidades.",
+  hit:["fe-ship-it"]},
  {id:"c-competitor",tr:1,k:"Backend AI Engineering, proyecto final",t:"CompetitorWatch API",lede:"Ingiere el catálogo de un competidor página por página, normaliza precios y stock, guarda las páginas en caché y hace upsert de todo en SQLite, para filtrar el catálogo en vez de revisarlo a mano.",
   facts:[["5","tareas previas que confluyen: CRUD, base, Docker, auth y scraper"],["JWT","firmados y con vencimiento en las rutas que modifican datos"]],
   did:["El scraper respeta al sitio: espera entre páginas, guarda caché y registra lo roto sin frenar.","Las rutas de lectura son abiertas; las que escriben piden token."],
-  l:[["Repositorio","https://github.com/wolkowyski/competitor-watch-api"]],pv:"tab",hit:["be-crud","be-database","be-docker","be-auth","be-scraper","be-10x"]}
+  l:[["Repositorio","https://github.com/wolkowyski/competitor-watch-api"]],
+  img:"../img/competitor-watch.webp",w:960,h:585,cap:"Captura real de la documentación Swagger de la API.",alt:"Documentación Swagger de CompetitorWatch API con las rutas de salud, autenticación e ingesta del catálogo.",
+  hit:["be-crud","be-database","be-docker","be-auth","be-scraper","be-10x"]}
 ];
 /* English: the data above is written in Spanish and translated once here. */
 if(window.I18N.lang!=="es"){
  for(const tr of T){tr.leg=t(tr.leg);tr.cap=t(tr.cap);for(const k in tr.out)tr.out[k]=t(tr.out[k]);
   for(const k of tr.tasks){k[3]=t(k[3]);k[4]=k[4].map(([a,b])=>[t(a),b]);}}
- for(const c of CASES){c.k=t(c.k);c.lede=t(c.lede);c.alt=t(c.alt);c.facts=c.facts.map(([a,b])=>[t(a),t(b)]);c.did=c.did.map(t);c.l=c.l.map(([a,b])=>[t(a),b]);}}
+ for(const c of CASES){c.k=t(c.k);c.lede=t(c.lede);c.alt=t(c.alt);c.cap=c.cap&&t(c.cap);c.facts=c.facts.map(([a,b])=>[t(a),t(b)]);c.did=c.did.map(t);c.l=c.l.map(([a,b])=>[t(a),b]);}}
 const TIC=["<path d=\"M4 12h3l2-6 3 12 2-6h6\"/>", "<path d=\"M12 3l8 4-8 4-8-4z\"/><path d=\"M4 12l8 4 8-4M4 17l8 4 8-4\"/>", "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"1.5\"/><path d=\"M8 20h8M12 16v4M9 8.5l-2 2 2 2M15 8.5l2 2-2 2\"/>"];
 const tic=(i,c)=>'<svg class="tic'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+TIC[i]+'</svg>';
 const tabs=$("#tabs"),viz=$("#viz"),fdet=$("#fdet"),panel=$("#panel");
@@ -105,7 +109,7 @@ function drawBus(){
  bus.innerHTML='<path d="'+d+'"/>'+xs.map(x=>'<circle cx="'+x+'" cy="'+y+'" r="2.6"/>').join("")+'<text x="'+lx+'" y="'+(y+17)+'">'+esc(t.bus.name)+'</text>';
 }
 $("#cases").innerHTML=CASES.map((c,i)=>{const t=T[c.tr];
- const media=c.img?'<figure class="shot" style="margin:0"><img src="'+c.img+'" alt="'+esc(c.alt)+'" width="960" height="840" loading="lazy"></figure><p class="cap2">'+I18N.t('Captura real de la pantalla principal.')+'</p>':'<div class="shot ph">'+pv[c.pv]+'</div>';
+ const media=c.img?'<figure class="shot" style="margin:0"><img src="'+c.img+'" alt="'+esc(c.alt)+'" width="'+(c.w||960)+'" height="'+(c.h||840)+'" loading="lazy"></figure><p class="cap2">'+esc(c.cap||I18N.t('Captura real de la pantalla principal.'))+'</p>':'<div class="shot ph">'+pv[c.pv]+'</div>';
  const made='<div class="made" style="--d:'+t.d+'">'+esc(tf('Entregas de {t} que lo forman',{t:t.name}))+'<div class="mstrip">'+t.tasks.map((k,n)=>'<i class="'+(k[5]==="cap"?"cap ":"")+(c.hit.includes(k[0])?"hit":"")+'" style="--n:'+n+'"></i>').join("")+'</div></div>';
  return '<article class="case'+(i%2?" flip":"")+'" id="'+c.id+'" style="--c:'+t.d+'"><div><div class="k">'+esc(c.k)+'</div><h4>'+esc(c.t)+'</h4><p>'+esc(c.lede)+'</p><div class="facts">'+c.facts.map(f=>'<div><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>').join("")+'</div><ul>'+c.did.map(d=>'<li>'+esc(d)+'</li>').join("")+'</ul><div class="links" style="color:#1f6b4c">'+c.l.map(l=>'<a href="'+esc(l[1])+'">'+esc(l[0])+'</a>').join("")+'</div></div><div class="cmedia">'+media+made+'</div></article>';}).join("");
 {const rd=$(".f .read"),dsep=window.I18N.lang==="es"?",":".",nums=[...rd.querySelectorAll("b[data-n]")];let done=false;
