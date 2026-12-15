@@ -115,7 +115,7 @@ window.EN = {
   "LinkedIn": "LinkedIn",
   "CV en español (PDF)": "CV in Spanish (PDF)",
   "CV en inglés (PDF)": "CV in English (PDF)",
-  "Actualizado el 14 de diciembre de 2026.": "Updated on December 14, 2026.",
+  "Actualizado el 15 de diciembre de 2026.": "Updated on December 15, 2026.",
   "Sin cookies ni analíticas: el sitio no registra quién lo visita.": "No cookies or analytics: the site does not record who visits it.",
   "Volver arriba": "Back to top",
   "<b>Braian Wolkowyski</b>Ingeniería en Sistemas, UTN FRRe": "<b>Braian Wolkowyski</b>Information Systems Engineering, UTN FRRe",

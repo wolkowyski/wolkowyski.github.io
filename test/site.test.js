@@ -96,6 +96,8 @@ async function open(browser, url, lang, options = {}) {
     const { context, page, errors } = await open(browser, PAGES[0][1], "en");
     const counts = await page.evaluate(() => ({ nodes: document.querySelectorAll("#pview .node").length, cells: document.querySelectorAll("#pview .cell").length }));
     check(counts.nodes === 4 && counts.cells === 16, "the map shows 4 areas and 16 projects", JSON.stringify(counts));
+    const shots = await page.$$eval("#pview .shot-pv", (els) => els.map((e) => getComputedStyle(e).backgroundImage));
+    check(shots.length >= 3 && shots.every((b) => /url\(/.test(b)), "the project screenshots are shown", JSON.stringify(shots));
     await page.click("#pview .cell >> nth=0");
     await page.waitForSelector("#det", { timeout: 3000 }).catch(() => {});
     check((await page.locator("#det").count()) === 1, "a project opens its detail");
@@ -111,9 +113,8 @@ async function open(browser, url, lang, options = {}) {
     const cv = await page.getAttribute(".hcta a[data-href-en]", "href");
     check(/cv-en\.pdf$/.test(cv) && resolves(cv, PAGES[0][1]), "the CV button opens the English CV in English", cv);
     check(errors.length === 0, "no JavaScript errors while browsing", errors.join(" | "));
-    await page.click(".hnav [data-lang-switch]");
-    await page.waitForLoadState("load");
-    await page.waitForTimeout(300);
+    // The switch reloads the page, so wait for that navigation and not for the current load state.
+    await Promise.all([page.waitForNavigation({ waitUntil: "load" }), page.click(".hnav [data-lang-switch]")]);
     check((await page.evaluate(() => document.documentElement.lang)) === "es", "the language button switches the page to Spanish");
     // Chromium writes localStorage to disk in batches, and each file: page may run in its own process.
     await page.waitForTimeout(6000);
