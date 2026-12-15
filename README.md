@@ -1,3 +1,5 @@
+<p align="center"><img src="favicon.svg" width="96" height="96" alt="BW, the monogram I use to sign my work"></p>
+
 # wolkowyski.github.io
 
 [![CI](https://github.com/wolkowyski/wolkowyski.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/wolkowyski/wolkowyski.github.io/actions/workflows/ci.yml)
