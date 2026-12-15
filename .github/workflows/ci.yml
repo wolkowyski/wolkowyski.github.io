@@ -42,6 +42,7 @@ jobs:
       # Builds both PDFs and checks each still fits on one page, with the real font, and shows no phone number.
       - run: npm run cv
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: cv-pdf
           path: cv/*.pdf
