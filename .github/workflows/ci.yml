@@ -49,17 +49,21 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      # Every link of the two pages: the repositories, releases and certificate pages in
-      # data.js, and the ones in index.html and the README. Checked by hand instead:
+      # Every link of the four pages: the repositories, releases and certificate pages in
+      # the HTML and in the scripts that render them, and the ones in the README. Checked by hand instead:
       # LinkedIn answers 999 to any client that is not a logged-in browser, and the
       # Informatorio campus does not answer GitHub's runners (it does from Argentina).
-      # Links to the internship page (flyrank/) are checked against this checkout: a pull
-      # request that adds the page runs before it is published.
+      # Links to the pages of this site (flyrank/, facultad/, laboratorio/) are checked against
+      # this checkout: a pull request that adds a page runs before it is published.
       - uses: lycheeverse/lychee-action@v2.9.0
         with:
           args: >-
             --no-progress --max-retries 3 --timeout 30
             --exclude "linkedin\.com" --exclude "campus-informatorio\.chaco\.gob\.ar" --exclude "^mailto:" --exclude "localhost"
             --remap "^https://wolkowyski\.github\.io/flyrank/$ file://${{ github.workspace }}/flyrank/index.html"
-            index.html flyrank/index.html data.js README.md cv/en.html cv/es.html
+            --remap "^https://wolkowyski\.github\.io/facultad/$ file://${{ github.workspace }}/facultad/index.html"
+            --remap "^https://wolkowyski\.github\.io/laboratorio/$ file://${{ github.workspace }}/laboratorio/index.html"
+            index.html flyrank/index.html facultad/index.html laboratorio/index.html
+            site.js home.js flyrank/flyrank.js facultad/facultad.js laboratorio/laboratorio.js
+            README.md cv/en.html cv/es.html
           fail: true

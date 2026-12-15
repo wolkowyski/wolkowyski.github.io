@@ -5,9 +5,13 @@
 
 My portfolio page: **[wolkowyski.github.io](https://wolkowyski.github.io/)**, in English and Spanish.
 
-It opens with my work experience (the FlyRank internship, the UTN FRRe computer lab and the family business), and then the projects, laid out like the NUMA nodes that [Monitor NUMA](https://github.com/wolkowyski/numa-monitor) draws: one node per kind of work, one block per project. Backend and data comes first, and the page opens with a backend project selected. Pick a block to see what it does; team projects also say which part was mine.
+The home page opens with an animated WebGL background behind my name and goes on to the projects, laid out like the NUMA nodes that [Monitor NUMA](https://github.com/wolkowyski/numa-monitor) draws: one node per kind of work, one block per project, with an index view beside the map. Then how I work, the skills map, security and privacy, the FlyRank internship, the certificates, the computer lab and the contact section.
 
-A second page, [wolkowyski.github.io/flyrank](https://wolkowyski.github.io/flyrank/), has everything I handed in during the FlyRank AI internship: one node per track (AI Fluency, Backend AI Engineering and Front-end AI Engineering), one block per assignment, and below each track its assignments by week, with the status the portal shows, the links and the capstone.
+Three more pages go deeper:
+
+- [flyrank/](https://wolkowyski.github.io/flyrank/): everything I handed in during the FlyRank AI internship, one track at a time (AI Fluency, Backend AI Engineering and Front-end AI Engineering), with each assignment by week, three cases and the certificates.
+- [facultad/](https://wolkowyski.github.io/facultad/): the 36 subjects of the Ingeniería en Sistemas plan at UTN FRRe, by year or by area, and the projects I made in each.
+- [laboratorio/](https://wolkowyski.github.io/laboratorio/): the UTN FRRe computer lab where I work, with a map of its rooms, the computers in each and what the job is.
 
 ![The projects section: three nodes (backend and data, systems and hardware, university) with one block per project, and the detail of the selected one](docs/projects.png)
 
@@ -17,24 +21,30 @@ Plain HTML, CSS and JavaScript, with no framework and no build step. GitHub Page
 
 ```mermaid
 flowchart LR
-    D["data.js<br/>all the text, in English and Spanish"] --> A["app.js<br/>renders experience, nodes,<br/>detail, years and certificates"]
-    I["index.html and flyrank/index.html<br/>page structure"] --> A
-    A --> P(["the two pages"])
-    L{"language"} -->|"saved choice,<br/>else the browser's"| A
+    H["index.html, flyrank/, facultad/, laboratorio/<br/>each page written in Spanish"] --> J["home.js, flyrank.js, facultad.js, laboratorio.js<br/>render each page"]
+    S["site.js<br/>shared helpers and drawings"] --> J
+    E["en.js<br/>English version of every Spanish text"] --> I["i18n.js<br/>picks the language and translates"]
+    I --> J
+    J --> P(["the four pages"])
     T["test/site.test.js<br/>Chromium with Playwright"] -.->|"checks"| P
 ```
 
 | File | What it has |
 |---|---|
-| `index.html` | Page structure and the tags for link previews (`og.png`) |
-| `flyrank/index.html` | The internship page, with the same `data.js`, `app.js` and `styles.css` |
-| `data.js` | All the content, in English and Spanish |
-| `app.js` | Renders both pages: the experience, the projects, the project selector, the internship and the language switch |
-| `styles.css` | Styles: palette, type and layout |
+| `index.html` | The home page and the tags for link previews (`og.png`) |
+| `home.js` | Renders the home page: the projects map and index, the internship summary, the certificate folders and the lab |
+| `flyrank/index.html`, `flyrank/flyrank.js` | The internship page: the tracks, their assignments, the cases and the certificates |
+| `facultad/index.html`, `facultad/facultad.js` | The university page: the plan of studies by year or by area, and the projects of each subject |
+| `laboratorio/index.html`, `laboratorio/laboratorio.js` | The computer lab page: the map of the rooms and the plan of each one |
+| `site.js` | What the four pages share: the topographic background, the small drawings, dates and helpers |
+| `i18n.js` | Picks the language (the saved choice, else the browser's) and translates the page |
+| `en.js` | The English version of every Spanish text, keyed by the Spanish text |
+| `styles.css` | Styles for the four pages: palette, type and layout |
+| `img/` | Images of the pages |
 | `cv/` | The CV in English and Spanish: `en.html` and `es.html`, and the PDFs printed from them |
 | `academy/` | The 20 Anthropic Academy certificates: a thumbnail (`.webp`) and the original PDF of each |
 
-To change a project or add one, edit `data.js`. To run it locally, open `index.html`, or serve the folder:
+To run it locally, open `index.html`, or serve the folder:
 
 ```bash
 python -m http.server 8000
@@ -42,13 +52,23 @@ python -m http.server 8000
 
 and open <http://localhost:8000>.
 
+## Languages
+
+Every page is written in Spanish, in the HTML and in the scripts. `en.js` maps each Spanish text to its English version, and `i18n.js` uses the saved choice, else Spanish when the browser's first language is Spanish, else English. The button in each page's menu switches the language and remembers it for the other pages.
+
+- A text written in the HTML is marked with `data-t` (its text), `data-th` (its whole inner HTML, for text with links or bold) or `data-ta="aria-label,alt"` (attributes).
+- A text that a script renders goes through `t()`, or `tf()` when it has a `{name}` placeholder.
+- A Spanish text with no English version stays in Spanish and is listed in `I18N.missing`. The tests open every view in English and fail if that list is not empty.
+
+To change a text, change it in Spanish where it is written and change its key and English version in `en.js`. To add one, write it in Spanish, mark it, and add its English version to `en.js`.
+
 ## FlyRank internship
 
-The internship lives in `data.js` under `flyrank.tracks`. Each track lists its tasks in week order; a task has an `id`, a `week` (or a `date`), the `title` from the portal, a one-line `text` in both languages, a `status` (`approved`, `submitted` or `review`) and optional `links`. Adding an assignment is adding one entry there: the block, the row and the counts on both pages come from it. A capstone has `capstone: true`, and a track whose certificate counts another track's capstone names it in `sharedCapstone`, so it is described once.
+The internship lives in `flyrank/flyrank.js` (`T`). Each track lists its tasks in week order; a task is a row with its id, its week, the title from the portal, its text in Spanish, its links and, when it is not approved, its status. Adding an assignment is adding one entry there: the block, the row and the counts come from it. Each assignment has its own address, such as [flyrank/#fe-shader](https://wolkowyski.github.io/flyrank/#fe-shader), and each track another, such as `flyrank/#tr-backend`, so the home page links straight to them.
 
 ## Anthropic Academy
 
-The [Anthropic Academy section](https://wolkowyski.github.io/#academy) shows the 20 courses I completed in July 2026. The four closest to backend work (marked `featured` in `data.js`) are always in view; the other 16 sit in a closed list, grouped as building on the Claude platform, Claude Code and agents, and AI Fluency. Each card has the certificate's thumbnail, its date, the link to its verification page on Skilljar and the original PDF. The list lives in `data.js` (`academy`), and the tests check that every course has a Skilljar link and both files in `academy/`, and that each one is shown exactly once.
+The [certificates section](https://wolkowyski.github.io/#certificados) keeps them in folders: FlyRank, Anthropic Academy, AWS, Informatorio and Junior Achievement. The Anthropic Academy folder has the 20 courses I completed in July 2026; the four closest to backend work show their thumbnail and open the original PDF, and every course links to its verification page on Skilljar.
 
 ## CV
 
@@ -62,16 +82,15 @@ writes `cv/braian-wolkowyski-cv-en.pdf` and `cv/braian-wolkowyski-cv-es.pdf`, af
 
 ## Tests
 
-[`test/site.test.js`](test/site.test.js) opens the page in Chromium and checks, among other things, that:
+[`test/site.test.js`](test/site.test.js) opens the four pages in Chromium and checks that:
 
-- every job, project, year, tool and certificate in `data.js` is drawn, with its text in both languages;
-- the experience comes before the projects, the backend node comes first and the page opens with a backend project selected;
-- every team project says which part was mine;
-- four Anthropic Academy courses are in view and the other 16 open from a closed list;
-- clicking each block shows that project and its links;
-- the language follows the browser, can be switched and is remembered;
-- the page still works when the browser blocks `localStorage`;
-- nothing scrolls sideways from 320 px (the WCAG reflow width) to 1600 px, nor with text at 200%, and every project name fits its block on phones;
+- in English and in Spanish, every view of every page (each project, each assignment, each subject, each room) has its text in that language, with no Spanish text left without its English version;
+- every relative link points to a file of the repository, and no id is used twice;
+- the home page draws its 4 areas and 16 projects, opens a project, lists them in the index, and links the certificates and the CV in the page's language;
+- the language button switches the page, and the choice carries over to the other pages;
+- `flyrank/#tr-backend` and `flyrank/#fe-shader` open that track and that assignment;
+- the university page draws the 36 subjects and links the projects of each on GitHub, and the lab page draws its rooms with one box per computer and shows no email, ID or phone number;
+- nothing scrolls sideways at 375 px, with motion reduced;
 - there are no JavaScript errors.
 
 ```bash
@@ -82,14 +101,14 @@ npm test
 
 (`CHANNEL=chrome npm test` uses an installed Google Chrome instead of downloading Chromium.)
 
-GitHub Actions runs them on every push and pull request, and also checks every link of the page (repositories, releases, certificate verification pages) with [lychee](https://github.com/lycheeverse/lychee), on every push and every Monday.
+GitHub Actions runs them on every push and pull request, and also checks every link of the four pages (repositories, releases, certificate verification pages) with [lychee](https://github.com/lycheeverse/lychee), on every push and every Monday.
 
 ## Limits
 
-- **Without JavaScript the page is almost empty:** only the intro, the section titles and a link to my GitHub repositories. All the content lives in `data.js`.
+- **Without JavaScript the pages show only their structure:** the projects, the internship, the subjects and the lab rooms are drawn by the scripts.
 - **Two sites are not link-checked in CI:** LinkedIn answers every automated client with an error, and the Informatorio campus (two certificate links) does not answer GitHub's servers, although it does from Argentina. Those links are checked by hand.
 - **The numbers in the project texts (tests, exercises, requirements) are written by hand.** They match each repository's README as of December 2026; nothing updates them automatically.
-- **Fonts come from Google Fonts.** Without them the page falls back to the system font.
+- **Fonts come from Google Fonts.** Without them the pages fall back to the system font.
 
 ## License
 
