@@ -14,7 +14,7 @@
 </head>
 <body>
   <header>
-    <h1>Braian Wolkowyski</h1>
+    <h1><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0e1311"/><g fill="none" stroke="#eef2ef" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15v34M12 15h8.5a7.5 7.5 0 0 1 0 15H12M12 30h9.5a9.5 9.5 0 0 1 0 19H12"/><path d="M33 15l4.6 34 5.2-21 5.2 21L52.6 15"/></g><circle cx="12" cy="15" r="5" fill="#6b8fff"/><circle cx="52.6" cy="15" r="5" fill="#db6659"/><circle cx="12" cy="49" r="5" fill="#c285eb"/><circle cx="48" cy="49" r="5" fill="#a3c75c"/></svg>Braian Wolkowyski</h1>
     <p class="role">Desarrollador backend · Estudiante de Ingeniería en Sistemas de Información</p>
     <ul class="contact">
       <li>Resistencia, Chaco, Argentina</li>
@@ -24,7 +24,7 @@
       <li><a href="https://github.com/wolkowyski">github.com/wolkowyski</a></li>
       <li><a href="https://www.linkedin.com/in/wolkowyski/">linkedin.com/in/wolkowyski</a></li>
     </ul>
-    <p class="summary">Estudiante de 4.º año de Ingeniería en Sistemas de Información en la UTN FRRe. Hago APIs REST, pipelines de datos y herramientas de sistemas, y cada proyecto sale con pruebas, documentación y una forma de correrlo. Busco roles de backend (APIs, datos, concurrencia) donde importen las pruebas y el diseño claro.</p>
+    <p class="summary">Estudiante de 4.º año de Ingeniería en Sistemas de Información en la UTN FRRe. Hago APIs REST, pipelines de datos y herramientas de sistemas, siempre con pruebas, documentación y una forma de correrlos. Busco roles de backend (APIs, datos, concurrencia) donde importen las pruebas y el diseño claro.</p>
   </header>
 
   <section>
@@ -33,7 +33,7 @@
       <div class="line"><span class="what">FlyRank AI <span class="sub">· Pasante de Backend AI Engineering · Remoto</span></span><span class="when">jul. 2026 – actualidad</span></div>
       <ul class="points">
         <li>Completé los trayectos Backend AI Engineering, AI Fluency y Front-end AI Engineering: servicios backend, pipelines de datos, flujos con LLMs e interfaces accesibles y probadas. <a href="https://wolkowyski.github.io/flyrank/">Todas las tareas, por trayecto</a>.</li>
-        <li>Proyecto final de backend, <a href="https://github.com/wolkowyski/competitor-watch-api">CompetitorWatch API</a> (FastAPI, SQLite, JWT): ingiere el catálogo de un competidor página por página, normaliza precios y stock, guarda las páginas en caché y hace upsert de los resultados. Tokens firmados y con vencimiento protegen las rutas que modifican datos.</li>
+        <li>Proyecto final de backend, <a href="https://github.com/wolkowyski/competitor-watch-api">CompetitorWatch API</a> (FastAPI, SQLite, JWT): ingiere por páginas el catálogo de un competidor, normaliza precios y stock y guarda los resultados con caché y upsert. Tokens firmados que vencen protegen las rutas que modifican datos.</li>
       </ul>
     </div>
     <div class="item">
@@ -54,27 +54,35 @@
     <h2>Proyectos</h2>
     <div class="item project">
       <div class="line"><span class="what"><a href="https://github.com/wolkowyski/ecosys-vitales">EcoSys Vitales</a> <span class="stack">· Java 25, Spring Boot 4, PostgreSQL, React</span></span><span class="when">2026</span></div>
-      <p>La especificación de requisitos que escribimos en equipo para una residencia geriátrica, convertida en un sistema que funciona: fichas médicas versionadas con segunda aprobación, menús por dieta, stock con alertas, roles y segundo factor. De sus 36 pruebas, 30 corren contra un PostgreSQL real, una con 20 hilos consumiendo stock a la vez.</p>
+      <p>Requisitos que escribimos en equipo para una residencia geriátrica, hechos sistema: fichas médicas versionadas con doble aprobación, menús por dieta, stock con alertas y segundo factor. 30 de sus 36 pruebas corren contra PostgreSQL real.</p>
     </div>
     <div class="item project">
       <div class="line"><span class="what"><a href="https://github.com/wolkowyski/squatgym-manager">SquatGym Manager</a> <span class="stack">· FastAPI, PostgreSQL, React</span></span><span class="when">2026</span></div>
-      <p>Un gimnasio con dos sucursales, del documento de requisitos al código funcionando. Una matriz de trazabilidad sigue cada uno de los 83 requisitos hasta el código y la prueba que lo cubre: 74 hechos, 7 en parte y 2 fuera de alcance.</p>
+      <p>Un gimnasio con dos sucursales, de los requisitos al código. Una matriz de trazabilidad sigue los 83 requisitos hasta su código y su prueba: 74 hechos, 7 en parte, 2 fuera de alcance.</p>
     </div>
     <div class="item project">
       <div class="line"><span class="what"><a href="https://github.com/wolkowyski/demo-idempotencia-concurrencia">Demo de idempotencia y concurrencia</a> <span class="stack">· Java 21, Spring Boot 4, PostgreSQL, Testcontainers</span></span><span class="when">2026</span></div>
-      <p>Una API de reservas que, si un pedido se reintenta con la misma Idempotency-Key, devuelve la respuesta original, y que usa bloqueos de fila para que dos clientes nunca reserven al mismo conductor. Cinco casos corren contra una base real en CI.</p>
+      <p>API de reservas idempotente con Idempotency-Key y bloqueos de fila para que dos clientes nunca reserven al mismo conductor.</p>
     </div>
     <div class="item project">
       <div class="line"><span class="what"><a href="https://github.com/wolkowyski/inventario-electromisiones">Inventario Electromisiones</a> <span class="stack">· Python, Requests, Beautiful Soup, Tkinter</span></span><span class="when">2026</span></div>
-      <p>Herramienta de escritorio para el comercio de un familiar: extrae todo su catálogo de PrestaShop con pedidos concurrentes, informa productos nuevos, quitados y renombrados desde la última corrida y exporta un PDF con búsqueda y un CSV.</p>
+      <p>App de escritorio para el comercio de un familiar: baja el catálogo de PrestaShop en paralelo, informa altas, bajas y cambios, y exporta PDF y CSV.</p>
     </div>
     <div class="item project">
       <div class="line"><span class="what"><a href="https://github.com/wolkowyski/numa-monitor">Monitor NUMA</a> <span class="stack">· Rust, egui</span></span><span class="when">2026</span></div>
-      <p>RAM y CPU en vivo por nodo NUMA (Windows y Linux), con los nodos de solo memoria que oculta el Administrador de tareas.</p>
+      <p>RAM y CPU en vivo por nodo NUMA en Windows y Linux, con los nodos de solo memoria que oculta el Administrador de tareas.</p>
     </div>
     <div class="item project">
       <div class="line"><span class="what"><a href="https://github.com/wolkowyski/OpenRGB_Custom">Driver BLEDOM para OpenRGB</a> <span class="stack">· C++, Qt 6, Bluetooth LE</span></span><span class="when">2026</span></div>
-      <p>Driver nativo para tiras LED ELK-BLEDOM en OpenRGB, sobre un protocolo obtenido por ingeniería inversa y probado en hardware real.</p>
+      <p>Driver nativo para tiras ELK-BLEDOM, sobre un protocolo obtenido por ingeniería inversa y probado en hardware real.</p>
+    </div>
+    <div class="item project">
+      <div class="line"><span class="what"><a href="https://light-designer-rouge.vercel.app">Light designer</a> <span class="stack">· Next.js, Vercel AI SDK, Zod</span></span><span class="when">2026</span></div>
+      <p>Chat que diseña escenas para tiras LED con los frames exactos de su protocolo. 225 pruebas, Lighthouse móvil 100.</p>
+    </div>
+    <div class="item project">
+      <div class="line"><span class="what"><a href="https://cursada-wolkowyski.vercel.app">Cursada</a> <span class="stack">· Next.js, IA integrada de Chrome, Playwright</span></span><span class="when">2026</span></div>
+      <p>Arma la agenda del cuatrimestre leyendo los programas con la IA de Chrome. CLS de 0,457 a 0 tras auditarla.</p>
     </div>
   </section>
 
