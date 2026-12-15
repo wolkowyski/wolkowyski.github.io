@@ -147,7 +147,7 @@ background:#f6f5f0;color:#1b201d;border:1px solid #cbc9bd;border-top:3px solid v
 .cell[aria-current=true]{background:var(--c);color:#fff}
 .cell[aria-current=true] .n,.cell[aria-current=true] .u{color:#fff}
 .cell[aria-current=true] .tag{color:#fff;border-color:#ffffff90;background:none}
-.cell[aria-current=true] .pv{background:#ffffffe8}
+.cell[aria-current=true] .pv{background-color:#ffffffe8}
 .cell .tags{display:flex;flex-wrap:wrap;gap:4px}
 .pico{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:5px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
 .pico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -156,7 +156,7 @@ background:#f6f5f0;color:#1b201d;border:1px solid #cbc9bd;border-top:3px solid v
 .det h4{display:flex;align-items:center;gap:10px}
 .det h4 .pico{width:36px;height:36px;border-radius:6px}.det h4 .pico svg{width:23px;height:23px}
 .pv.shot-pv{display:block;padding:0;height:132px;background-color:#fff;background-position:top center;background-size:cover;background-repeat:no-repeat;border:1px solid #0001}
-.shot-ld{background-image:url(img/light-designer.webp)}.shot-numa-es{background-image:url(img/numa-monitor-es.webp)}.shot-numa-en{background-image:url(img/numa-monitor-en.webp)}.shot-tab{background-image:url(img/competitor-watch.webp)}.shot-cal{background-image:url(img/cursada.webp)}
+.pv.shot-ld{background-image:url(img/light-designer.webp)}.pv.shot-numa-es{background-image:url(img/numa-monitor-es.webp)}.pv.shot-numa-en{background-image:url(img/numa-monitor-en.webp)}.pv.shot-tab{background-image:url(img/competitor-watch.webp)}.pv.shot-cal{background-image:url(img/cursada.webp)}
 .det .pv.shot-pv{height:230px}
 .origin{font-size:14px;color:var(--gr);margin:14px 0 0}
 .origin a{color:var(--green);font-weight:700}

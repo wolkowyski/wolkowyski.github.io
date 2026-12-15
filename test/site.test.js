@@ -113,9 +113,8 @@ async function open(browser, url, lang, options = {}) {
     const cv = await page.getAttribute(".hcta a[data-href-en]", "href");
     check(/cv-en\.pdf$/.test(cv) && resolves(cv, PAGES[0][1]), "the CV button opens the English CV in English", cv);
     check(errors.length === 0, "no JavaScript errors while browsing", errors.join(" | "));
-    await page.click(".hnav [data-lang-switch]");
-    await page.waitForLoadState("load");
-    await page.waitForTimeout(300);
+    // The switch reloads the page, so wait for that navigation and not for the current load state.
+    await Promise.all([page.waitForNavigation({ waitUntil: "load" }), page.click(".hnav [data-lang-switch]")]);
     check((await page.evaluate(() => document.documentElement.lang)) === "es", "the language button switches the page to Spanish");
     // Chromium writes localStorage to disk in batches, and each file: page may run in its own process.
     await page.waitForTimeout(6000);
