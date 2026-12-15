@@ -39,11 +39,14 @@ async function render(browser, lang, phone) {
     }, phone);
   }
   await page.emulateMedia({ media: "print" });
+  // Height of the content at the printed width, to say how far past one page it runs.
+  await page.setViewportSize({ width: Math.round((184 * 96) / 25.4), height: 1000 });
+  const mm = await page.evaluate(() => Math.round((document.body.scrollHeight * 25.4) / 96));
   const text = await page.evaluate(() => document.body.innerText);
   const links = await page.$$eval("a", (as) => as.map((a) => a.getAttribute("href")));
   const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true, outline: true });
   await page.close();
-  return { font, text, links, pdf };
+  return { font, text, links, pdf, mm };
 }
 
 (async () => {
@@ -52,7 +55,7 @@ async function render(browser, lang, phone) {
     console.log(`${lang}.html`);
     const cv = await render(browser, lang);
     check(cv.font, "Schibsted Grotesk loaded (the PDF does not fall back to another font)");
-    check(pageCount(cv.pdf) === 1, "fits on one A4 page", `${pageCount(cv.pdf)} pages`);
+    check(pageCount(cv.pdf) === 1, "fits on one A4 page", `${pageCount(cv.pdf)} pages, content about ${cv.mm} of 276 mm`);
     const bad = cv.links.filter((h) => !/^(https:\/\/|mailto:)/.test(h));
     check(bad.length === 0, `${cv.links.length} links are https or mailto`, bad.join(", "));
     check(!PHONE_LIKE.test(cv.text), "the public version shows no phone number", (cv.text.match(PHONE_LIKE) || [""])[0]);
