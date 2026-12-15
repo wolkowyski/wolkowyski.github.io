@@ -115,6 +115,8 @@ async function open(browser, url, lang, options = {}) {
     await page.waitForLoadState("load");
     await page.waitForTimeout(300);
     check((await page.evaluate(() => document.documentElement.lang)) === "es", "the language button switches the page to Spanish");
+    // Chromium writes localStorage to disk in batches, and each file: page may run in its own process.
+    await page.waitForTimeout(6000);
     await page.goto(PAGES[1][1]);
     check((await page.evaluate(() => document.documentElement.lang)) === "es", "the chosen language carries over to the other pages");
     await context.close();

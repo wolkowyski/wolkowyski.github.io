@@ -6,7 +6,12 @@ const t = (s) => window.I18N.t(s);
 const RMQ = matchMedia("(prefers-reduced-motion: reduce)");
 const RM = () => RMQ.matches;
 const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-const vt = (fn) => { if (document.startViewTransition && !RM()) document.startViewTransition(fn); else fn(); };
+// A transition started while another runs skips the first one, which rejects its promises.
+const vt = (fn) => {
+  if (!document.startViewTransition || RM()) return fn();
+  const tr = document.startViewTransition(fn);
+  for (const p of [tr.ready, tr.finished, tr.updateCallbackDone]) p.catch(() => {});
+};
 const docTop = (el) => el.getBoundingClientRect().top + scrollY;
 const goTo = (el, offset = 0) => { if (el) scrollTo({ top: docTop(el) - offset, behavior: RM() ? "auto" : "smooth" }); };
 
