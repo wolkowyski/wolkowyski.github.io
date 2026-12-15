@@ -58,6 +58,7 @@ void main(){
   if(raf){cancelAnimationFrame(raf);raf=0;}if(gl){const x=gl.getExtension("WEBGL_lose_context");x&&x.loseContext();}topo=el;cv=el&&el.querySelector(".topofx");gl=null;cx=null;
   if(!cv){topo=null;return;}
   if(!initGL(cv))cx=cv.getContext?cv.getContext("2d"):null;
+  if(gl){const me=cv;me.addEventListener("webglcontextlost",e=>{e.preventDefault();if(cv===me)gl=null;});}
   if(!gl&&!cx){topo=null;return;}
   el.classList.add("fx");size();
   if(window.ResizeObserver){ro&&ro.disconnect();ro=new ResizeObserver(()=>{size();kick();});ro.observe(el);}
@@ -71,7 +72,7 @@ const NODES=[
  {id:"be",no:0,gl:1,name:"Backend y datos",short:"Backend",projects:[
   {id:"competitor",big:"tab",n:"5 en 1",u:"API, base, auth, caché y scraping",t:"CompetitorWatch API",o:"FlyRank, proyecto final",y:"2026",fr:"c-competitor",x:"Ingiere el catálogo de un competidor, normaliza precios y stock y hace upsert en SQLite, con JWT firmados en las rutas que modifican datos.",s:["Python","FastAPI","SQLite","PyJWT","pytest"],l:[["Repositorio","https://github.com/wolkowyski/competitor-watch-api"]]},
   {id:"squatgym",n:"74 / 83",u:"requisitos implementados",t:"SquatGym Manager",tag:"salió de la facultad",o:"Facultad, implementado solo",y:"2026",x:"Un gimnasio con dos sucursales, del documento de requisitos al código: socios, cuotas, control de ingreso que bloquea a quien debe, clases, kiosco y máquinas. Una matriz de trazabilidad sigue cada uno de los 83 requisitos hasta el código y la prueba que lo cubre.",r:"Los requisitos y el diseño fueron en equipo. La app la implementé solo: backend, frontend, pruebas y despliegue.",s:["Python","FastAPI","PostgreSQL","React","Docker"],l:[["Repositorio","https://github.com/wolkowyski/squatgym-manager"]]},
-  {id:"vitales",n:"20 hilos",u:"consumiendo stock a la vez en una prueba",t:"EcoSys Vitales",tag:"salió de la facultad",o:"Facultad, implementado solo",y:"2026",x:"La especificación que escribimos en equipo para una residencia geriátrica, convertida en un sistema: fichas médicas versionadas con segunda aprobación, menús por dieta, stock con alertas, cuotas e informes, con roles y segundo factor. De sus 36 pruebas, 30 son de integración contra PostgreSQL real.",r:"Los requisitos fueron en equipo en 2024. El sistema lo implementé solo en 2026.",s:["Java 25","Spring Boot","PostgreSQL","React","Testcontainers"],l:[["Repositorio","https://github.com/wolkowyski/ecosys-vitales"]]},
+  {id:"vitales",n:"20 pedidos",u:"a la vez por las últimas 10 unidades de stock",t:"EcoSys Vitales",tag:"salió de la facultad",o:"Facultad, implementado solo",y:"2026",x:"La especificación que escribimos en equipo para una residencia geriátrica, convertida en un sistema: fichas médicas versionadas con segunda aprobación, menús por dieta, stock con alertas, cuotas e informes, con roles y segundo factor. El stock se bloquea por fila mientras cambia: en una prueba, 20 consumos simultáneos se disputan las últimas 10 unidades, exactamente 10 salen bien y el stock nunca baja de cero. De sus 36 pruebas, 30 son de integración contra PostgreSQL real.",r:"Los requisitos fueron en equipo en 2024. El sistema lo implementé solo en 2026.",s:["Java 25","Spring Boot","PostgreSQL","React","Testcontainers"],l:[["Repositorio","https://github.com/wolkowyski/ecosys-vitales"]]},
   {id:"idempotency",n:"5 casos",u:"contra PostgreSQL real en CI",t:"Idempotencia y concurrencia",o:"Facultad, investigación",y:"2026",x:"Una API de reservas que acepta Idempotency-Key y repite la respuesta original ante reintentos, con bloqueos de fila para que dos clientes nunca reserven al mismo conductor.",r:"Escribí esta demo por mi cuenta para la investigación de mi grupo.",s:["Java 21","Spring Boot","PostgreSQL","Flyway"],l:[["Repositorio","https://github.com/wolkowyski/demo-idempotencia-concurrencia"]]},
   {id:"inventario",n:"PDF y CSV",u:"del catálogo completo, con altas, bajas y cambios",t:"Inventario Electromisiones",o:"Propio",y:"2026",x:"Extrae el catálogo de una tienda PrestaShop con peticiones concurrentes, lo compara con la corrida anterior y exporta un PDF con búsqueda y un CSV para Excel.",s:["Python","Tkinter","BeautifulSoup","fpdf2"],l:[["Repositorio","https://github.com/wolkowyski/inventario-electromisiones"],["Descargar","https://github.com/wolkowyski/inventario-electromisiones/releases/latest"]]}]},
  {id:"sy",no:1,gl:0,name:"Sistemas y hardware",short:"Sistemas",projects:[
@@ -150,23 +151,28 @@ function render(){
 }
 let prev="map";
 function pulse(nid){if(RM())return;for(const l of LINKS[nid]){const el=pview.querySelector("."+l);if(el){el.classList.remove("run");void el.offsetWidth;el.classList.add("run");}}}
-function openP(id){
+/* cada proyecto tiene su enlace (#p-vitales): se puede mandar y sobrevive al cambio de idioma */
+const setHash=h=>{try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search);}catch(e){}};
+function openP(id,jump){
  if(view!=="focus")prev=view;
  const p=byId(id);
- last=id;vt(()=>{view="focus";open=id;render();const r=pview.querySelector('.row[aria-pressed=true]');r&&r.focus({preventScroll:true});});
- const top=docTop($("#proyectos"));if(scrollY>top+40||scrollY<top-200)scrollTo({top:top,behavior:RM()?"auto":"smooth"});
+ last=id;setHash("p-"+id);vt(()=>{view="focus";open=id;render();const r=pview.querySelector('.row[aria-pressed=true]');r&&r.focus({preventScroll:true});});
+ const top=docTop($("#proyectos"));if(scrollY>top+40||scrollY<top-200)scrollTo({top:top,behavior:RM()||jump?"auto":"smooth"});
 }
+function routeP(jump){const m=/^#p-([a-z0-9-]+)$/.exec(location.hash);if(m&&byId(m[1])&&open!==m[1])openP(m[1],jump);}
 pview.addEventListener("click",e=>{
  const a=e.target.closest("[data-p]");
  if(a){e.preventDefault();const id=a.dataset.p;
   if(view==="map"){const nid=byId(id).node.id;pulse(nid);setTimeout(()=>openP(id),RM()?0:260);}else openP(id);return;}
  const nb=e.target.closest("[data-node]");if(nb){const n=NODES.find(x=>x.id===nb.dataset.node);openP(n.projects[0].id);return;}
- if(e.target.closest("[data-back]")){vt(()=>{view=prev;open=null;render();});return;}
+ if(e.target.closest("[data-back]")){setHash("proyectos");vt(()=>{view=prev;open=null;render();});return;}
  const fb=e.target.closest("[data-f]");if(fb){filt=fb.dataset.f;render();pview.querySelector('[data-f="'+filt+'"]').focus();}
 });
 pview.addEventListener("pointermove",e=>{const c=e.target.closest(".cell");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px");});
-vsw.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;vt(()=>{view=b.dataset.v;prev=view;open=null;render();});});
+vsw.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(open)setHash("proyectos");vt(()=>{view=b.dataset.v;prev=view;open=null;render();});});
 render();
+addEventListener("hashchange",()=>routeP(false));
+if(location.hash)requestAnimationFrame(()=>routeP(true));
 
 /* ================= FRASES ================= */
 const PHR=[
@@ -350,6 +356,9 @@ new IntersectionObserver(([en])=>{
  setTimeout(()=>{for(const l of pview.querySelectorAll(".lk")){l.classList.remove("run");void l.offsetWidth;l.classList.add("run");}},800);
 },{threshold:.2}).observe($("#proyectos"));
 try{initGL();glOK=true;}catch(err){hero.classList.add("nogl");console.warn("Shader de muestra desactivado:",err);}
+/* si el teléfono le quita la GPU a la página, la portada sigue con los puntos de respaldo */
+cv.addEventListener("webglcontextlost",e=>{e.preventDefault();glOK=false;hero.classList.add("nogl");draw();});
+cv.addEventListener("webglcontextrestored",()=>{try{initGL();glOK=true;hero.classList.remove("nogl");draw();}catch(err){}});
 hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();S.ptr=[e.clientX-r.left,e.clientY-r.top];});
 hero.addEventListener("pointerleave",()=>{S.ptr=null;});
 const setF=(el,on)=>{S.fT=on?+el.dataset.gl:-1;if(!S.raf)update();};
@@ -467,7 +476,7 @@ onScroll();update();
    for(const g of ACAD){const rest=g[1].filter(c=>!c[3]);if(!rest.length)continue;
     h+='<p class="cgroup">'+t(g[0].replace("Desarrollo sobre la plataforma de Claude","Plataforma de Claude"))+'</p>'+rest.map(c=>'<div class="ctile" style="--i:'+(i++)+';--c:#6c9bcf"><b>'+c[1]+'</b><span>'+fd(c[2])+'</span>'+vlink(c)+'</div>').join("");}
   }else{
-   h=p.items.map(c=>'<div class="ctile" style="--i:'+(i++)+';--c:'+c[2]+'"><b>'+t(c[0])+'</b><span>'+(id==="fr"?tf('Trayecto completo, {d}',{d:fd(c[1])}):t(c[1]))+'</span>'+(id==="fr"?'<a href="flyrank/">'+t('Ver en la pasantía')+'</a>':(c[3]?'<a href="'+c[3]+'">'+t('Verificar')+'</a>':''))+'</div>').join("");
+   h=p.items.map(c=>'<div class="ctile" style="--i:'+(i++)+';--c:'+c[2]+'"><b>'+t(c[0])+'</b><span>'+(id==="fr"?tf('Trayecto completo, {d}',{d:fd(c[1])}):t(c[1]))+'</span>'+(id==="fr"?'<a href="flyrank/#f-cert">'+t('Ver en la pasantía')+'</a>':(c[3]?'<a href="'+c[3]+'">'+t('Verificar')+'</a>':''))+'</div>').join("");
   }
   cpt.textContent=LABEL[id]+(p.n>1?", "+tf("{n} certificados",{n:p.n}):"");
   list.innerHTML=h;list.scrollLeft=0;panel.classList.add("open");
