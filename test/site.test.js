@@ -96,6 +96,8 @@ async function open(browser, url, lang, options = {}) {
     const { context, page, errors } = await open(browser, PAGES[0][1], "en");
     const counts = await page.evaluate(() => ({ nodes: document.querySelectorAll("#pview .node").length, cells: document.querySelectorAll("#pview .cell").length }));
     check(counts.nodes === 4 && counts.cells === 16, "the map shows 4 areas and 16 projects", JSON.stringify(counts));
+    const shots = await page.$$eval("#pview .shot-pv", (els) => els.map((e) => getComputedStyle(e).backgroundImage));
+    check(shots.length >= 3 && shots.every((b) => /url\(/.test(b)), "the project screenshots are shown", JSON.stringify(shots));
     await page.click("#pview .cell >> nth=0");
     await page.waitForSelector("#det", { timeout: 3000 }).catch(() => {});
     check((await page.locator("#det").count()) === 1, "a project opens its detail");

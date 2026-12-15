@@ -155,7 +155,7 @@ background:#f6f5f0;color:#1b201d;border:1px solid #cbc9bd;border-top:3px solid v
 .cell[aria-current=true] .pico{background:#fff}
 .det h4{display:flex;align-items:center;gap:10px}
 .det h4 .pico{width:36px;height:36px;border-radius:6px}.det h4 .pico svg{width:23px;height:23px}
-.pv.shot-pv{display:block;padding:0;height:132px;background:#fff top center/cover no-repeat;border:1px solid #0001}
+.pv.shot-pv{display:block;padding:0;height:132px;background-color:#fff;background-position:top center;background-size:cover;background-repeat:no-repeat;border:1px solid #0001}
 .shot-ld{background-image:url(img/light-designer.webp)}.shot-numa-es{background-image:url(img/numa-monitor-es.webp)}.shot-numa-en{background-image:url(img/numa-monitor-en.webp)}.shot-tab{background-image:url(img/competitor-watch.webp)}.shot-cal{background-image:url(img/cursada.webp)}
 .det .pv.shot-pv{height:230px}
 .origin{font-size:14px;color:var(--gr);margin:14px 0 0}
