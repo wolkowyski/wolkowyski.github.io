@@ -24,6 +24,7 @@ const EXERCISE = {
   portfolio: () => {
     for (const p of ALL) openP(p.id);
     view = "index"; render();
+    allTech = true; view = "stack"; render();
     for (const b of document.querySelectorAll("#folds [data-pile]")) b.click();
   },
   flyrank: () => {
@@ -105,6 +106,11 @@ async function open(browser, url, lang, options = {}) {
     await page.click('#vsw [data-v="index"]');
     await page.waitForTimeout(300);
     check((await page.locator("#pview .irow").count()) === 16, "the index lists the 16 projects");
+    await page.click('#vsw [data-v="stack"]');
+    await page.waitForTimeout(300);
+    check((await page.locator("#pview [data-tech]").count()) >= 10 && (await page.locator("#pview .stkp .irow").count()) > 0, "Stack lists the technologies and the projects of the chosen one");
+    const dock = await page.$$eval(".dock a", (as) => as.map((a) => a.getAttribute("href")).join());
+    check(dock === "#formacion,#proyectos,#contacto", "the bar leads to About, Projects and Contact", dock);
     await page.click('#folds [data-pile="an"]');
     const academy = await page.$$eval("#clist a", (as) => as.map((a) => a.getAttribute("href")));
     check(academy.filter((h) => /^https:\/\/verify\.skilljar\.com\/c\/[a-z0-9]{12}$/.test(h)).length === 20, "the Anthropic Academy folder links its 20 verifications");
@@ -189,7 +195,7 @@ async function open(browser, url, lang, options = {}) {
     const { context, page, errors } = await open(browser, url, "es", { viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
     const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     check(over <= 0, `${name}: no sideways scroll at 375 px`, `${over}px wider`);
-    const nav = await page.$$eval("[data-area-head] .nscroll a, .hnav .nscroll a", (as) => as.filter((a) => a.getBoundingClientRect().width > 0).length);
+    const nav = await page.$$eval("[data-area-head] .nscroll a, .dock a, .hnav .ns", (as) => as.filter((a) => a.getBoundingClientRect().width > 0).length);
     check(nav >= 3, `${name}: the menu links are there on a phone`, `${nav} shown`);
     if (name === "facultad") {
       check((await page.evaluate(() => UNI.year())) === 2026, "facultad: with reduced motion the plan opens on 4th year");
@@ -200,10 +206,20 @@ async function open(browser, url, lang, options = {}) {
     await context.close();
   }
 
+  console.log("Dark mode");
+  for (const [name, url] of PAGES) {
+    const { context, page, errors } = await open(browser, url, "en", { colorScheme: "dark" });
+    check((await page.evaluate(() => document.documentElement.dataset.theme)) === "dark", `${name}: follows the system's dark mode`);
+    await page.click(".thb >> nth=0");
+    check((await page.evaluate(() => document.documentElement.dataset.theme)) === "light", `${name}: the sun and moon button switches to light`);
+    check(errors.length === 0, `${name}: no JavaScript errors in dark mode`, errors.join(" | "));
+    await context.close();
+  }
+
   // Only serious and critical problems fail the run; the rest is printed so it can be fixed later.
   console.log("Accessibility (axe)");
-  for (const [name, url] of PAGES) {
-    const { context, page } = await open(browser, url, "es", { reducedMotion: "reduce" });
+  for (const [name, url, scheme] of PAGES.flatMap((p) => [[...p, "light"], [p[0] + " dark", p[1], "dark"]])) {
+    const { context, page } = await open(browser, url, "es", { reducedMotion: "reduce", colorScheme: scheme });
     // The number on each certificate folder repeats the count written under it and is hidden from screen readers: decoration.
     const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).exclude(".fold .fr").analyze();
     const bad = violations.filter((v) => v.impact === "serious" || v.impact === "critical");
