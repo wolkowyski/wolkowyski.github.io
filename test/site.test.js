@@ -1,4 +1,4 @@
-// Opens the four pages (index.html, flyrank/, facultad/, laboratorio/) in a real browser
+// Opens the pages (index.html, flyrank/, facultad/, laboratorio/, sobre-mi/, proyectos/, contacto/) in a real browser
 // (Chromium, through Playwright), in English and in Spanish, and checks that every text has
 // its English version, that relative links point to files of the repository, and that
 // nothing throws a JavaScript error. axe checks accessibility (contrast, names, headings).
@@ -18,6 +18,9 @@ const PAGES = [
   ["flyrank", at("flyrank/index.html")],
   ["facultad", at("facultad/index.html")],
   ["laboratorio", at("laboratorio/index.html")],
+  ["sobre-mi", at("sobre-mi/index.html")],
+  ["proyectos", at("proyectos/index.html")],
+  ["contacto", at("contacto/index.html")],
 ];
 // Opens every view a visitor can reach, so every text that a script renders goes through the translation.
 const EXERCISE = {
@@ -37,6 +40,9 @@ const EXERCISE = {
     document.querySelector('[data-uv="year"]').click();
   },
   laboratorio: () => { for (const b of document.querySelectorAll(".lqroom")) b.click(); },
+  "sobre-mi": () => { for (const b of document.querySelectorAll("#folds [data-pile]")) b.click(); },
+  proyectos: () => { for (const b of document.querySelectorAll("#wf button, #wo button")) b.click(); },
+  contacto: () => { document.querySelector("#copyM").click(); },
 };
 
 // A relative link must point to a file of the repository (checked on local copies).
