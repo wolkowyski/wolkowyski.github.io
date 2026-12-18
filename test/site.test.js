@@ -1,4 +1,4 @@
-// Opens the four pages (index.html, flyrank/, facultad/, laboratorio/) in a real browser
+// Opens the pages (index.html, flyrank/, facultad/, laboratorio/, sobre-mi/, proyectos/, contacto/) in a real browser
 // (Chromium, through Playwright), in English and in Spanish, and checks that every text has
 // its English version, that relative links point to files of the repository, and that
 // nothing throws a JavaScript error. axe checks accessibility (contrast, names, headings).
@@ -18,6 +18,9 @@ const PAGES = [
   ["flyrank", at("flyrank/index.html")],
   ["facultad", at("facultad/index.html")],
   ["laboratorio", at("laboratorio/index.html")],
+  ["sobre-mi", at("sobre-mi/index.html")],
+  ["proyectos", at("proyectos/index.html")],
+  ["contacto", at("contacto/index.html")],
 ];
 // Opens every view a visitor can reach, so every text that a script renders goes through the translation.
 const EXERCISE = {
@@ -37,6 +40,9 @@ const EXERCISE = {
     document.querySelector('[data-uv="year"]').click();
   },
   laboratorio: () => { for (const b of document.querySelectorAll(".lqroom")) b.click(); },
+  "sobre-mi": () => { for (const b of document.querySelectorAll("#folds [data-pile]")) b.click(); },
+  proyectos: () => { for (const b of document.querySelectorAll("#wf button, #wo button")) b.click(); },
+  contacto: () => { document.querySelector("#copyM").click(); },
 };
 
 // A relative link must point to a file of the repository (checked on local copies).
@@ -110,7 +116,7 @@ async function open(browser, url, lang, options = {}) {
     await page.waitForTimeout(300);
     check((await page.locator("#pview [data-tech]").count()) >= 10 && (await page.locator("#pview .stkp .irow").count()) > 0, "Stack lists the technologies and the projects of the chosen one");
     const dock = await page.$$eval(".dock a", (as) => as.map((a) => a.getAttribute("href")).join());
-    check(dock === "#formacion,#proyectos,#contacto", "the bar leads to About, Projects and Contact", dock);
+    check(dock === "sobre-mi/,proyectos/,contacto/", "the bar leads to About, Projects and Contact", dock);
     await page.click('#folds [data-pile="an"]');
     const academy = await page.$$eval("#clist a", (as) => as.map((a) => a.getAttribute("href")));
     check(academy.filter((h) => /^https:\/\/verify\.skilljar\.com\/c\/[a-z0-9]{12}$/.test(h)).length === 20, "the Anthropic Academy folder links its 20 verifications");
