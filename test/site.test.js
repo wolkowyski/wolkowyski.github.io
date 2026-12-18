@@ -116,7 +116,7 @@ async function open(browser, url, lang, options = {}) {
     await page.waitForTimeout(300);
     check((await page.locator("#pview [data-tech]").count()) >= 10 && (await page.locator("#pview .stkp .irow").count()) > 0, "Stack lists the technologies and the projects of the chosen one");
     const dock = await page.$$eval(".dock a", (as) => as.map((a) => a.getAttribute("href")).join());
-    check(dock === "#formacion,#proyectos,#contacto", "the bar leads to About, Projects and Contact", dock);
+    check(dock === "sobre-mi/,proyectos/,contacto/", "the bar leads to About, Projects and Contact", dock);
     await page.click('#folds [data-pile="an"]');
     const academy = await page.$$eval("#clist a", (as) => as.map((a) => a.getAttribute("href")));
     check(academy.filter((h) => /^https:\/\/verify\.skilljar\.com\/c\/[a-z0-9]{12}$/.test(h)).length === 20, "the Anthropic Academy folder links its 20 verifications");

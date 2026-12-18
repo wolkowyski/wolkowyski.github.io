@@ -1,5 +1,5 @@
 /* Sobre mí, Proyectos y Contacto. Usa las piezas de styles.css (barra, cápsula, pie, certificados, mapa de proyectos). */
-:root{--k-fac:#5d6b22;--k-fly:#1f6b4c;--k-lab:#8a6a1f;--k-pro:#2f4fa8;--k-par:#8c3a2e;--k-cer:#6b3a8a}
+:root{--k-fac:#5d6b22;--k-fly:#1f6b4c;--k-lab:#7a5c16;--k-pro:#2f4fa8;--k-par:#8c3a2e;--k-cer:#6b3a8a}
 :root[data-theme=dark]{--k-fac:#a3c75c;--k-fly:#7cd3a6;--k-lab:#e0b45a;--k-pro:#93a9f0;--k-par:#ef8a7c;--k-cer:#c99cf0}
 .k-fac{--k:var(--k-fac)}.k-fly{--k:var(--k-fly)}.k-lab{--k:var(--k-lab)}.k-pro{--k:var(--k-pro)}.k-par{--k:var(--k-par)}.k-cer{--k:var(--k-cer)}
 
