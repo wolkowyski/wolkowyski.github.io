@@ -24,57 +24,52 @@ Six more pages:
 
 ## How it is built
 
-Plain HTML, CSS and JavaScript, with no framework and no build step. GitHub Pages serves the `main` branch as it is.
+[Astro](https://astro.build) builds the site into static HTML; GitHub Pages publishes only the build. The pages, their styles and their scripts are the ones of the hand-written site, moved into one layout.
 
 ```mermaid
 flowchart LR
-    H["index.html, sobre-mi/, proyectos/, contacto/,<br/>flyrank/, facultad/, laboratorio/<br/>each page written in Spanish"] --> J["home.js, pages.js, flyrank.js,<br/>facultad.js, laboratorio.js<br/>render each page"]
-    S["site.js<br/>shared helpers and drawings"] --> J
-    E["en.js<br/>English version of every Spanish text"] --> I["i18n.js<br/>picks the language and translates"]
-    I --> J
-    J --> P(["the seven pages"])
-    T["test/site.test.js<br/>Chromium with Playwright"] -.->|"checks"| P
+    P["src/pages/[...lang]/*.astro<br/>each page written once, in Spanish"] --> B["astro build"]
+    S["src/scripts/*.js<br/>ES modules that draw each page"] --> B
+    D["src/i18n/en.json<br/>English version of every Spanish text"] --> M["src/middleware.ts<br/>translates the /en/ copy, resolves links"]
+    B --> M --> H(["dist/: every page at / and at /en/"])
+    T["test/site.test.js<br/>Chromium with Playwright"] -.->|"checks"| H
 ```
 
-| File | What it has |
-|---|---|
-| `index.html` | The home page and the tags for link previews (`og.png`) |
-| `home.js` | Renders the home page: the walk through the nodes, the projects map and index, the internship summary, the certificate folders and the lab |
-| `sobre-mi/`, `proyectos/`, `contacto/` | The About, Projects and Contact pages |
-| `pages.js`, `pages.css` | What those three pages draw: the project cards, their filters and viewer, and the contact network |
-| `flyrank/index.html`, `flyrank/flyrank.js` | The internship page: the tracks, their assignments, the cases and the certificates |
-| `facultad/index.html`, `facultad/facultad.js` | The university page: the plan of studies by year or by area, and the projects of each subject |
-| `laboratorio/index.html`, `laboratorio/laboratorio.js` | The computer lab page: the map of the rooms and the plan of each one |
-| `site.js` | What every page shares: the bar with the monogram and the pill, the theme, the topographic background, the small drawings, the "Updated on" date and helpers |
-| `i18n.js` | Picks the language (the saved choice, else the browser's) and translates the page |
-| `en.js` | The English version of every Spanish text, keyed by the Spanish text |
-| `styles.css` | Styles for every page: palette, type and layout |
-| `404.html` | The page for an address that does not exist |
-| `img/` | Images of the pages |
-| `cv/` | The CV in English and Spanish: `en.html` and `es.html`, and the PDFs printed from them |
-| `academy/` | The 20 Anthropic Academy certificates: a thumbnail (`.webp`) and the original PDF of each |
-
-To run it locally, open `index.html`, or serve the folder:
+| Path                     | What it has                                                                                                                                                                 |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/layouts/Base.astro` | The one layout: metadata, `hreflang` and canonical, theme, fonts, styles and the skip link                                                                                  |
+| `src/components/`        | The pieces every page shares: the top bar with the monogram, the pill and the footers                                                                                       |
+| `src/pages/[...lang]/`   | The seven pages; each file builds its Spanish page and its English copy under `/en/`                                                                                        |
+| `src/pages/404.astro`    | The page for an address that does not exist, in both languages from one file                                                                                                |
+| `src/scripts/`           | What each page draws, as ES modules: the hero and its tour, the projects map, the certificate folders, the internship, the university plan, the lab, the pill and the theme |
+| `src/i18n/`              | `en.json` (the English of every Spanish text, keyed by the Spanish text) and the build-time translation                                                                     |
+| `src/styles/`            | Palette, type and layout, and the two typefaces, served from the site itself                                                                                                |
+| `public/`                | Images, the Anthropic Academy certificates and the CV PDFs, published as they are                                                                                           |
+| `cv/`                    | The CV in English and Spanish, and the script that prints it to PDF                                                                                                         |
 
 ```bash
-python -m http.server 8000
+npm ci
+npm run dev       # http://localhost:4321
+npm run build     # writes dist/
+npm run check     # types (astro check)
+npm run lint      # ESLint, Stylelint and Prettier
 ```
-
-and open <http://localhost:8000>.
 
 ## Languages
 
-Every page is written in Spanish, in the HTML and in the scripts. `en.js` maps each Spanish text to its English version, and `i18n.js` uses the saved choice, else Spanish when the browser's first language is Spanish, else English. The button in each page's menu switches the language and remembers it for the other pages.
+Spanish lives at `/` and English at `/en/`; each page points to its other-language copy with `hreflang`. Every page is written once, in Spanish, and its English copy is translated when the site is built:
 
-- A text written in the HTML is marked with `data-t` (its text), `data-th` (its whole inner HTML, for text with links or bold) or `data-ta="aria-label,alt"` (attributes).
-- A text that a script renders goes through `t()`, or `tf()` when it has a `{name}` placeholder.
-- A Spanish text with no English version stays in Spanish and is listed in `I18N.missing`. The tests open every view in English and fail if that list is not empty.
+- a text in the markup is marked with `data-t` (its text), `data-th` (its whole inner HTML, for text with links or bold) or `data-ta="aria-label,alt"` (attributes);
+- a text that a script draws goes through `t()`, or `tf()` when it has a `{name}` placeholder (`src/scripts/i18n.js`). English pages download the dictionary; Spanish pages do not;
+- the build fails if a marked text has no English version, and the tests fail if a script draws one.
 
-To change a text, change it in Spanish where it is written and change its key and English version in `en.js`. To add one, write it in Spanish, mark it, and add its English version to `en.js`.
+To change a text, change it in Spanish where it is written and change its key and English version in `src/i18n/en.json`. Links are written as site paths (`/flyrank/`, `/img/hero.webp`): the build points them to the page in the same language and adds the base path.
+
+On a first visit, a browser whose language is not Spanish goes to the English copy; the language button remembers the choice.
 
 ## FlyRank internship
 
-The internship lives in `flyrank/flyrank.js` (`T`). Each track lists its tasks in week order; a task is a row with its id, its week, the title from the portal, its text in Spanish, its links and, when it is not approved, its status. Adding an assignment is adding one entry there: the block, the row and the counts come from it. Each assignment has its own address, such as [flyrank/#fe-shader](https://wolkowyski.github.io/flyrank/#fe-shader), and each track another, such as `flyrank/#tr-backend`, so the home page links straight to them.
+The internship lives in `src/scripts/flyrank.js` (`T`). Each track lists its tasks in week order; a task is a row with its id, its week, the title from the portal, its text in Spanish, its links and, when it is not approved, its status. Adding an assignment is adding one entry there: the block, the row and the counts come from it. Each assignment has its own address, such as [flyrank/#fe-shader](https://wolkowyski.github.io/flyrank/#fe-shader), and each track another, such as `flyrank/#tr-backend`, so the home page links straight to them.
 
 ## Anthropic Academy
 
@@ -92,10 +87,12 @@ writes `cv/braian-wolkowyski-cv-en.pdf` and `cv/braian-wolkowyski-cv-es.pdf`, af
 
 ## Tests
 
-[`test/site.test.js`](test/site.test.js) opens the seven pages in Chromium and checks that:
+[`test/site.test.js`](test/site.test.js) serves the build (`dist/`), opens the seven pages in Chromium and checks that:
 
 - in English and in Spanish, every view of every page (each project, each assignment, each subject, each room) has its text in that language, with no Spanish text left without its English version;
-- every relative link points to a file of the repository, and no id is used twice;
+- every link to the site leads to a page or a file, links to other pages stay in the page's language, canonical and `hreflang` point to both copies, and no id is used twice;
+- a first visit with a browser in English lands on `/en/`, and the language button opens the same page in the other language and remembers it;
+- an address that does not exist shows the 404 page, in English under `/en/`;
 - the home page draws its 4 areas and 16 projects, opens a project, lists them in the index, and links the certificates and the CV in the page's language; `#academy`, the link in the CV and the GitHub profile, opens the Anthropic Academy folder;
 - the projects page shows 16 cards of the same height, its filters hide and combine, sorting by area adds one heading per area, and a card opens its screenshots;
 - the language button switches the page, and the choice carries over to the other pages;
@@ -109,19 +106,19 @@ writes `cv/braian-wolkowyski-cv-en.pdf` and `cv/braian-wolkowyski-cv-es.pdf`, af
 ```bash
 npm ci
 npx playwright install chromium
+npm run build
 npm test
 ```
 
 (`CHANNEL=chrome npm test` uses an installed Google Chrome instead of downloading Chromium.)
 
-GitHub Actions runs them on every push and pull request, and also checks every link of every page (repositories, releases, certificate verification pages) with [lychee](https://github.com/lycheeverse/lychee), on every push and every Monday.
+GitHub Actions runs on every push and pull request: types, lint and format, the build and these tests, [Lighthouse](https://github.com/GoogleChrome/lighthouse-ci) on the built pages (accessibility at 95 or more, best practices and SEO at 90 or more), the CV, and every external link with [lychee](https://github.com/lycheeverse/lychee), also every Monday. [`deploy.yml`](.github/workflows/deploy.yml) builds the site and publishes only `dist/` to GitHub Pages; the address and the base path come from Pages, so the same code serves a user site and a project site.
 
 ## Limits
 
 - **Without JavaScript the pages show only their structure:** the projects, the internship, the subjects and the lab rooms are drawn by the scripts.
 - **Two sites are not link-checked in CI:** LinkedIn answers every automated client with an error, and the Informatorio campus (two certificate links) does not answer GitHub's servers, although it does from Argentina. Those links are checked by hand.
 - **The numbers in the project texts (tests, exercises, requirements) are written by hand.** They match each repository's README as of December 2026; nothing updates them automatically.
-- **Fonts come from Google Fonts.** Without them the pages fall back to the system font.
 
 ## License
 
