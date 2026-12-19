@@ -249,3 +249,54 @@ body[data-v=A] .pjB,body[data-v=B] .pjA{display:none}
  .ctmain{grid-template-columns:1fr;grid-template-areas:"body" "ch" "where"}
  .ctch{grid-template-columns:1fr}
 }
+
+/* galería por proyecto */
+button.wv.shot{padding:0;margin:0;border:0;border-bottom:1px solid var(--c-rule);font:inherit;color:inherit;cursor:zoom-in;text-align:left;width:100%}
+.wc.wide button.wv.shot{border-bottom:0;border-right:1px solid var(--c-rule)}
+button.wv.shot img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+button.wv.shot:hover img{transform:scale(1.025)}
+.wgc{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--c-ink) 82%,transparent);color:var(--c-bg);font:650 12.5px var(--sans)}
+.wgc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
+.gbox{width:min(1200px,94vw);max-width:none;max-height:94vh;padding:0;border:1px solid var(--c-rule);border-radius:20px;background:var(--c-card);color:var(--c-ink);overflow:hidden}
+.gbox::backdrop{background:color-mix(in srgb,#000 72%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gbox[open]{animation:gpop .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes gpop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.gbin,.gin{position:relative;display:grid;grid-template-rows:1fr auto;gap:0}
+.gfig{margin:0;display:flex;flex-direction:column;min-height:0}
+.gfig img{display:block;width:100%;max-height:calc(94vh - 150px);object-fit:contain;background:var(--c-surf)}
+.gfig img.in{animation:gfade .35s ease}
+@keyframes gfade{from{opacity:.2}}
+.gfig figcaption{display:flex;gap:12px;align-items:baseline;padding:12px 64px 4px 18px;font-size:14px}
+.gfig figcaption span{color:var(--c-gr)}
+.gnav{position:absolute;top:calc(50% - 60px);width:46px;height:46px;border-radius:50%;border:1px solid var(--c-rule);background:color-mix(in srgb,var(--c-card) 88%,transparent);color:var(--c-ink);font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.gprev{left:12px}.gnext{right:12px}
+.gx{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:50%;border:1px solid var(--c-rule);background:color-mix(in srgb,var(--c-card) 88%,transparent);color:var(--c-ink);font-size:24px;cursor:pointer}
+.one .gnav,.one .gthumbs{display:none}
+.gthumbs{display:flex;gap:8px;padding:10px 18px 16px;overflow-x:auto}
+.gthumbs button{flex:none;padding:0;border:2px solid transparent;border-radius:9px;overflow:hidden;background:none;cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
+.gthumbs button[aria-current=true]{border-color:var(--c-ink);opacity:1}
+.gthumbs img{display:block;width:96px;height:60px;object-fit:cover;object-position:top}
+.wc.gopen{grid-column:1/-1;flex-direction:column}
+.wc.gopen>.wv.shot{display:none}
+.wc.gopen .gin{border-bottom:1px solid var(--c-rule)}
+.wc.gopen .gfig img{max-height:70vh}
+/* orden y títulos de grupo */
+.wsort{display:flex;align-items:center;gap:6px}
+.wsort span{font-family:var(--mono);font-size:12.5px;color:var(--c-gr);margin-right:2px}
+.wsort button{min-height:38px;padding:0 14px;border:1px solid var(--c-rule);border-radius:999px;background:var(--c-card);color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.wsort button[aria-pressed=true]{background:var(--c-ink);color:var(--c-bg);border-color:var(--c-ink)}
+.wgh{display:none}
+body[data-ogroup=B] .wgh{display:flex;align-items:center;gap:10px;grid-column:1/-1;margin:18px 0 0;font-size:clamp(22px,2.4vw,30px);font-weight:820;letter-spacing:-.025em}
+body[data-ogroup=B] .wgh:first-child{margin-top:0}
+.wgh i{width:11px;height:11px;border-radius:50%;background:var(--c)}
+:root[data-theme=dark] .wgh i{background:var(--g);box-shadow:0 0 10px var(--g)}
+/* línea viva en Contacto */
+.ctnet .ln{transition:opacity .3s,stroke-width .3s}
+.ctnet .ln.dim{opacity:.2}
+.ctnet .ln.on{opacity:1;stroke-width:3;filter:drop-shadow(0 0 6px var(--g))}
+body[data-line=A] .ctnet .ln.on{stroke-dasharray:10 8;animation:lnflow .9s linear infinite}
+@keyframes lnflow{to{stroke-dashoffset:-18}}
+.ctnet .pulse{fill:var(--g);opacity:0;filter:drop-shadow(0 0 8px var(--g));transition:opacity .2s}
+.ctnet .pulse.on{opacity:1}
+@media (prefers-reduced-motion:reduce){body[data-line=A] .ctnet .ln.on{animation:none}.gbox[open],.gfig img.in{animation:none}button.wv.shot img{transition:none}}
+@media (max-width:700px){.gnav{top:auto;bottom:86px}.gthumbs img{width:72px;height:46px}}

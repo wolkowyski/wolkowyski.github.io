@@ -687,4 +687,12 @@ window.EN = {
   "Dónde estoy": "Where I am",
   "Ahora son las": "It's now",
   "Secciones de esta página": "Sections of this page",
+  "Ver las capturas de {t}": "See the screenshots of {t}",
+  "Ordenar": "Sort",
+  "Ordenar por": "Sort by",
+  "Área": "Area",
+  "Captura anterior": "Previous screenshot",
+  "Captura siguiente": "Next screenshot",
+  "Cerrar": "Close",
+  "Captura {n}": "Screenshot {n}",
 };

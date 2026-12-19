@@ -32,7 +32,12 @@
     : '<img src="../img/' + sh + '" alt="' + alt + '" loading="lazy" decoding="async">';
   /* en el muro van anchas las dos primeras de cada año, para que la grilla no quede como una lista */
   const WIDE = new Set(["competitor", "numa", "ssl"]);
-  const list = ALL.slice().sort((a, b) => b.y - a.y || (SHOT[b.id] ? 1 : 0) - (SHOT[a.id] ? 1 : 0));
+  /* las capturas de cada README, en su orden: archivo, texto alternativo del README, ancho y alto */
+  const GAL = {competitor:[["competitor-1.webp","Swagger UI with the ingestion, query and price-tracking endpoints",1600,1438]],numa:[["numa-1.webp","Resumen",1000,680],["numa-2.webp","Memoria",1000,680],["numa-3.webp","Historial",1000,680],["numa-4.webp","Topología",1000,680],["numa-5.webp","Estadísticas",1000,680]],squatgym:[["squatgym-1.webp","Pantalla de ingreso: un socio con la cuota vencida queda bloqueado",1440,900],["squatgym-2.webp","Panel de gerencia",1440,900],["squatgym-3.webp","Ficha de socio",1440,900],["squatgym-4.webp","Clases",1440,900],["squatgym-5.webp","Kiosco",1440,900],["squatgym-6.webp","Máquina",1440,900]],vitales:[["vitales-1.webp","Pantalla \"Hoy\" de la gerencia: mapa de camas, cambios clínicos para aprobar, turnos y pedidos",1440,900],["vitales-2.webp","Ficha médica",1440,900],["vitales-3.webp","Aprobaciones",1440,900],["vitales-4.webp","Cocina",1440,900],["vitales-5.webp","Menús",1440,900],["vitales-6.webp","Pedidos",1440,900]],idempotency:[["idempotency-1.webp","Dos reservas para el mismo conductor",1600,1173],["idempotency-2.webp","Una reserva y un 409",1600,1194],["idempotency-3.webp","Diez barras: una crea la reserva y nueve hacen replay",1600,1195]],inventario:[["inventario-1.webp","Interfaz en tema oscuro",850,919]],openrgb:[["openrgb-1.webp","The BLEDOM strip in OpenRGB, with its built-in effects",1084,672]],ld:[["ld-1.webp","A scene designed by the model and applied to the preview",1280,1200],["ld-2.webp","The same flow on a phone",375,1346],["ld-3.webp","The health page: deployment, commit, CI and model",1280,800]],kernelflow:[["kernelflow-1.webp","Un paso de la simulación: eventos, mapa de memoria con Best-Fit, colas y uso de la CPU",1064,1057],["kernelflow-2.webp","Informe estadístico, retorno y espera por proceso y diagrama de Gantt",1064,876]],bdsql:[["bdsql-1.webp","DER del hospital",1210,902],["bdsql-2.webp","DER de la plataforma de streaming",1210,615]],listas:[["listas-1.webp","Captura del simulador",1440,900],["listas-2.webp","",858,1060]],ssl:[["ssl-1.webp","Árbol sintáctico de un documento válido",1116,859],["ssl-2.webp","Tabla de tokens",1116,859],["ssl-3.webp","Error sintáctico con línea y columna",1116,859]],conquista:[["conquista-1.webp","",801,600],["conquista-2.webp","",801,600]],aed:[["aed-1.webp","La búsqueda binaria del ejercicio 3.7 en pseudocódigo y su versión en C compilada y ejecutada",1280,640]]};
+  const shots = (p) => GAL[p.id] ? GAL[p.id].map((g) => ({ src: "g/" + g[0], dark: p.id === "inventario" ? "g/inventario-1.webp" : null, light: p.id === "inventario" ? "g/inventario-1-claro.webp" : null, alt: g[1] || p.t, w: g[2], h: g[3] }))
+    : [{ src: Array.isArray(SHOT[p.id]) ? SHOT[p.id][1] : SHOT[p.id], alt: p.t }];
+  const byYear = (a, b) => b.y - a.y || (WIDE.has(b.id) ? 1 : 0) - (WIDE.has(a.id) ? 1 : 0);
+  const list = ALL.slice().sort(byYear);
   const by = { fac: 0, fly: 0, own: 0 };
   for (const p of ALL) by[ORIG(p)]++;
   $("#pjcount").innerHTML = '<p>' + tf("{a} de la facultad, {b} de la pasantía y {c} propios.", { a: by.fac, b: by.fly, c: by.own }) + '</p>' +
@@ -51,7 +56,9 @@
   $("#wo").innerHTML = Object.keys(OL).map((k) => '<button type="button" data-fo="' + k + '" aria-pressed="' + (k === "all") + '">' + esc(OL[k]) + '</button>').join("");
   const card = (p) => {
     const sh = SHOT[p.id];
-    const vis = sh ? '<a class="wv shot" href="' + esc(p.l[0][1]) + '" tabindex="-1" aria-hidden="true">' + img(sh, "") + '</a>'
+    const ng = sh ? shots(p).length : 0;
+    const vis = sh ? '<button type="button" class="wv shot" data-g="' + p.id + '" aria-label="' + esc(tf("Ver las capturas de {t}", { t: p.t })) + '">' + img(sh, "") +
+        (ng > 1 ? '<span class="wgc" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="13" height="11" rx="2"/><path d="M7.5 3.5h11a2 2 0 0 1 2 2v9"/></svg>' + ng + '</span>' : "") + '</button>'
       : '<div class="wv num" aria-hidden="true"><b>' + esc(p.n) + '</b><span>' + esc(p.u) + '</span></div>';
     return '<article class="wc' + (sh && WIDE.has(p.id) ? " wide" : "") + '" id="w-' + p.id + '" data-n="' + p.node.id + '" data-o="' + ORIG(p) + '" style="--c:' + C[p.node.id] + ';--g:' + GL[p.node.id] + '">' + vis +
       '<div class="wb"><p class="wm"><span>' + esc(p.node.short) + '</span><span>' + esc(p.o) + '</span><span>' + esc(p.y) + '</span></p>' +
@@ -63,9 +70,34 @@
   };
   wall.innerHTML = list.map(card).join("");
   const cards = [...wall.children];
+
+  /* orden por año o por área; con data-ogroup="B" cada grupo lleva su título */
+  let so = "year";
+  const sortBox = document.createElement("div"); sortBox.className = "wsort"; sortBox.setAttribute("role", "group"); sortBox.setAttribute("aria-label", t("Ordenar"));
+  sortBox.innerHTML = '<span>' + t("Ordenar por") + '</span><button type="button" data-so="year" aria-pressed="true">' + t("Año") + '</button><button type="button" data-so="area" aria-pressed="false">' + t("Área") + '</button>';
+  $("#wo").after(sortBox);
+  const gkey = (c) => so === "year" ? c.dataset.y : c.dataset.n;
+  function order() {
+    const P = (c) => ALL.find((p) => "w-" + p.id === c.id);
+    const sorted = cards.slice().sort((a, b) => so === "year" ? byYear(P(a), P(b)) : NODES.findIndex((n) => n.id === a.dataset.n) - NODES.findIndex((n) => n.id === b.dataset.n) || byYear(P(a), P(b)));
+    wall.querySelectorAll(".wgh").forEach((h) => h.remove());
+    let last = null;
+    for (const c of sorted) {
+      const k = gkey(c);
+      if (k !== last) { const h = document.createElement("h3"); h.className = "wgh"; h.dataset.gk = k; const n = NODES.find((x) => x.id === k);
+        h.innerHTML = so === "year" ? esc(k) : '<i style="--c:' + C[k] + ';--g:' + GL[k] + '"></i>' + esc(n.name); wall.append(h); last = k; }
+      wall.append(c);
+    }
+    sortBox.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.so === so));
+  }
+  sortBox.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && b.dataset.so !== so) { so = b.dataset.so; vt(() => { order(); apply(); }); } });
+  cards.forEach((c) => { c.dataset.y = ALL.find((p) => "w-" + p.id === c.id).y; });
+  order();
+
   function apply() {
     let n = 0;
     for (const c of cards) { const on = (fa === "all" || c.dataset.n === fa) && (fo === "all" || c.dataset.o === fo); c.hidden = !on; if (on) n++; }
+    wall.querySelectorAll(".wgh").forEach((h) => { h.hidden = !cards.some((c) => !c.hidden && gkey(c) === h.dataset.gk); });
     $("#wf").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.fa === fa));
     $("#wo").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.fo === fo));
     $("#wcount").textContent = n === 1 ? t("1 proyecto") : tf("{n} proyectos", { n });
@@ -73,6 +105,53 @@
   $("#wf").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { fa = b.dataset.fa; vt(apply); } });
   $("#wo").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { fo = b.dataset.fo; vt(apply); } });
   apply();
+
+  /* galería: data-gal="A" abre un visor a pantalla completa, "B" la abre dentro de la tarjeta */
+  const box = document.createElement("dialog"); box.className = "gbox"; box.setAttribute("aria-label", t("Capturas"));
+  box.innerHTML = '<div class="gbin"><figure class="gfig"><img alt=""><figcaption><b></b><span></span></figcaption></figure>' +
+    '<button type="button" class="gnav gprev" aria-label="' + t("Captura anterior") + '">‹</button><button type="button" class="gnav gnext" aria-label="' + t("Captura siguiente") + '">›</button>' +
+    '<button type="button" class="gx" aria-label="' + t("Cerrar") + '">×</button><div class="gthumbs" role="group" aria-label="' + t("Capturas") + '"></div></div>';
+  document.body.append(box);
+  let gp = null, gi = 0, inl = null;
+  const dark = () => document.documentElement.dataset.theme === "dark";
+  const srcOf = (s) => "../img/" + (s.dark ? (dark() ? s.dark : s.light) : s.src);
+  function show(root, i) {
+    const S = shots(gp); gi = (i + S.length) % S.length; const s = S[gi];
+    const im = root.querySelector(".gfig img"); im.classList.remove("in"); void im.offsetWidth; im.src = srcOf(s); im.alt = s.alt; im.classList.add("in");
+    root.querySelector(".gfig b").textContent = gp.t;
+    root.querySelector(".gfig span").textContent = S.length > 1 ? (gi + 1) + " / " + S.length + (s.alt && s.alt !== gp.t ? ", " + s.alt : "") : (s.alt !== gp.t ? s.alt : "");
+    root.querySelectorAll(".gthumbs button").forEach((b, k) => b.setAttribute("aria-current", k === gi));
+    root.classList.toggle("one", S.length < 2);
+  }
+  function thumbs(root) {
+    root.querySelector(".gthumbs").innerHTML = shots(gp).map((s, k) => '<button type="button" data-k="' + k + '" aria-label="' + esc(tf("Captura {n}", { n: k + 1 })) + '"><img src="' + srcOf(s) + '" alt="" loading="lazy"></button>').join("");
+  }
+  function closeInline() { if (!inl) return; const c = inl; inl = null; vt(() => { c.classList.remove("gopen"); c.querySelector(".gin").remove(); }); }
+  wall.addEventListener("click", (e) => {
+    const b = e.target.closest(".wv.shot"); if (!b) return;
+    gp = ALL.find((p) => p.id === b.dataset.g);
+    if (document.body.dataset.gal === "B") {
+      const c = b.closest(".wc"); if (inl === c) { closeInline(); return; } closeInline();
+      const g = document.createElement("div"); g.className = "gin";
+      g.innerHTML = '<figure class="gfig"><img alt=""><figcaption><b></b><span></span></figcaption></figure><button type="button" class="gnav gprev" aria-label="' + t("Captura anterior") + '">‹</button><button type="button" class="gnav gnext" aria-label="' + t("Captura siguiente") + '">›</button><button type="button" class="gx" aria-label="' + t("Cerrar") + '">×</button><div class="gthumbs" role="group" aria-label="' + t("Capturas") + '"></div>';
+      inl = c; vt(() => { c.classList.add("gopen"); c.prepend(g); thumbs(g); show(g, 0); });
+      setTimeout(() => goTo(c, 90), 60);
+      return;
+    }
+    thumbs(box); show(box, 0); box.showModal();
+  });
+  const navClick = (root) => (e) => {
+    if (e.target.closest(".gprev")) show(root, gi - 1); else if (e.target.closest(".gnext")) show(root, gi + 1);
+    else if (e.target.closest(".gthumbs button")) show(root, +e.target.closest("button").dataset.k);
+    else if (e.target.closest(".gx")) { if (root === box) box.close(); else closeInline(); }
+    else if (root === box && e.target === box) box.close();
+  };
+  box.addEventListener("click", navClick(box));
+  wall.addEventListener("click", (e) => { const g = e.target.closest(".gin"); if (g && !e.target.closest(".wv.shot")) navClick(g)(e); });
+  addEventListener("keydown", (e) => {
+    const root = box.open ? box : inl && inl.querySelector(".gin"); if (!root) return;
+    if (e.key === "ArrowLeft") show(root, gi - 1); else if (e.key === "ArrowRight") show(root, gi + 1); else if (e.key === "Escape" && root !== box) closeInline();
+  });
 
   /* un enlace a #p-id (como los del recorrido) en el muro lleva a su tarjeta */
   function hit() {
@@ -136,7 +215,7 @@
     geo = { O, P: lis.map((li) => { const r = li.getBoundingClientRect(); const cx = r.left + r.width / 2 - f.left, cy = r.top + r.height / 2 - f.top;
       return [cx + (O[0] - cx) * (r.width / 2 / Math.max(1, Math.abs(O[0] - cx))) * .9, cy + (O[1] - cy) * (r.height / 2 / Math.max(1, Math.abs(O[1] - cy))) * .9]; }) };
     svg.innerHTML = geo.P.map((_, i) => '<path class="ln" style="--g:' + getComputedStyle(lis[i]).getPropertyValue("--g") + '"/>').join("") +
-      '<circle class="hub" cx="' + O[0] + '" cy="' + O[1] + '" r="34"/><text class="hubt" x="' + O[0] + '" y="' + (O[1] + 7) + '" text-anchor="middle">BW</text>';
+      '<circle class="pulse" r="5" cx="-20" cy="-20"/><circle class="hub" cx="' + O[0] + '" cy="' + O[1] + '" r="34"/><text class="hubt" x="' + O[0] + '" y="' + (O[1] + 7) + '" text-anchor="middle">BW</text>';
     draw(0);
   }
   function draw(s) {
@@ -146,7 +225,15 @@
       const mx = (O[0] + q[0]) / 2, my = (O[1] + q[1]) / 2, dx = q[0] - O[0], dy = q[1] - O[1], L = Math.hypot(dx, dy) || 1, w = Math.sin(s * .45 + i * 1.7) * .1 * L;
       ps[i].setAttribute("d", "M" + O[0] + " " + O[1] + " Q" + (mx - dy / L * w).toFixed(1) + " " + (my + dx / L * w).toFixed(1) + " " + q[0].toFixed(1) + " " + q[1].toFixed(1));
     });
+    /* línea viva, variante B: un pulso viaja del centro a la tarjeta que tenés debajo del mouse */
+    const pu = svg.querySelector(".pulse");
+    if (pu) { if (hov >= 0 && document.body.dataset.line === "B" && ps[hov].getTotalLength) { const L = ps[hov].getTotalLength(), pt = ps[hov].getPointAtLength(L * ((s * .7) % 1));
+      pu.setAttribute("cx", pt.x.toFixed(1)); pu.setAttribute("cy", pt.y.toFixed(1)); pu.style.setProperty("--g", getComputedStyle(lis[hov]).getPropertyValue("--g")); pu.classList.add("on"); } else pu.classList.remove("on"); }
   }
+  /* línea viva: la tarjeta bajo el mouse o con el foco ilumina su línea */
+  let hov = -1;
+  const light = (i) => { hov = i; svg.querySelectorAll(".ln").forEach((l, k) => { l.classList.toggle("on", k === i); l.classList.toggle("dim", i >= 0 && k !== i); }); if (!raf && geo) draw(t0 ? (performance.now() - t0) / 1000 : 0); };
+  lis.forEach((li, i) => { li.addEventListener("pointerenter", () => light(i)); li.addEventListener("pointerleave", () => light(-1)); li.addEventListener("focusin", () => light(i)); li.addEventListener("focusout", () => light(-1)); });
   function loop(now) { raf = 0; if (!geo || RM() || document.hidden) return; if (!t0) t0 = now; draw((now - t0) / 1000); raf = requestAnimationFrame(loop); }
   function start() { measure(); if (geo && !RM() && !raf) raf = requestAnimationFrame(loop); }
   addEventListener("variant", () => requestAnimationFrame(start));
