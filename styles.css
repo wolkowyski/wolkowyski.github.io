@@ -51,7 +51,7 @@ background:radial-gradient(circle,#fff0 0,var(--cn) 0 3%,color-mix(in srgb,var(-
 .hnav nav a{text-decoration:none;margin-left:20px;opacity:.85}
 .hnav nav a:hover{opacity:1;text-decoration:underline}
 .hnav .me{font-weight:760}
-.htext{position:absolute;left:var(--gut);top:46%;transform:translateY(calc(-50% - var(--sp,0)*70px));max-width:min(600px,50vw);opacity:calc(1 - var(--sp,0)*1.7)}
+.htext{position:absolute;left:var(--gut);top:46%;transform:translateY(calc(-50% - var(--sp,0)*70px));max-width:min(600px,50vw);opacity:calc(1 - var(--sp,0)*2.4)}
 .htext h1{font-size:clamp(48px,8.6vw,112px);line-height:.9;letter-spacing:-.05em;font-weight:860}
 .htext p{font-size:clamp(17px,1.8vw,21px);line-height:1.42;margin:22px 0 24px;max-width:40ch;opacity:.86}
 .hcta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;font-size:15.5px}
@@ -106,9 +106,16 @@ background:var(--c-card);color:var(--c-ink);border:1px solid var(--c-rule);borde
  .htext p{font-size:16.5px;margin:12px 0 16px}
  .nlab{font-size:13px;padding:4px 6px}
  .peek .hint{display:none}
- .tcard{left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:50svh;transform:translateY(var(--dy,0px))}
+ .tcard{left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:50svh;transform:translateY(var(--dy,0px));padding:12px 14px 10px}
+ /* en el celular la tarjeta muestra todos los proyectos del nodo sin scroll propio: sin la bajada y con filas más bajas */
+ .tcard>p{display:none}
+ .tcard li button{padding:4px 6px}
+ .tall{margin-top:6px;padding:7px 10px}
+ /* la etiqueta Proyectos del pie queda arriba de la cápsula */
+ .peek{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ .tend{bottom:calc(84px + env(safe-area-inset-bottom));white-space:normal;text-align:center;width:calc(100% - 32px)}
  .tprog{top:58px}
- .s a.tskip{bottom:auto;top:96px}
+ .s a.tskip{left:auto;right:16px;bottom:auto;top:54px;font-size:13px}
 }
 
 /* ========= proyectos ========= */
@@ -1024,19 +1031,19 @@ background:var(--c-card2);border:1px solid var(--rule);border-left:3px solid col
 [data-theme=dark] .read div:nth-child(3) .ric{stroke:#c49ae0}
 
 /* vista de los cuatro nodos: el nombre y la bajada quedan nítidos abajo, sin tapar ningún nodo */
-.hsig{position:absolute;left:var(--gut);pointer-events:none;display:none;opacity:calc(var(--sp,0)*1.6 - .6)}
+.hsig{position:absolute;left:var(--gut);pointer-events:none;display:none;opacity:calc(var(--sp,0)*2 - 1)}
 .hero[data-big] .hsig{display:block}
 .hsig p{margin:0}
 .hsn{font-weight:860;letter-spacing:-.045em;line-height:.92}
 .hsp{font-size:15.5px;line-height:1.45;opacity:.8}
-/* en el recorrido vuelve la portada entera, con sus botones, y la firma de abajo se va */
-.hero[data-big] .hsig{top:auto;bottom:58px;max-width:calc(100% - min(390px,40vw) - 3*var(--gut));opacity:calc((var(--sp,0)*1.6 - .6)*(1 - var(--tf,0)*1.6))}
+/* en el recorrido vuelve la portada entera, con sus botones, y la firma de abajo se va: nunca se ven los dos nombres a la vez */
+.hero[data-big] .hsig{top:auto;bottom:58px;max-width:calc(100% - min(390px,40vw) - 3*var(--gut));opacity:calc(clamp(0,var(--sp,0)*2 - 1,1)*clamp(0,1 - var(--tf,0)*2.5,1))}
 .hero[data-big] .hsn{font-size:clamp(34px,3.8vw,52px)}
 .hero[data-big] .hsn span{display:block}
 .hero[data-big] .hsp{margin-top:8px;max-width:44ch;font-size:14.5px}
-.hero[data-big] .htext{opacity:max(calc(1 - var(--sp,0)*1.7),calc(var(--tf,0)*1.4 - .4));transform:translateY(calc(-50% - var(--sp,0)*(1 - var(--tf,0))*70px))}
-@media (max-width:700px){.hero[data-big] .htext{opacity:calc(1 - var(--sp,0)*1.7);transform:translateY(calc(var(--sp,0)*-60px))}}
-@media (max-width:700px){.hero[data-fill] .hsig{opacity:calc(var(--sp,0)*1.6 - .6);top:76px;bottom:auto;display:block;max-width:none;right:16px;transform:none}.hero[data-fill] .hsn{font-size:30px;white-space:normal}.hero[data-fill] .hsn span{display:inline}.hero[data-fill] .hsp{font-size:14px;margin-top:6px}.s a.tskip{bottom:56px}}
+.hero[data-big] .htext{opacity:max(calc(1 - var(--sp,0)*2.4),calc((var(--tf,0) - .5)*2.5));transform:translateY(calc(-50% - var(--sp,0)*(1 - var(--tf,0))*70px))}
+@media (max-width:700px){.hero[data-big] .htext{opacity:calc(1 - var(--sp,0)*2.4);transform:translateY(calc(var(--sp,0)*-60px))}}
+@media (max-width:700px){.hero[data-fill] .hsig{opacity:calc(var(--sp,0)*2 - 1);top:76px;bottom:auto;display:block;max-width:none;right:16px;transform:none}.hero[data-fill] .hsn{font-size:30px;white-space:normal}.hero[data-fill] .hsn span{display:inline}.hero[data-fill] .hsp{font-size:14px;margin-top:6px}}
 
 
 /* contraste: halo del fondo detrás del texto grande y la bajada mientras se recorren los nodos */
@@ -1075,6 +1082,8 @@ background:var(--c-card2);border:1px solid var(--rule);border-left:3px solid col
  .tcard{bottom:84px}
  .tprog{top:58px}
 }
+/* pantallas bajas: la tarjeta del recorrido deja solo el nombre de cada proyecto */
+@media (max-width:700px) and (max-height:740px){.tcard{max-height:56svh}.tcard li small{display:none}}
 @media (min-width:701px) and (max-width:980px){
  .dock .ni .nt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }

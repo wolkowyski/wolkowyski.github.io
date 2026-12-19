@@ -340,6 +340,18 @@ function initGL(){
 }
 function size(){const r=Math.min(devicePixelRatio||1,1.5)*.5;const w=Math.max(1,Math.round(cv.clientWidth*r)),h=Math.max(1,Math.round(cv.clientHeight*r));
  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h);}}
+/* textos visibles de la portada (nombre, firma y tarjeta del recorrido): ninguna etiqueta de nodo se dibuja encima */
+function textZones(){const o=hero.getBoundingClientRect(),z=[];
+ const add=(el,op)=>{if(!el||op<.05)return;const r=el.getBoundingClientRect();if(r.width)z.push({l:r.left-o.left,t:r.top-o.top,r:r.right-o.left,b:r.bottom-o.top,op});};
+ add(htx,+getComputedStyle(htx).opacity);
+ if(hsg)add(hsg,+getComputedStyle(hsg).opacity);
+ for(const c of tcards)add(c,+(c.style.getPropertyValue("--o")||0));
+ return z;}
+/* parte de la etiqueta tapada por un texto visible, de 0 a 1: la etiqueta se apaga en la misma medida */
+const box=(X,Y,w,h,s,op)=>({l:X-w*s/2,r:X+w*s/2,t:Y,b:Y+h*s,op});
+function covered(X,Y,w,h,s,zones){const W2=w*s/2,l=X-W2,r=X+W2,t=Y,b=Y+h*s,A=Math.max(1,(r-l)*(b-t));let k=0;
+ for(const z of zones){const ix=Math.max(0,Math.min(r,z.r)-Math.max(l,z.l)),iy=Math.max(0,Math.min(b,z.b)-Math.max(t,z.t));k=Math.max(k,Math.min(1,ix*iy/A*3)*Math.min(1,z.op*1.5));}
+ return k;}
 /* recorrido: cada tramo del scroll lleva la cámara de una vista a la siguiente */
 function camAt(k,nd,asp){const g=KEYS[k];
  if(g===-1)return fitMap(1,asp);
@@ -367,14 +379,20 @@ function draw(){
  const sc=1+.18*pr+(z-1)*.12;
  const off=20+34*(z-1);
  const FM=W>700?hero.dataset.fill:"";
+ const zones=textZones(),placed=[];
  labEls.forEach((el,i)=>{const on=tk.fa>.5&&i===fI;el.classList.toggle("tf",on);
-  const nx=nd[i][0]*H+W/2,ny=H/2-nd[i][1]*H,s1=on?Math.max(sc,1.12):sc;let X=nx,Y=ny+off;
+  const nx=nd[i][0]*H+W/2,ny=H/2-nd[i][1]*H,s1=on?Math.max(sc,1.12):sc;let X=nx,Y=ny+off,op=tk.fa>0&&i!==fI?1-tk.fa:1;
   const a=i===fI&&tk.fa>0&&["nodedown","tagtop","glowdown","glowside","phbtn","phnobtn"].includes(FM)?sm(0,1,tk.fa):0;
-  if(a>0){const w=el.offsetWidth*s1,h=el.offsetHeight*s1;
-   if(FM==="nodedown"){X+=(nx+30+w/2-X)*a;Y+=(ny-h/2-Y)*a;}
-   else if(FM==="tagtop"||FM==="glowdown"||FM==="glowside"){X+=(HX.x+w/2-X)*a;Y+=(Math.max(84,HX.y-h-16)-Y)*a;}
-   else{X+=(HX.x+w/2-X)*a;Y+=((FM==="phbtn"?HX.py+(HX.ph-h)/2:HX.py+4)-Y)*a;}}
-  el.style.transform="translate("+X.toFixed(1)+"px,"+Y.toFixed(1)+"px) translate(-50%,0) scale("+s1+")";el.style.opacity=tk.fa>0&&i!==fI?(1-.65*tk.fa).toFixed(3):"";});
+  if(a>0){const w=el.offsetWidth*s1,h=el.offsetHeight*s1;let tx,ty;
+   if(FM==="nodedown"){tx=nx+30+w/2;ty=ny-h/2;}
+   else if(FM==="tagtop"||FM==="glowdown"||FM==="glowside"){tx=HX.x+w/2;ty=Math.max(84,HX.y-h-16);}
+   else{tx=HX.x+w/2;ty=FM==="phbtn"?HX.py+(HX.ph-h)/2:HX.py+4;}
+   /* la etiqueta no cruza por encima del texto: se apaga en el nodo y se prende en su lugar nuevo */
+   if(a<.5)op=1-2*a;else{X=tx;Y=ty;op=2*a-1;}}
+  /* tampoco se pisan entre ellas cuando los nodos se cruzan: la que llega después se apaga */
+  op*=1-Math.max(covered(X,Y,el.offsetWidth,el.offsetHeight,s1,zones),covered(X,Y,el.offsetWidth,el.offsetHeight,s1,placed));
+  if(op>.05)placed.push(box(X,Y,el.offsetWidth,el.offsetHeight,s1,op));
+  el.style.transform="translate("+X.toFixed(1)+"px,"+Y.toFixed(1)+"px) translate(-50%,0) scale("+s1+")";el.style.opacity=op<.999?Math.max(0,op).toFixed(3):"";});
  if(!useGL()){
   const bt=S.boot;dotEls.forEach((el,i)=>{el.style.transform="translate("+(nd[i][0]*H+W/2)+"px,"+(H/2-nd[i][1]*H)+"px) scale("+z+")";el.style.opacity=sm(.4+.14*i,.62+.14*i,bt)*(tk.fa>0&&i!==fI?1-.6*tk.fa:1);});return;}
  size();const k=cv.width/W;
@@ -413,7 +431,7 @@ function onScroll(){
  S.sp=sm(.05,.8,S.prog);S.day=document.documentElement.dataset.theme==="dark"?0:S.sp;
  hero.style.setProperty("--day",S.day.toFixed(3));hero.style.setProperty("--sp",S.sp.toFixed(3));
  {const u=S.tour*(KEYS.length-1),tf=sm(.35,.85,u)*(1-sm(KEYS.length-2+.15,KEYS.length-2+.65,u));hero.style.setProperty("--tf",tf.toFixed(3));
-  const big=innerWidth>700&&hero.hasAttribute("data-big"),eo=Math.max(1-S.sp*1.7,big?tf:0);
+  const big=innerWidth>700&&hero.hasAttribute("data-big"),eo=Math.max(1-S.sp*2.4,big?(tf-.5)*2.5:0);
   htx.style.visibility=eo<.04?"hidden":"";hcta.style.visibility=big&&hero.dataset.fill==="phnobtn"&&tf>.5?"hidden":"";}
  tourUI();if(!S.raf)draw();
 }
