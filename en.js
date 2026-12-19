@@ -695,4 +695,6 @@ window.EN = {
   "Captura siguiente": "Next screenshot",
   "Cerrar": "Close",
   "Captura {n}": "Screenshot {n}",
+  "Ver el proyecto": "See the project",
+  "Ver el proyecto y sus {n} capturas": "See the project and its {n} screenshots",
 };

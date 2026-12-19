@@ -142,6 +142,29 @@ async function open(browser, url, lang, options = {}) {
     await context.close();
   }
 
+  console.log("Projects page");
+  {
+    const url = PAGES.find((p) => p[0] === "proyectos")[1];
+    const { context, page, errors } = await open(browser, url, "es");
+    const shown = () => page.$$eval("#wall .wc", (cs) => cs.filter((c) => c.getBoundingClientRect().height > 0).length);
+    check((await shown()) === 16, "projects: the wall shows the 16 projects");
+    await page.click('#wf [data-fa="sy"]'); await page.waitForTimeout(400);
+    check((await shown()) === 2, "projects: the Sistemas filter really hides the other cards", String(await shown()));
+    await page.click('#wo [data-fo="fac"]'); await page.waitForTimeout(400);
+    check((await shown()) === 0, "projects: area and origin filters combine");
+    await page.click('#wf [data-fa="all"]'); await page.click('#wo [data-fo="all"]'); await page.waitForTimeout(400);
+    const hs = await page.$$eval("#wall .wc", (cs) => [...new Set(cs.map((c) => Math.round(c.getBoundingClientRect().height)))]);
+    check(hs.length === 1, "projects: every card has the same height", hs.join(","));
+    await page.click('#w-numa'); await page.waitForTimeout(400);
+    check(await page.evaluate(() => document.querySelector(".gbox").open), "projects: a card opens the project with its screenshots");
+    check((await page.locator(".gbox .gthumbs button").count()) === 5, "projects: Monitor NUMA shows the 5 screenshots of its README");
+    await page.keyboard.press("Escape");
+    await page.click('[data-so="area"]'); await page.waitForTimeout(400);
+    check((await page.locator("#wall .wgh").count()) === 4, "projects: sorting by area adds one heading per area");
+    check(errors.length === 0, "projects: no JavaScript errors", errors.join(" | "));
+    await context.close();
+  }
+
   console.log("FlyRank");
   {
     const { context, page, errors } = await open(browser, PAGES[1][1] + "#tr-backend", "en");
