@@ -1,0 +1,126 @@
+---
+import Base from "../../../layouts/Base.astro";
+import TopBar from "../../../components/TopBar.astro";
+import Dock from "../../../components/Dock.astro";
+import SiteFooter from "../../../components/SiteFooter.astro";
+import "../../../styles/pages.css";
+import { getLangPaths } from "../../../i18n";
+import transitions from "../../../scripts/transitions.js?raw";
+
+export const getStaticPaths = getLangPaths;
+const { lang } = Astro.props;
+---
+
+<Base
+  lang={lang}
+  page="contacto/"
+  title={"Contacto, Braian Wolkowyski"}
+  description={"Cómo escribirle a Braian Wolkowyski: correo, GitHub, LinkedIn y el CV en PDF."}
+  ogTitle={"Contact, Braian Wolkowyski"}
+  ogDescription={"How to reach Braian Wolkowyski: email, GitHub, LinkedIn and the PDF CV."}
+>
+  <div class="pg">
+    <TopBar />
+    <Dock current="contacto" />
+    <main id="main" class="ct">
+      <span id="top"></span>
+      <section class="ctmain" aria-labelledby="ct-t">
+        <div class="ctbody">
+          <h1 id="ct-t" data-t>
+            Contacto
+          </h1>
+          <p class="ctlede" data-t>
+            Si querés comentarme algo de un proyecto, preguntarme cómo hice algo o avisarme de un error en el sitio,
+            escribime. Respondo yo.
+          </p>
+          <a class="ctmail" id="mailA" href="mailto:braianwolkowyski2005@gmail.com">
+            <span>braianwolkowyski2005</span>
+            <span>@gmail.com</span>
+          </a>
+          <div class="ctact">
+            <button type="button" class="copy" id="copyM">
+              <svg class="cp" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+                <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path>
+              </svg>
+              <svg class="ck" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+              </svg>
+              <span data-t>Copiar correo</span>
+            </button>
+            <a class="ctwrite" href="mailto:braianwolkowyski2005@gmail.com" data-t>
+              Abrir mi programa de correo
+            </a>
+          </div>
+          <p class="cstat" id="cstat" role="status" aria-live="polite"></p>
+        </div>
+        <figure class="ctnet" aria-hidden="true">
+          <svg viewBox="0 0 400 400" id="ctsvg"></svg>
+        </figure>
+        <ul class="ctch">
+          <li style="--c:#2f4fa8;--g:#6b8fff">
+            <a href="https://github.com/wolkowyski">
+              <b data-t>GitHub</b>
+              <span>github.com/wolkowyski</span>
+              <small data-t>El código de todos los proyectos</small>
+            </a>
+          </li>
+          <li style="--c:#8c3a2e;--g:#db6659">
+            <a href="https://www.linkedin.com/in/wolkowyski/">
+              <b data-t>LinkedIn</b>
+              <span>in/wolkowyski</span>
+              <small data-t>Formación y certificados</small>
+            </a>
+          </li>
+          <li style="--c:#5d6b22;--g:#a3c75c">
+            <a href="/cv/braian-wolkowyski-cv-es.pdf" hreflang="es">
+              <b data-t>CV en español</b>
+              <span>PDF</span>
+              <small data-t>Todo en una o dos hojas</small>
+            </a>
+          </li>
+          <li style="--c:#6b3a8a;--g:#c285eb">
+            <a href="/cv/braian-wolkowyski-cv-en.pdf" hreflang="en">
+              <b data-t>CV en inglés</b>
+              <span>PDF</span>
+              <small data-t>La misma información, en inglés</small>
+            </a>
+          </li>
+        </ul>
+        <aside class="ctwhere" aria-labelledby="ct-w">
+          <h2 id="ct-w" data-t>
+            Dónde estoy
+          </h2>
+          <p>
+            <b data-t>Resistencia, Chaco, Argentina</b>
+            <br />
+            <span data-t>Ahora son las</span> <time id="ltime">--:--</time> <span data-t>(UTC−3)</span>
+          </p>
+          <svg class="ctday" id="ctday" viewBox="0 0 320 120" aria-hidden="true">
+            <path class="hz" d="M10 100H310" />
+            <path class="arc" d="M30 100A130 86 0 0 1 290 100" />
+            <path class="arcn" d="M30 100A130 30 0 0 0 290 100" />
+            <circle class="sun" id="ctsun" r="7" cx="160" cy="14" />
+            <text x="30" y="116" text-anchor="middle">
+              6
+            </text>
+            <text x="160" y="116" text-anchor="middle">
+              13
+            </text>
+            <text x="290" y="116" text-anchor="middle">
+              20
+            </text>
+          </svg>
+        </aside>
+      </section>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+  <script is:inline set:html={transitions} />
+  <script>
+    import "../../../scripts/theme.js";
+    import "../../../scripts/pill.js";
+    import "../../../scripts/reveal.js";
+    import "../../../scripts/pages.js";
+  </script>
+</Base>
