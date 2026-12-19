@@ -263,7 +263,7 @@ async function open(browser, url, lang, options = {}) {
   for (const [name, url, scheme] of PAGES.flatMap((p) => [[...p, "light"], [p[0] + " dark", p[1], "dark"]])) {
     const { context, page } = await open(browser, url, "es", { reducedMotion: "reduce", colorScheme: scheme });
     // The number on each certificate folder repeats the count written under it and is hidden from screen readers: decoration.
-    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).exclude(".fold .fr").analyze();
+    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).exclude(".fold .fr").analyze();
     const bad = violations.filter((v) => v.impact === "serious" || v.impact === "critical");
     for (const v of violations) console.log(`        ${v.impact} ${v.id} (${v.nodes.length}): ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`);
     check(bad.length === 0, `${name}: axe finds no serious accessibility problem`, bad.map((v) => v.id).join(", "));
