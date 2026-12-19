@@ -301,7 +301,7 @@ console.log("Projects page");
   await page.click('#wf [data-fa="sy"]');
   await page.waitForTimeout(400);
   check((await shown()) === 2, "projects: the Sistemas filter really hides the other cards", String(await shown()));
-  await page.click('#wo [data-fo="fac"]');
+  await page.click('#wo [data-fo="university"]');
   await page.waitForTimeout(400);
   check((await shown()) === 0, "projects: area and origin filters combine");
   await page.click('#wf [data-fa="all"]');

@@ -4,6 +4,8 @@ import TopBar from "../../../components/TopBar.astro";
 import Dock from "../../../components/Dock.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
 import "../../../styles/pages.css";
+import PageData from "../../../components/PageData.astro";
+import { certificatesData } from "../../../lib/page-data";
 import { getLangPaths } from "../../../i18n";
 import transitions from "../../../scripts/transitions.js?raw";
 
@@ -354,6 +356,7 @@ const { lang } = Astro.props;
     </main>
     <SiteFooter lang={lang} />
   </div>
+  <PageData data={{ certificates: certificatesData(lang) }} />
   <script is:inline set:html={transitions} />
   <script>
     import "../../../scripts/theme.js";

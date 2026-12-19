@@ -2,6 +2,8 @@
 import Base from "../../../layouts/Base.astro";
 import AreaFooter from "../../../components/AreaFooter.astro";
 import Monogram from "../../../components/Monogram.astro";
+import PageData from "../../../components/PageData.astro";
+import { labsData } from "../../../lib/page-data";
 import { getLangPaths } from "../../../i18n";
 import transitions from "../../../scripts/transitions.js?raw";
 
@@ -222,6 +224,7 @@ const { lang } = Astro.props;
     </main>
     <AreaFooter />
   </div>
+  <PageData data={{ labs: labsData(lang) }} />
   <script is:inline set:html={transitions} />
   <script>
     import "../../../scripts/theme.js";

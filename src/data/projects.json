@@ -1,0 +1,551 @@
+[
+  {
+    "id": "competitor",
+    "area": "be",
+    "preview": "tab",
+    "stat": "5 en 1",
+    "statLabel": "API, base, auth, caché y scraping",
+    "title": "CompetitorWatch API",
+    "origin": "FlyRank, proyecto final",
+    "source": "internship",
+    "year": 2026,
+    "flyrankCase": "c-competitor",
+    "summary": "Ingiere el catálogo de un competidor, normaliza precios y stock y hace upsert en SQLite, con JWT firmados en las rutas que modifican datos.",
+    "oneLiner": "API que vigila el catálogo y los precios de un competidor.",
+    "stack": ["Python", "FastAPI", "SQLite", "PyJWT", "pytest"],
+    "links": [
+      {
+        "label": "Repositorio",
+        "url": "https://github.com/wolkowyski/competitor-watch-api"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "g/competitor-1.webp",
+        "alt": "Swagger UI con las rutas de ingesta, consulta y seguimiento de precios"
+      }
+    ]
+  },
+  {
+    "id": "squatgym",
+    "area": "be",
+    "stat": "74 / 83",
+    "statLabel": "requisitos implementados",
+    "title": "SquatGym Manager",
+    "badge": "salió de la facultad",
+    "origin": "Facultad, implementado solo",
+    "source": "university",
+    "year": 2026,
+    "summary": "Un gimnasio con dos sucursales, del documento de requisitos al código: socios, cuotas, control de ingreso que bloquea a quien debe, clases, kiosco y máquinas. Una matriz de trazabilidad sigue cada uno de los 83 requisitos hasta el código y la prueba que lo cubre.",
+    "oneLiner": "Sistema para un gimnasio con dos sucursales, de los requisitos al código.",
+    "role": "Los requisitos y el diseño fueron en equipo. La app la implementé solo: backend, frontend, pruebas y despliegue.",
+    "stack": ["Python", "FastAPI", "PostgreSQL", "React", "Docker"],
+    "links": [
+      {
+        "label": "Repositorio",
+        "url": "https://github.com/wolkowyski/squatgym-manager"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "g/squatgym-1.webp",
+        "alt": "Pantalla de ingreso: un socio con la cuota vencida queda bloqueado"
+      },
+      {
+        "file": "g/squatgym-2.webp",
+        "alt": "Panel de gerencia"
+      },
+      {
+        "file": "g/squatgym-3.webp",
+        "alt": "Ficha de socio"
+      },
+      {
+        "file": "g/squatgym-4.webp",
+        "alt": "Clases"
+      },
+      {
+        "file": "g/squatgym-5.webp",
+        "alt": "Kiosco"
+      },
+      {
+        "file": "g/squatgym-6.webp",
+        "alt": "Máquina"
+      }
+    ]
+  },
+  {
+    "id": "vitales",
+    "area": "be",
+    "stat": "20 pedidos",
+    "statLabel": "a la vez por las últimas 10 unidades de stock",
+    "title": "EcoSys Vitales",
+    "badge": "salió de la facultad",
+    "origin": "Facultad, implementado solo",
+    "source": "university",
+    "year": 2026,
+    "summary": "La especificación que escribimos en equipo para una residencia geriátrica, convertida en un sistema: fichas médicas versionadas con segunda aprobación, menús por dieta, stock con alertas, cuotas e informes, con roles y segundo factor. El stock se bloquea por fila mientras cambia: en una prueba, 20 consumos simultáneos se disputan las últimas 10 unidades, exactamente 10 salen bien y el stock nunca baja de cero. De sus 36 pruebas, 30 son de integración contra PostgreSQL real.",
+    "oneLiner": "Sistema para una residencia geriátrica: fichas médicas, menús y stock.",
+    "role": "Los requisitos fueron en equipo en 2024. El sistema lo implementé solo en 2026.",
+    "stack": ["Java 25", "Spring Boot", "PostgreSQL", "React", "Testcontainers"],
+    "links": [
+      {
+        "label": "Repositorio",
+        "url": "https://github.com/wolkowyski/ecosys-vitales"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "g/vitales-1.webp",
+        "alt": "Pantalla \"Hoy\" de la gerencia: mapa de camas, cambios clínicos para aprobar, turnos y pedidos"
+      },
+      {
+        "file": "g/vitales-2.webp",
+        "alt": "Ficha médica"
+      },
+      {
+        "file": "g/vitales-3.webp",
+        "alt": "Aprobaciones"
+      },
+      {
+        "file": "g/vitales-4.webp",
+        "alt": "Cocina"
+      },
+      {
+        "file": "g/vitales-5.webp",
+        "alt": "Menús"
+      },
+      {
+        "file": "g/vitales-6.webp",
+        "alt": "Pedidos"
+      }
+    ]
+  },
+  {
+    "id": "idempotency",
+    "area": "be",
+    "stat": "5 casos",
+    "statLabel": "contra PostgreSQL real en CI",
+    "title": "Idempotencia y concurrencia",
+    "origin": "Facultad, investigación",
+    "source": "university",
+    "year": 2026,
+    "summary": "Una API de reservas que acepta Idempotency-Key y repite la respuesta original ante reintentos, con bloqueos de fila para que dos clientes nunca reserven al mismo conductor.",
+    "oneLiner": "API de reservas que no duplica pedidos ni reserva dos veces lo mismo.",
+    "role": "Escribí esta demo por mi cuenta para la investigación de mi grupo.",
+    "stack": ["Java 21", "Spring Boot", "PostgreSQL", "Flyway"],
+    "links": [
+      {
+        "label": "Repositorio",
+        "url": "https://github.com/wolkowyski/demo-idempotencia-concurrencia"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "g/idempotency-1.webp",
+        "alt": "Dos reservas para el mismo conductor"
+      },
+      {
+        "file": "g/idempotency-2.webp",
+        "alt": "Una reserva y un 409"
+      },
+      {
+        "file": "g/idempotency-3.webp",
+        "alt": "Diez barras: una crea la reserva y nueve hacen replay"
+      }
+    ]
+  },
+  {
+    "id": "inventario",
+    "area": "be",
+    "stat": "PDF y CSV",
+    "statLabel": "del catálogo completo, con altas, bajas y cambios",
+    "title": "Inventario Electromisiones",
+    "origin": "Propio",
+    "source": "personal",
+    "year": 2026,
+    "summary": "Extrae el catálogo de una tienda PrestaShop con peticiones concurrentes, lo compara con la corrida anterior y exporta un PDF con búsqueda y un CSV para Excel.",
+    "oneLiner": "Baja el catálogo de una tienda online y muestra qué cambió.",
+    "stack": ["Python", "Tkinter", "BeautifulSoup", "fpdf2"],
+    "links": [
+      {
+        "label": "Repositorio",
+        "url": "https://github.com/wolkowyski/inventario-electromisiones"
+      },
+      {
+        "label": "Descargar",
+        "url": "https://github.com/wolkowyski/inventario-electromisiones/releases/latest"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "g/inventario-1.webp",
+        "lightFile": "g/inventario-1-claro.webp",
+        "alt": "Interfaz en tema oscuro"
+      }
+    ]
+  },
+  {
+    "id": "numa",
+    "area": "sy",
+    "preview": "numa",
+    "stat": "Windows y Linux",
+    "statLabel": "incluidos los nodos que el Administrador de tareas no muestra",
+    "title": "Monitor NUMA",
+    "origin": "Propio",
+    "source": "personal",
+    "year": 2026,
+    "summary": "RAM y CPU por nodo NUMA en vivo, para responder una pregunta concreta: ¿la opción NUMA de mi BIOS hace algo? Historial, topología, grabación en CSV y dos idiomas.",
+    "oneLiner": "Muestra en vivo la RAM y la CPU de cada nodo NUMA.",
+    "stack": ["Rust", "egui", "Win32", "Linux sysfs"],
+    "links": [
+      {
+        "label": "Repositorio",
+        "url": "https://github.com/wolkowyski/numa-monitor"
+      },
+      {
+        "label": "Descargar",
+        "url": "https://github.com/wolkowyski/numa-monitor/releases/latest"
+      }
+    ],
+    "related": [
+      {
+        "id": "hero",
+        "note": "Su dibujo de nodos es el que usa la portada"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "g/numa-1.webp",
+        "alt": "Resumen"
+      },
+      {
+        "file": "g/numa-2.webp",
+        "alt": "Memoria"
+      },
+      {
+        "file": "g/numa-3.webp",
+        "alt": "Historial"
+      },
+      {
+        "file": "g/numa-4.webp",
+        "alt": "Topología"
+      },
+      {
+        "file": "g/numa-5.webp",
+        "alt": "Estadísticas"
+      }
+    ]
+  },
+  {
+    "id": "openrgb",
+    "area": "sy",
+    "stat": "BLE",
+    "statLabel": "protocolo obtenido por ingeniería inversa",
+    "title": "Driver BLEDOM para OpenRGB",
+    "origin": "Propio, fork",
+    "source": "personal",
+    "year": 2026,
+    "summary": "Un driver Bluetooth LE nativo para tiras ELK-BLEDOM dentro de OpenRGB: color directo, efectos con velocidad y reconexión automática, probado con hardware real.",
+    "oneLiner": "Driver Bluetooth para manejar tiras LED desde OpenRGB.",
+    "stack": ["C++", "Qt 6", "WinRT GATT"],
+    "links": [
+      {
+        "label": "Repositorio",
+        "url": "https://github.com/wolkowyski/OpenRGB_Custom"
+      }
+    ],
+    "related": [
+      {
+        "id": "ld",
+        "note": "Light designer genera los frames de este protocolo"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "g/openrgb-1.webp",
+        "alt": "La tira BLEDOM en OpenRGB, con sus efectos incluidos"
+      }
+    ]
+  },
+  {
+    "id": "ld",
+    "area": "fe",
+    "preview": "ld",
+    "stat": "225 pruebas",
+    "statLabel": "y Lighthouse móvil 100 en las cuatro categorías",
+    "title": "Light designer",
+    "origin": "FlyRank, 7 entregas",
+    "source": "internship",
+    "year": 2026,
+    "flyrankCase": "c-ld",
+    "summary": "Un chat que diseña escenas para tu tira LED y devuelve los frames exactos de su protocolo.",
+    "oneLiner": "Chat que diseña escenas de luz para una tira LED.",
+    "stack": ["Next.js", "Vercel AI SDK", "Zod"],
+    "links": [
+      {
+        "label": "Abrir la app",
+        "url": "https://light-designer-rouge.vercel.app"
+      }
+    ],
+    "related": [
+      {
+        "id": "openrgb",
+        "note": "Usa el protocolo del driver BLEDOM"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "g/ld-1.webp",
+        "alt": "Una escena diseñada por el modelo y aplicada a la vista previa"
+      },
+      {
+        "file": "g/ld-2.webp",
+        "alt": "El mismo flujo en un celular"
+      },
+      {
+        "file": "g/ld-3.webp",
+        "alt": "La página de estado: despliegue, commit, CI y modelo"
+      }
+    ]
+  },
+  {
+    "id": "cursada",
+    "area": "fe",
+    "stat": "0,457 a 0",
+    "statLabel": "desplazamiento de diseño tras la auditoría",
+    "title": "Cursada",
+    "origin": "FlyRank, proyecto final",
+    "source": "internship",
+    "year": 2026,
+    "flyrankCase": "c-cursada",
+    "summary": "Lee los programas de cada materia con la IA que trae Chrome y arma una sola agenda de estudio del cuatrimestre.",
+    "oneLiner": "Arma la agenda del cuatrimestre leyendo los programas con IA.",
+    "stack": ["Next.js", "Chrome built-in AI", "Playwright"],
+    "links": [
+      {
+        "label": "Abrir la app",
+        "url": "https://cursada-wolkowyski.vercel.app"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "cursada.webp"
+      }
+    ]
+  },
+  {
+    "id": "hero",
+    "area": "fe",
+    "stat": "4 kB",
+    "statLabel": "de script, WebGL2 sin librerías",
+    "title": "Hero con shader",
+    "origin": "FlyRank, laboratorio",
+    "source": "internship",
+    "year": 2026,
+    "flyrankTask": "fe-shader",
+    "summary": "El fragment shader que dibuja los cuatro nodos de este portafolio como luz. Es la portada de este sitio.",
+    "oneLiner": "El shader que dibuja la portada de este sitio.",
+    "stack": ["GLSL", "WebGL2", "TypeScript"],
+    "links": [
+      {
+        "label": "Verlo solo",
+        "url": "https://wolkowyski.github.io/flyrank-frontend-lab/hero/"
+      },
+      {
+        "label": "Shader comentado",
+        "url": "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/hero/hero.frag"
+      }
+    ],
+    "related": [
+      {
+        "id": "numa",
+        "note": "Dibuja los nodos de Monitor NUMA"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "hero.webp"
+      }
+    ]
+  },
+  {
+    "id": "kernelflow",
+    "area": "un",
+    "preview": "gan",
+    "stat": "800 lotes",
+    "statLabel": "verificados contra un segundo simulador",
+    "title": "KernelFlow",
+    "origin": "Facultad, equipo de 7",
+    "source": "university",
+    "year": 2026,
+    "summary": "Simula memoria con particiones variables y Best-Fit, y planificación SRTF apropiativa, paso a paso. Un segundo simulador, escrito aparte, lo verifica instante por instante.",
+    "oneLiner": "Simula memoria y planificación de procesos, paso a paso.",
+    "role": "Participé, junto con el equipo, en el simulador, el segundo simulador que lo verifica, la interfaz, los ejecutables y el informe.",
+    "stack": ["Python", "unittest", "PyInstaller"],
+    "links": [
+      {
+        "label": "Repositorio",
+        "url": "https://github.com/wolkowyski/KernelFlow-SO-Grupo15"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "g/kernelflow-1.webp",
+        "alt": "Un paso de la simulación: eventos, mapa de memoria con Best-Fit, colas y uso de la CPU"
+      },
+      {
+        "file": "g/kernelflow-2.webp",
+        "alt": "Informe estadístico, retorno y espera por proceso y diagrama de Gantt"
+      }
+    ]
+  },
+  {
+    "id": "bdsql",
+    "area": "un",
+    "stat": "39 × 2",
+    "statLabel": "ejercicios, en SQLite y PostgreSQL",
+    "title": "SQL y álgebra relacional",
+    "origin": "Facultad, equipo de 6",
+    "source": "university",
+    "year": 2026,
+    "summary": "Los 39 ejercicios de SQL de la materia, cada uno comprobado en dos motores contra resultados calculados a mano, y el álgebra relacional en un evaluador propio.",
+    "oneLiner": "Los ejercicios de SQL y álgebra relacional de la materia, verificados.",
+    "role": "Participé en las consultas, el evaluador y los datos de prueba; después corregí cinco consultas y armé el repositorio.",
+    "stack": ["SQL", "PostgreSQL", "SQLite", "pytest"],
+    "links": [
+      {
+        "label": "Repositorio",
+        "url": "https://github.com/wolkowyski/bases-de-datos-sql"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "g/bdsql-1.webp",
+        "alt": "DER del hospital"
+      },
+      {
+        "file": "g/bdsql-2.webp",
+        "alt": "DER de la plataforma de streaming"
+      }
+    ]
+  },
+  {
+    "id": "listas",
+    "area": "un",
+    "stat": "3 listas",
+    "statLabel": "simple, doble y circular, nodo por nodo",
+    "title": "Listas enlazadas, paso a paso",
+    "origin": "Facultad, herramienta de estudio",
+    "source": "university",
+    "year": 2023,
+    "summary": "Ejecuta inserción y eliminación de a una línea de pseudocódigo, animando cada nodo y cada puntero, con la notación de la cátedra.",
+    "oneLiner": "Anima listas enlazadas línea por línea de pseudocódigo.",
+    "stack": ["JavaScript", "SVG"],
+    "links": [
+      {
+        "label": "Probarlo",
+        "url": "https://wolkowyski.github.io/listas-enlazadas-paso-a-paso/"
+      },
+      {
+        "label": "Repositorio",
+        "url": "https://github.com/wolkowyski/listas-enlazadas-paso-a-paso"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "g/listas-1.webp",
+        "alt": "Captura del simulador"
+      },
+      {
+        "file": "g/listas-2.webp"
+      }
+    ]
+  },
+  {
+    "id": "ssl",
+    "area": "un",
+    "stat": "LALR",
+    "statLabel": "lexer, parser y traductor a HTML",
+    "title": "Lexer y parser de JSON",
+    "origin": "Facultad, equipo de 4",
+    "source": "university",
+    "year": 2025,
+    "summary": "Tokeniza un formato JSON de equipos de trabajo, valida su gramática con un parser LALR y su significado contra un esquema, y lo traduce a HTML.",
+    "oneLiner": "Lee un JSON de equipos, valida su gramática y lo pasa a HTML.",
+    "role": "Participé en el lexer, la gramática, la validación y la interfaz.",
+    "stack": ["Python", "PLY", "Tkinter"],
+    "links": [
+      {
+        "label": "Repositorio",
+        "url": "https://github.com/wolkowyski/TPI-SSL-2025"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "g/ssl-1.webp",
+        "alt": "Árbol sintáctico de un documento válido"
+      },
+      {
+        "file": "g/ssl-2.webp",
+        "alt": "Tabla de tokens"
+      },
+      {
+        "file": "g/ssl-3.webp",
+        "alt": "Error sintáctico con línea y columna"
+      }
+    ]
+  },
+  {
+    "id": "conquista",
+    "area": "un",
+    "stat": "16",
+    "statLabel": "jugadores en duelos de preguntas",
+    "title": "La Conquista",
+    "origin": "Facultad, equipo de 4",
+    "source": "university",
+    "year": 2024,
+    "summary": "Un juego de trivia por turnos donde 16 jugadores ganan territorio, modelado con objetos en Pharo.",
+    "oneLiner": "Juego de trivia por turnos para 16 jugadores, hecho en Pharo.",
+    "role": "Participé en el modelo de objetos, los duelos y turnos, la interfaz y el paquete para Windows.",
+    "stack": ["Pharo", "Smalltalk", "Morphic"],
+    "links": [
+      {
+        "label": "Repositorio",
+        "url": "https://github.com/wolkowyski/la-conquista-pharo"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "g/conquista-1.webp"
+      },
+      {
+        "file": "g/conquista-2.webp"
+      }
+    ]
+  },
+  {
+    "id": "aed",
+    "area": "un",
+    "stat": "391",
+    "statLabel": "archivos, con C y Pascal compilados en CI",
+    "title": "Archivo de Algoritmos",
+    "origin": "Facultad",
+    "source": "university",
+    "year": 2023,
+    "summary": "La guía de trabajos prácticos resuelta completa, parciales, finales y laboratorios en Pascal y C, revisados y comentados.",
+    "oneLiner": "La guía práctica de Algoritmos resuelta en Pascal y C.",
+    "stack": ["Pseudocódigo", "Pascal", "C"],
+    "links": [
+      {
+        "label": "Repositorio",
+        "url": "https://github.com/wolkowyski/algoritmos-y-estructuras-de-datos"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "g/aed-1.webp",
+        "alt": "La búsqueda binaria del ejercicio 3.7 en pseudocódigo y su versión en C compilada y ejecutada"
+      }
+    ]
+  }
+]

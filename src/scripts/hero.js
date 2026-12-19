@@ -1,6 +1,6 @@
 import { $, esc, RM, RMQ, sm, goTo } from "./core.js";
 import { t, tf } from "./i18n.js";
-import { C, NODES, ico } from "./projects-data.js";
+import { NODES, ico } from "./projects-data.js";
 import { showMap, isMapView, openP, pview } from "./projects-map.js";
 
 /* The home page hero: the four nodes drawn by a shader, and the tour from node to node while scrolling. */
@@ -11,53 +11,46 @@ function initHero() {
     stage = $("#stage"),
     labsBox = $("#nlabs"),
     fdots = $("#fdots");
-  const GLN = [...NODES].sort((a, b) => a.gl - b.gl);
-  const GLOW = ["#db6659", "#6b8fff", "#a3c75c", "#c285eb"];
+  const GLN = [...NODES].sort((a, b) => a.heroSlot - b.heroSlot);
   labsBox.innerHTML = GLN.map(
     (n) =>
       '<button type="button" class="nlab" data-n="' +
       n.id +
       '" data-gl="' +
-      n.gl +
+      n.heroSlot +
       '" style="--c:' +
-      C[n.id] +
+      n.color +
       '"><b>' +
-      esc(n.short) +
+      esc(n.shortName) +
       "</b><span>" +
       n.projects.length +
       "</span></button>",
   ).join("");
   fdots.innerHTML = GLN.map(
-    (n, i) => '<span class="fdot" style="--g:' + GLOW[i] + ";--k:" + C[n.id] + '"></span>',
+    (n) => '<span class="fdot" style="--g:' + n.glowColor + ";--k:" + n.color + '"></span>',
   ).join("");
   const TOUR = ["be", "sy", "un", "fe"],
     KEYS = [-1, ...TOUR.map((id) => GLN.findIndex((n) => n.id === id)), -2];
-  const TDESC = {
-    be: "APIs, bases de datos y concurrencia, probadas contra bases reales.",
-    sy: "Herramientas que hablan con el hardware: memoria NUMA y Bluetooth.",
-    un: "Trabajos que salieron de materias, casi todos en equipo.",
-    fe: "Interfaces con IA, medidas con pruebas y con Lighthouse.",
-  };
   const tourEl = $("#tour");
   tourEl.innerHTML =
     '<div class="tprog" aria-hidden="true">' +
-    TOUR.map((id) => '<i style="--c:' + C[id] + '"></i>').join("") +
+    TOUR.map((id) => '<i style="--c:' + NODES.find((n) => n.id === id).color + '"></i>').join("") +
     "</div>" +
     TOUR.map((id) => {
       const n = NODES.find((x) => x.id === id);
       return (
         '<section class="tcard" style="--c:' +
-        C[id] +
+        n.color +
         '" aria-label="' +
-        tf("Nodo {n}", { n: n.no }) +
+        tf("Nodo {n}", { n: n.number }) +
         ", " +
         esc(n.name) +
         '" inert><span class="tno">' +
-        tf("Nodo {n}", { n: n.no }) +
+        tf("Nodo {n}", { n: n.number }) +
         "</span><h3>" +
         esc(n.name) +
         "</h3><p>" +
-        t(TDESC[id]) +
+        esc(n.description) +
         "</p><ul>" +
         n.projects
           .map(
@@ -67,9 +60,9 @@ function initHero() {
               '">' +
               ico(p.id) +
               "<b>" +
-              esc(p.t) +
+              esc(p.title) +
               "</b><small>" +
-              esc(p.n + " " + p.u) +
+              esc(p.stat + " " + p.statLabel) +
               "</small></button></li>",
           )
           .join("") +

@@ -1,133 +1,21 @@
 import { $, esc, RM, vt, goTo } from "./core.js";
 import { t, tf, lang, href } from "./i18n.js";
-import { C, NODES, ALL, ico } from "./projects-data.js";
+import { NODES, ALL, ico } from "./projects-data.js";
 
 // Sobre mí, Proyectos y Contacto: el muro y la galería de proyectos, y el contacto.
 /* ================= PROYECTOS ================= */
 (function () {
   const wall = $("#wall");
-  if (!wall || typeof NODES === "undefined") return;
-  const GL = { sy: "#db6659", be: "#6b8fff", un: "#a3c75c", fe: "#c285eb" };
-  const ORIG = (p) => (/^(Facultad|University)/.test(p.o) ? "fac" : /^FlyRank/.test(p.o) ? "fly" : "own");
-  const en = lang === "en";
-  /* la captura principal de cada proyecto (la del README); Inventario tiene una clara y una oscura que siguen el tema */
-  const SHOT = {
-    competitor: "competitor-watch.webp",
-    numa: en ? "numa-monitor-en.webp" : "numa-monitor-es.webp",
-    ld: "light-designer.webp",
-    cursada: "cursada.webp",
-    squatgym: "squatgym.webp",
-    vitales: "vitales.webp",
-    idempotency: "idempotency.webp",
-    inventario: ["inventario-claro.webp", "inventario-oscuro.webp"],
-    openrgb: "openrgb.webp",
-    hero: "hero.webp",
-    kernelflow: "kernelflow.webp",
-    bdsql: "bdsql.webp",
-    listas: "listas.webp",
-    ssl: "ssl.webp",
-    conquista: "conquista.webp",
-    aed: "aed.webp",
-  };
-  /* las capturas de cada README, en su orden: archivo, texto alternativo (en español, traducido con t()), ancho y alto */
-  const GAL = {
-    competitor: [
-      ["competitor-1.webp", "Swagger UI con las rutas de ingesta, consulta y seguimiento de precios", 1600, 1438],
-    ],
-    numa: [
-      ["numa-1.webp", "Resumen", 1000, 680],
-      ["numa-2.webp", "Memoria", 1000, 680],
-      ["numa-3.webp", "Historial", 1000, 680],
-      ["numa-4.webp", "Topología", 1000, 680],
-      ["numa-5.webp", "Estadísticas", 1000, 680],
-    ],
-    squatgym: [
-      ["squatgym-1.webp", "Pantalla de ingreso: un socio con la cuota vencida queda bloqueado", 1440, 900],
-      ["squatgym-2.webp", "Panel de gerencia", 1440, 900],
-      ["squatgym-3.webp", "Ficha de socio", 1440, 900],
-      ["squatgym-4.webp", "Clases", 1440, 900],
-      ["squatgym-5.webp", "Kiosco", 1440, 900],
-      ["squatgym-6.webp", "Máquina", 1440, 900],
-    ],
-    vitales: [
-      [
-        "vitales-1.webp",
-        'Pantalla "Hoy" de la gerencia: mapa de camas, cambios clínicos para aprobar, turnos y pedidos',
-        1440,
-        900,
-      ],
-      ["vitales-2.webp", "Ficha médica", 1440, 900],
-      ["vitales-3.webp", "Aprobaciones", 1440, 900],
-      ["vitales-4.webp", "Cocina", 1440, 900],
-      ["vitales-5.webp", "Menús", 1440, 900],
-      ["vitales-6.webp", "Pedidos", 1440, 900],
-    ],
-    idempotency: [
-      ["idempotency-1.webp", "Dos reservas para el mismo conductor", 1600, 1173],
-      ["idempotency-2.webp", "Una reserva y un 409", 1600, 1194],
-      ["idempotency-3.webp", "Diez barras: una crea la reserva y nueve hacen replay", 1600, 1195],
-    ],
-    inventario: [["inventario-1.webp", "Interfaz en tema oscuro", 850, 919]],
-    openrgb: [["openrgb-1.webp", "La tira BLEDOM en OpenRGB, con sus efectos incluidos", 1084, 672]],
-    ld: [
-      ["ld-1.webp", "Una escena diseñada por el modelo y aplicada a la vista previa", 1280, 1200],
-      ["ld-2.webp", "El mismo flujo en un celular", 375, 1346],
-      ["ld-3.webp", "La página de estado: despliegue, commit, CI y modelo", 1280, 800],
-    ],
-    kernelflow: [
-      [
-        "kernelflow-1.webp",
-        "Un paso de la simulación: eventos, mapa de memoria con Best-Fit, colas y uso de la CPU",
-        1064,
-        1057,
-      ],
-      ["kernelflow-2.webp", "Informe estadístico, retorno y espera por proceso y diagrama de Gantt", 1064, 876],
-    ],
-    bdsql: [
-      ["bdsql-1.webp", "DER del hospital", 1210, 902],
-      ["bdsql-2.webp", "DER de la plataforma de streaming", 1210, 615],
-    ],
-    listas: [
-      ["listas-1.webp", "Captura del simulador", 1440, 900],
-      ["listas-2.webp", "", 858, 1060],
-    ],
-    ssl: [
-      ["ssl-1.webp", "Árbol sintáctico de un documento válido", 1116, 859],
-      ["ssl-2.webp", "Tabla de tokens", 1116, 859],
-      ["ssl-3.webp", "Error sintáctico con línea y columna", 1116, 859],
-    ],
-    conquista: [
-      ["conquista-1.webp", "", 801, 600],
-      ["conquista-2.webp", "", 801, 600],
-    ],
-    aed: [
-      [
-        "aed-1.webp",
-        "La búsqueda binaria del ejercicio 3.7 en pseudocódigo y su versión en C compilada y ejecutada",
-        1280,
-        640,
-      ],
-    ],
-  };
-  const shots = (p) =>
-    GAL[p.id]
-      ? GAL[p.id].map((g) => ({
-          src: "g/" + g[0],
-          dark: p.id === "inventario" ? "g/inventario-1.webp" : null,
-          light: p.id === "inventario" ? "g/inventario-1-claro.webp" : null,
-          alt: g[1] ? t(g[1]) : p.t,
-          w: g[2],
-          h: g[3],
-        }))
-      : [{ src: Array.isArray(SHOT[p.id]) ? SHOT[p.id][1] : SHOT[p.id], alt: p.t }];
-  const byYear = (a, b) => b.y - a.y;
+  if (!wall) return;
+  const shots = (p) => p.screenshots.map((s) => ({ ...s, alt: s.alt || p.title }));
+  const byYear = (a, b) => b.year - a.year;
   const list = ALL.slice().sort(byYear);
   /* filtros con su conteo adentro: una sola fila por criterio */
   let fa = "all",
     fo = "all";
-  const cnt = { all: ALL.length, fac: 0, fly: 0, own: 0 };
-  for (const p of ALL) cnt[ORIG(p)]++;
-  const OL = { all: t("Todos"), fac: t("Facultad"), fly: t("Pasantía"), own: t("Propios") };
+  const cnt = { all: ALL.length, university: 0, internship: 0, personal: 0 };
+  for (const p of ALL) cnt[p.source]++;
+  const OL = { all: t("Todos"), university: t("Facultad"), internship: t("Pasantía"), personal: t("Propios") };
   const num = (n) => ' <b class="fn">' + n + "</b>";
   $("#wf").innerHTML =
     '<button type="button" data-fa="all" aria-pressed="true">' +
@@ -139,11 +27,11 @@ import { C, NODES, ALL, ico } from "./projects-data.js";
         '<button type="button" data-fa="' +
         n.id +
         '" aria-pressed="false" style="--c:' +
-        C[n.id] +
+        n.color +
         ";--g:" +
-        GL[n.id] +
+        n.glowColor +
         '"><i aria-hidden="true"></i>' +
-        esc(n.short) +
+        esc(n.shortName) +
         num(n.projects.length) +
         "</button>",
     ).join("");
@@ -163,46 +51,46 @@ import { C, NODES, ALL, ico } from "./projects-data.js";
 
   /* tarjetas parejas: el dato que distingue al proyecto arriba, sin capturas; las capturas y el detalle se ven al abrir el proyecto */
   const card = (p) => {
-    const ng = SHOT[p.id] ? shots(p).length : 0;
+    const ng = p.screenshots.length;
     return (
       '<article class="wc" id="w-' +
       p.id +
       '" data-n="' +
       p.node.id +
       '" data-o="' +
-      ORIG(p) +
+      p.source +
       '" style="--c:' +
-      C[p.node.id] +
+      p.node.color +
       ";--g:" +
-      GL[p.node.id] +
+      p.node.glowColor +
       '">' +
       '<div class="wv num" aria-hidden="true"><b>' +
-      esc(p.n) +
+      esc(p.stat) +
       "</b><span>" +
-      esc(p.u) +
+      esc(p.statLabel) +
       "</span></div>" +
       '<div class="wb"><p class="wm"><span>' +
-      esc(p.node.short) +
+      esc(p.node.shortName) +
       "</span><span>" +
-      esc(p.o) +
+      esc(p.origin) +
       "</span><span>" +
-      esc(p.y) +
+      esc(p.year) +
       "</span></p>" +
       '<h3><button type="button" class="wopen" data-p="' +
       p.id +
       '">' +
       ico(p.id) +
       "<span>" +
-      esc(p.t) +
+      esc(p.title) +
       "</span></button></h3>" +
       '<p class="wx">' +
-      esc(p.x) +
+      esc(p.summary) +
       "</p>" +
       '<p class="wfoot"><span class="wsee">' +
       (ng > 1 ? tf("Ver el proyecto y sus {n} capturas", { n: ng }) : t("Ver el proyecto")) +
       "</span>" +
       '<span class="wl">' +
-      p.l.map(([a, u]) => '<a href="' + esc(u) + '">' + esc(a) + "</a>").join("") +
+      p.links.map((l) => '<a href="' + esc(l.url) + '">' + esc(l.label) + "</a>").join("") +
       "</span></p></div></article>"
     );
   };
@@ -244,7 +132,8 @@ import { C, NODES, ALL, ico } from "./projects-data.js";
         h.className = "wgh";
         h.dataset.gk = k;
         const n = NODES.find((x) => x.id === k);
-        h.innerHTML = so === "year" ? esc(k) : '<i style="--c:' + C[k] + ";--g:" + GL[k] + '"></i>' + esc(n.name);
+        h.innerHTML =
+          so === "year" ? esc(k) : '<i style="--c:' + n.color + ";--g:" + n.glowColor + '"></i>' + esc(n.name);
         wall.append(h);
         last = k;
       }
@@ -263,7 +152,7 @@ import { C, NODES, ALL, ico } from "./projects-data.js";
     }
   });
   cards.forEach((c) => {
-    c.dataset.y = ALL.find((p) => "w-" + p.id === c.id).y;
+    c.dataset.y = ALL.find((p) => "w-" + p.id === c.id).year;
   });
   order();
 
@@ -341,7 +230,7 @@ import { C, NODES, ALL, ico } from "./projects-data.js";
   let gp = null,
     gi = 0;
   const dark = () => document.documentElement.dataset.theme === "dark";
-  const srcOf = (s) => href("/img/" + (s.dark ? (dark() ? s.dark : s.light) : s.src));
+  const srcOf = (s) => href("/img/" + (s.lightFile && !dark() ? s.lightFile : s.file));
   function show(i) {
     const S = shots(gp);
     gi = (i + S.length) % S.length;
@@ -353,17 +242,17 @@ import { C, NODES, ALL, ico } from "./projects-data.js";
     im.alt = s.alt;
     im.classList.add("in");
     box.querySelector(".gfig figcaption").textContent =
-      (S.length > 1 ? gi + 1 + " / " + S.length + (s.alt && s.alt !== gp.t ? ", " : "") : "") +
-      (s.alt !== gp.t ? s.alt : "");
+      (S.length > 1 ? gi + 1 + " / " + S.length + (s.alt && s.alt !== gp.title ? ", " : "") : "") +
+      (s.alt !== gp.title ? s.alt : "");
     box.querySelectorAll(".gthumbs button").forEach((b, k) => b.setAttribute("aria-current", k === gi));
   }
   function openP(id) {
     gp = ALL.find((p) => p.id === id);
     if (!gp) return;
     const S = shots(gp);
-    box.setAttribute("aria-label", gp.t);
-    box.style.setProperty("--c", C[gp.node.id]);
-    box.style.setProperty("--g", GL[gp.node.id]);
+    box.setAttribute("aria-label", gp.title);
+    box.style.setProperty("--c", gp.node.color);
+    box.style.setProperty("--g", gp.node.glowColor);
     box.classList.toggle("one", S.length < 2);
     box.querySelector(".gthumbs").innerHTML = S.map(
       (s, k) =>
@@ -377,29 +266,29 @@ import { C, NODES, ALL, ico } from "./projects-data.js";
     ).join("");
     box.querySelector(".ginfo").innerHTML =
       '<p class="wm"><span>' +
-      esc(gp.node.short) +
+      esc(gp.node.shortName) +
       "</span><span>" +
-      esc(gp.o) +
+      esc(gp.origin) +
       "</span><span>" +
-      esc(gp.y) +
+      esc(gp.year) +
       "</span></p>" +
       "<h2>" +
       ico(gp.id) +
       "<span>" +
-      esc(gp.t) +
+      esc(gp.title) +
       '</span></h2><p class="wk"><b>' +
-      esc(gp.n) +
+      esc(gp.stat) +
       "</b> " +
-      esc(gp.u) +
+      esc(gp.statLabel) +
       '</p><p class="gtx">' +
-      esc(gp.x) +
+      esc(gp.summary) +
       "</p>" +
-      (gp.r ? "<h3>" + t("Qué hice yo") + '</h3><p class="gtx">' + esc(gp.r) + "</p>" : "") +
+      (gp.role ? "<h3>" + t("Qué hice yo") + '</h3><p class="gtx">' + esc(gp.role) + "</p>" : "") +
       '<ul class="wst">' +
-      gp.s.map((s) => "<li>" + esc(s) + "</li>").join("") +
+      gp.stack.map((s) => "<li>" + esc(s) + "</li>").join("") +
       "</ul>" +
       '<p class="wl">' +
-      gp.l.map(([a, u]) => '<a href="' + esc(u) + '">' + esc(a) + "</a>").join("") +
+      gp.links.map((l) => '<a href="' + esc(l.url) + '">' + esc(l.label) + "</a>").join("") +
       "</p>";
     show(0);
     if (!box.open) box.showModal();

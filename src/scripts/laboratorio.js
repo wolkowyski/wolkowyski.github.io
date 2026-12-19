@@ -8,7 +8,7 @@ import { LABS, MAXC, labSVG } from "./lab-plan.js";
   const map = $("#lqmap"),
     det = $("#lqdet");
   let sel = "12";
-  $("#lqTotal").textContent = LABS.reduce((a, r) => a + r.n, 0);
+  $("#lqTotal").textContent = LABS.reduce((a, r) => a + r.computers, 0);
   const pct = (v, t) => ((v / t) * 100).toFixed(2) + "%";
   map.innerHTML =
     labSVG("lqh", true) +
@@ -17,17 +17,17 @@ import { LABS, MAXC, labSVG } from "./lab-plan.js";
         '<button type="button" class="lqroom" data-r="' +
         r.id +
         '" aria-pressed="false" style="left:' +
-        pct(r.b[0], 1506) +
+        pct(r.bounds.x, 1506) +
         ";top:" +
-        pct(r.b[1], 817) +
+        pct(r.bounds.y, 817) +
         ";width:" +
-        pct(r.b[2], 1506) +
+        pct(r.bounds.width, 1506) +
         ";height:" +
-        pct(r.b[3], 817) +
+        pct(r.bounds.height, 817) +
         '"><b>' +
-        esc(t(r.name)) +
+        esc(r.name) +
         "</b><span>" +
-        tf("{n} PCs", { n: r.n }) +
+        tf("{n} PCs", { n: r.computers }) +
         "</span></button>",
     ).join("");
   function show(id) {
@@ -54,7 +54,7 @@ import { LABS, MAXC, labSVG } from "./lab-plan.js";
           .map((ch, ci) => {
             if (ch === "X") {
               sc++;
-              const lab = rn + "-" + (r.seq ? sc : colNo(ci));
+              const lab = rn + "-" + (r.numberedInOrder ? sc : colNo(ci));
               return '<i class="lqpc" style="--k:' + k++ + '" title="PC ' + lab + '">' + lab + "</i>";
             }
             if (ch === "m") return '<i class="lqm" aria-hidden="true"></i>';
@@ -65,11 +65,11 @@ import { LABS, MAXC, labSVG } from "./lab-plan.js";
       .join("");
     det.innerHTML =
       "<h3>" +
-      esc(t(r.name)) +
+      esc(r.name) +
       '</h3><p class="n">' +
-      tf("{n} computadoras", { n: r.n }) +
+      tf("{n} computadoras", { n: r.computers }) +
       '</p><div class="lqplan" role="img" aria-label="' +
-      esc(tf("Plano de {r} con {n} puestos", { r: t(r.name), n: r.n })) +
+      esc(tf("Plano de {r} con {n} puestos", { r: r.name, n: r.computers })) +
       '" style="grid-template-columns:repeat(' +
       cols +
       ",calc((100% - " +
@@ -116,17 +116,17 @@ import { LABS, MAXC, labSVG } from "./lab-plan.js";
       bot = H * 0.84;
     const w = cw * 0.84,
       G = LABS.map((L) => {
-        const cols = Math.max(3, Math.round(Math.sqrt((L.n * w) / (bot - top))));
-        return { cols, cs: Math.min(w / cols, (bot - top) / Math.ceil(L.n / cols)) };
+        const cols = Math.max(3, Math.round(Math.sqrt((L.computers * w) / (bot - top))));
+        return { cols, cs: Math.min(w / cols, (bot - top) / Math.ceil(L.computers / cols)) };
       }),
       CS = Math.min(...G.map((g) => g.cs));
     LABS.forEach((L, i) => {
       const cx0 = x0 + cw * i + cw * 0.08,
         cs = CS,
-        cols = Math.min(L.n, Math.max(G[i].cols, Math.floor(w / cs)));
-      const s = { x: cx0 + w / 2, y: H * 0.3, name: translate(L.name), first: pcs.length };
+        cols = Math.min(L.computers, Math.max(G[i].cols, Math.floor(w / cs)));
+      const s = { x: cx0 + w / 2, y: H * 0.3, name: L.name, first: pcs.length };
       sw.push(s);
-      for (let k = 0; k < L.n; k++) {
+      for (let k = 0; k < L.computers; k++) {
         const c = k % cols,
           rr = (k / cols) | 0,
           id = pcs.length;

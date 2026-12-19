@@ -709,5 +709,9 @@
   "Árbol sintáctico de un documento válido": "Syntax tree of a valid document",
   "Tabla de tokens": "Token table",
   "Error sintáctico con línea y columna": "Syntax error with line and column",
-  "La búsqueda binaria del ejercicio 3.7 en pseudocódigo y su versión en C compilada y ejecutada": "The binary search of exercise 3.7 in pseudocode and its C version, compiled and run"
+  "La búsqueda binaria del ejercicio 3.7 en pseudocódigo y su versión en C compilada y ejecutada": "The binary search of exercise 3.7 in pseudocode and its C version, compiled and run",
+  "Anthropic Academy": "Anthropic Academy",
+  "AWS Academy": "AWS Academy",
+  "Informatorio, Chaco": "Informatorio, Chaco",
+  "Junior Achievement": "Junior Achievement"
 }

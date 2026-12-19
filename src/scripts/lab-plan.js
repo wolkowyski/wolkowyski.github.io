@@ -1,40 +1,24 @@
 import { esc } from "./core.js";
-import { t } from "./i18n.js";
+import { pageData } from "./page-data.js";
 
-/* ================= LABORATORIO: the rooms and their plans ================= */
-export const LABS = [
-  {
-    id: "12",
-    name: "Lab 1-2",
-    b: [641, 394, 584, 423],
-    rows: ["XX XXX XXX XX", "XX XXX XXX XX", "XX XXX XXX XX", "   XXXmXXX   "],
-  },
-  { id: "3", name: "Lab 3", b: [941, 0, 284, 299], rows: ["XX", "XX", " ", "XX", "XX", "XX"] },
-  { id: "4", name: "Lab 4", b: [1230, 0, 276, 388], rows: ["XX XXX", "XX XXX", "XX XXX", "XX XXX", "   X  "] },
-  {
-    id: "56",
-    name: "Lab 5-6",
-    b: [0, 192, 417, 461],
-    seq: true,
-    rows: ["XXXX XXX", "XXXXX XX", "=", "XXXX XXX", "XXXX XXX"],
-  },
-  { id: "vc", name: "Aula VC", b: [1230, 394, 276, 423], rows: ["X    ", "XX XX", "XX XX", "XX XX", "XX   "] },
-];
+/* ================= LABORATORIO: the rooms and their plans (src/data/labs.json) ================= */
+export const LABS = (pageData.labs ?? []).map((lab) => ({
+  ...lab,
+  computers: lab.rows.join("").split("X").length - 1,
+}));
+/* the other spaces on the floor, drawn hatched: x, y, width and height in the plan's 1506 x 817 units */
 export const LOTH = [
   [0, 0, 419, 187],
   [0, 658, 206, 159],
   [211, 658, 206, 129],
   [641, 0, 291, 299],
 ];
-LABS.forEach((r) => {
-  r.n = r.rows.join("").split("X").length - 1;
-});
 export const MAXC = Math.max(...LABS.map((r) => Math.max(...r.rows.map((q) => q.length))));
 /* dibuja el mapa general: salas, otros espacios rayados y un punto por puesto */
 export function labSVG(uid, labels) {
   let k = 0;
   const pcs = LABS.map((r) => {
-    const [x, y, w, h] = r.b,
+    const { x, y, width: w, height: h } = r.bounds,
       rows = r.rows,
       cols = Math.max(...rows.map((q) => q.length)),
       top = labels ? h * 0.34 : Math.max(h * 0.18, 62);
@@ -87,15 +71,15 @@ export function labSVG(uid, labels) {
     LABS.map(
       (r) =>
         '<rect class="rm" x="' +
-        (r.b[0] + 2) +
+        (r.bounds.x + 2) +
         '" y="' +
-        (r.b[1] + 2) +
+        (r.bounds.y + 2) +
         '" width="' +
-        (r.b[2] - 4) +
+        (r.bounds.width - 4) +
         '" height="' +
-        (r.b[3] - 4) +
+        (r.bounds.height - 4) +
         '" rx="6"/>' +
-        (labels ? "" : '<text x="' + (r.b[0] + 18) + '" y="' + (r.b[1] + 44) + '">' + esc(t(r.name)) + "</text>"),
+        (labels ? "" : '<text x="' + (r.bounds.x + 18) + '" y="' + (r.bounds.y + 44) + '">' + esc(r.name) + "</text>"),
     ).join("") +
     pcs +
     "</svg>"

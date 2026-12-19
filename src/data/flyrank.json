@@ -1,0 +1,417 @@
+{
+  "tracks": [
+    {
+      "id": "fluency",
+      "name": "AI Fluency",
+      "color": "#e0a43a",
+      "darkColor": "#80550c",
+      "layout": "chain",
+      "legend": "Arriba de cada título, lo que dejó esa entrega. El punto grande es el proyecto final.",
+      "certifiedOn": "2026-10-07",
+      "certificateUrl": "https://internship.flyrank.ai/verify/FR-D11-C2310-32E8F?first_name=Braian",
+      "caption": "Seis entregas sobre cómo trabajar con IA, y cada una dejó algo concreto.",
+      "tasks": [
+        {
+          "id": "fl-audit",
+          "week": 1,
+          "title": "AI Workflow Audit and Tool Setup",
+          "summary": "Una auditoría de 13 de mis tareas, tres elegidas como objetivo con su definición de éxito, y un proyecto de Claude configurado con instrucciones propias.",
+          "outcome": "13 a 3",
+          "links": []
+        },
+        {
+          "id": "fl-proving",
+          "week": 1,
+          "title": "What Are You Proving?",
+          "summary": "Una declaración de un párrafo para mi portafolio: una afirmación, la persona a la que va dirigida y la acción que espero de ella.",
+          "outcome": "1 párrafo",
+          "links": []
+        },
+        {
+          "id": "fl-prompt-ladder",
+          "week": 2,
+          "title": "The Prompt Ladder",
+          "summary": "Un prompt flojo de mi propio trayecto, mejorado en cinco versiones, de a una capa por vez, comparando la salida en cada paso.",
+          "outcome": "5 versiones",
+          "links": []
+        },
+        {
+          "id": "fl-consistency",
+          "week": 2,
+          "title": "Consistency, Not Talent",
+          "summary": "Una sesión en vivo sobre criterio: las pocas decisiones de diseño que hacen que un portafolio se vea pensado.",
+          "outcome": "Criterio",
+          "links": []
+        },
+        {
+          "id": "fl-identity",
+          "week": 3,
+          "title": "Decide Once: Build Your Identity Kit",
+          "summary": "El kit de identidad de mi portafolio: dos tipografías, una paleta de cuatro colores y una línea de clima.",
+          "outcome": "2 + 4 + 1",
+          "links": []
+        },
+        {
+          "id": "send-the-link",
+          "week": 8,
+          "title": "Send the Link: Launch, Demo & Story",
+          "summary": "Un protocolo para sumar cada caso de estudio nuevo al portafolio, el próximo ya elegido, y un balance honesto de lo construido.",
+          "outcome": "Protocolo",
+          "links": [],
+          "final": true
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "name": "Backend AI Engineering",
+      "color": "#7d9bff",
+      "darkColor": "#2f4fa8",
+      "layout": "stack",
+      "legend": "Se lee de abajo hacia arriba: cada tarea suma una capa a la misma API.",
+      "certifiedOn": "2026-10-16",
+      "certificateUrl": "https://internship.flyrank.ai/verify/FR-D11-17E5A-519AB?first_name=Braian",
+      "caption": "Cinco tareas que se apilan como capas de una misma API, hasta el proyecto final.",
+      "finalProject": {
+        "title": "CompetitorWatch API",
+        "taskIds": ["be-crud", "be-database", "be-docker", "be-auth", "be-scraper", "be-10x"],
+        "caseId": "c-competitor"
+      },
+      "tasks": [
+        {
+          "id": "be-crud",
+          "week": 2,
+          "title": "Build your first CRUD API",
+          "summary": "Una API de tareas en FastAPI, en memoria, con documentación Swagger y cada código de estado comprobado con curl.",
+          "outcome": "rutas",
+          "links": []
+        },
+        {
+          "id": "be-database",
+          "week": 3,
+          "title": "Connecting to the database",
+          "summary": "La misma API sobre SQLite con el mismo contrato: tabla creada al arrancar, datos iniciales y persistencia entre reinicios.",
+          "outcome": "SQLite",
+          "links": []
+        },
+        {
+          "id": "be-docker",
+          "week": 3,
+          "title": "Containerize your stack",
+          "summary": "FastAPI y PostgreSQL 16 en Docker Compose, con las rutas y esquemas intactos. Los datos sobreviven a docker compose down.",
+          "outcome": "Docker",
+          "links": []
+        },
+        {
+          "id": "be-auth",
+          "week": 4,
+          "title": "Auth: login and protect",
+          "summary": "Inicio de sesión con Supabase Auth y verificación de JWT Bearer como una dependencia reutilizable de FastAPI.",
+          "outcome": "JWT",
+          "links": []
+        },
+        {
+          "id": "be-scraper",
+          "week": 5,
+          "title": "The polite scraper",
+          "summary": "Recorre tres páginas de un catálogo con 500 ms de espera, guarda el HTML en caché, valida cada ítem con Pydantic y registra las URLs rotas en vez de frenar.",
+          "outcome": "scraper",
+          "links": []
+        },
+        {
+          "id": "be-10x",
+          "week": 8,
+          "title": "Your 10x Solution: CompetitorWatch API",
+          "summary": "Las cinco tareas anteriores, juntas en una API que vigila el catálogo de un competidor.",
+          "links": [],
+          "final": true,
+          "caseId": "c-competitor"
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "name": "Front-end AI Engineering",
+      "color": "#c58cf0",
+      "darkColor": "#6b3a8a",
+      "layout": "leds",
+      "legend": "Cada LED es una entrega y el número, su semana. Es una tira LED porque Light designer controla una de verdad.",
+      "certifiedOn": "2026-12-07",
+      "certificateUrl": "https://internship.flyrank.ai/verify/FR-D11-763AD-D9E27?first_name=Braian",
+      "caption": "Quince entregas en ocho semanas. Las que cuelgan de la línea forman Light designer.",
+      "finalProject": {
+        "title": "Light designer",
+        "taskIds": ["fe-skeleton", "fe-streaming", "fe-tools", "fe-errors", "fe-testing", "fe-audit", "fe-production"],
+        "caseId": "c-ld"
+      },
+      "tasks": [
+        {
+          "id": "fe-toolchain",
+          "week": 1,
+          "title": "Environment and AI toolchain",
+          "summary": "El repositorio del laboratorio: licencia, un CLAUDE.md con el stack y las reglas, Conventional Commits y Claude Code criticando el README.",
+          "links": [
+            {
+              "label": "Repositorio",
+              "url": "https://github.com/wolkowyski/flyrank-frontend-lab"
+            }
+          ]
+        },
+        {
+          "id": "fe-workflow-drill",
+          "week": 2,
+          "title": "The AI-assisted workflow drill",
+          "summary": "Escenas guardadas para el banco de la tira LED, hechas con un prompt de una línea y con una especificación precisa, comparando los dos diffs.",
+          "links": [
+            {
+              "label": "Probarlo",
+              "url": "https://wolkowyski.github.io/flyrank-frontend-lab/strip-bench/"
+            }
+          ]
+        },
+        {
+          "id": "fe-react-ai",
+          "week": 3,
+          "title": "React app development with AI",
+          "summary": "Light hunt, un buscador de obras sobre la luz del Museo de Arte de Cleveland, con seis prompts chicos y ocho correcciones a mano.",
+          "links": [
+            {
+              "label": "Probarlo",
+              "url": "https://wolkowyski.github.io/flyrank-frontend-lab/light-hunt/"
+            }
+          ]
+        },
+        {
+          "id": "fe-skeleton",
+          "week": 3,
+          "title": "Capstone skeleton, deployed",
+          "summary": "Acá arranca Light designer: Next.js con App Router en Vercel, cada pantalla de la especificación como ruta y una página de estado.",
+          "links": []
+        },
+        {
+          "id": "fe-accessible",
+          "week": 4,
+          "title": "Accessible component fundamentals",
+          "summary": "Un modal, pestañas y un desplegable escritos a mano según el APG, al lado de shadcn/ui.",
+          "links": [
+            {
+              "label": "Probarlo",
+              "url": "https://wolkowyski.github.io/flyrank-frontend-lab/playground/"
+            }
+          ]
+        },
+        {
+          "id": "fe-streaming",
+          "week": 4,
+          "title": "Streaming AI chat interface",
+          "summary": "Un chat que responde palabra por palabra, con Stop a mitad de la respuesta y la clave en el servidor.",
+          "links": []
+        },
+        {
+          "id": "fe-tools",
+          "week": 5,
+          "title": "Tool results and structured output in the UI",
+          "summary": "Una herramienta designScene con esquema de Zod que devuelve los frames exactos del protocolo de la tira, dibujada como tarjeta con cuatro estados.",
+          "links": []
+        },
+        {
+          "id": "fe-errors",
+          "week": 5,
+          "title": "Error states, empty states, edge cases",
+          "summary": "Sin conexión, stream cortado, límites de uso y salida inválida: cada uno con un mensaje diseñado y un Reintentar que funciona.",
+          "links": []
+        },
+        {
+          "id": "fe-buttons",
+          "week": 6,
+          "title": "Buttons with a Brain",
+          "summary": "Dos botones de un mismo componente, con una máquina de estados pura que descarta los clics de más.",
+          "links": [
+            {
+              "label": "Probarlo",
+              "url": "https://wolkowyski.github.io/flyrank-frontend-lab/buttons/"
+            }
+          ]
+        },
+        {
+          "id": "fe-testing",
+          "week": 6,
+          "title": "Testing pass",
+          "summary": "Testing Library por rol y etiqueta, la ruta de IA simulada y Playwright del flujo principal. CI bloquea el merge.",
+          "links": []
+        },
+        {
+          "id": "fe-3d",
+          "week": 7,
+          "title": "Your First 3D Experience on the Web",
+          "summary": "La tira LED de atrás de mi monitor en React Three Fiber, con el protocolo real de mi driver, cargada recién cuando entra en pantalla.",
+          "links": [
+            {
+              "label": "Probarlo",
+              "url": "https://wolkowyski.github.io/flyrank-frontend-lab/strip-bench/"
+            }
+          ]
+        },
+        {
+          "id": "fe-audit",
+          "week": 7,
+          "title": "Accessibility and performance audit",
+          "summary": "Lighthouse, WAVE, teclado y NVDA contra producción, con los arreglos aplicados.",
+          "links": []
+        },
+        {
+          "id": "fe-shader",
+          "week": 8,
+          "title": "Signature Hero: A Fullscreen Shader",
+          "summary": "Un fragment shader en GLSL sobre WebGL2 puro que dibuja los cuatro nodos de este portafolio como luz. Es la portada del sitio.",
+          "links": [
+            {
+              "label": "Verlo",
+              "url": "https://wolkowyski.github.io/flyrank-frontend-lab/hero/"
+            }
+          ]
+        },
+        {
+          "id": "fe-production",
+          "week": 8,
+          "title": "Production deployment and README",
+          "summary": "Producción en Vercel con la ruta de IA protegida contra abusos, pasada en cuatro navegadores.",
+          "links": []
+        },
+        {
+          "id": "fe-ship-it",
+          "week": 8,
+          "title": "Ship It: Cursada",
+          "summary": "El proyecto final del trayecto: una agenda de estudio armada con la IA que trae Chrome.",
+          "links": [],
+          "final": true,
+          "caseId": "c-cursada"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "c-ld",
+      "track": "frontend",
+      "kicker": "Front-end AI Engineering, siete entregas",
+      "title": "Light designer",
+      "lede": "Un chat que diseña escenas para la tira LED de atrás de mi monitor y responde con los frames exactos de su protocolo, listos para mandar.",
+      "facts": [
+        {
+          "value": "225",
+          "label": "pruebas en 26 archivos; CI bloquea el merge"
+        },
+        {
+          "value": "100",
+          "label": "Lighthouse móvil en las cuatro categorías"
+        },
+        {
+          "value": "96 a 100",
+          "label": "prácticas recomendadas, antes y después de la auditoría"
+        },
+        {
+          "value": "90 a 0 ms",
+          "label": "tiempo de bloqueo total en la misma auditoría"
+        }
+      ],
+      "highlights": [
+        "El modelo no inventa comandos: una herramienta con esquema de Zod devuelve frames que el protocolo acepta.",
+        "Cada falla tiene su pantalla: sin conexión, stream cortado, límite de uso y salida inválida, con un Reintentar que funciona.",
+        "La ruta de IA en producción está protegida contra abusos y la clave nunca sale del servidor."
+      ],
+      "links": [
+        {
+          "label": "Abrir la app",
+          "url": "https://light-designer-rouge.vercel.app"
+        },
+        {
+          "label": "Auditoría",
+          "url": "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/light-designer/AUDIT.md"
+        },
+        {
+          "label": "README",
+          "url": "https://github.com/wolkowyski/flyrank-frontend-lab/blob/main/light-designer/README.md"
+        }
+      ],
+      "image": {
+        "file": "light-designer.webp",
+        "alt": "Pantalla Describe a light de Light designer: una escena lista llamada Warm Reading, con sus frames de protocolo y la vista previa de la tira encendida en ámbar."
+      },
+      "taskIds": ["fe-skeleton", "fe-streaming", "fe-tools", "fe-errors", "fe-testing", "fe-audit", "fe-production"]
+    },
+    {
+      "id": "c-cursada",
+      "track": "frontend",
+      "kicker": "Front-end AI Engineering, proyecto final",
+      "title": "Cursada",
+      "lede": "Lee los programas de cada materia con la IA que trae Chrome y arma una sola agenda de estudio del cuatrimestre, sin costo para nadie.",
+      "facts": [
+        {
+          "value": "0,457 a 0",
+          "label": "desplazamiento de diseño acumulado, después de la auditoría"
+        },
+        {
+          "value": "0",
+          "label": "violaciones de WCAG 2.2 AA según axe"
+        }
+      ],
+      "highlights": [
+        "La IA corre en el navegador de quien la usa: no hay servidor de modelos ni clave que pagar.",
+        "La auditoría encontró el desplazamiento de diseño y lo llevó a cero."
+      ],
+      "links": [
+        {
+          "label": "Abrir la app",
+          "url": "https://cursada-wolkowyski.vercel.app"
+        },
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/wolkowyski/cursada"
+        }
+      ],
+      "image": {
+        "file": "cursada.webp",
+        "alt": "Pantalla principal de Cursada con las materias de ejemplo: Esta semana estudiá esto cuenta 7 días al primer parcial de Bases de Datos y lista sus unidades.",
+        "width": 960,
+        "height": 645
+      },
+      "taskIds": ["fe-ship-it"]
+    },
+    {
+      "id": "c-competitor",
+      "track": "backend",
+      "kicker": "Backend AI Engineering, proyecto final",
+      "title": "CompetitorWatch API",
+      "lede": "Ingiere el catálogo de un competidor página por página, normaliza precios y stock, guarda las páginas en caché y hace upsert de todo en SQLite, para filtrar el catálogo en vez de revisarlo a mano.",
+      "facts": [
+        {
+          "value": "5",
+          "label": "tareas previas que confluyen: CRUD, base, Docker, auth y scraper"
+        },
+        {
+          "value": "JWT",
+          "label": "firmados y con vencimiento en las rutas que modifican datos"
+        }
+      ],
+      "highlights": [
+        "El scraper respeta al sitio: espera entre páginas, guarda caché y registra lo roto sin frenar.",
+        "Las rutas de lectura son abiertas; las que escriben piden token."
+      ],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/wolkowyski/competitor-watch-api"
+        }
+      ],
+      "image": {
+        "file": "competitor-watch.webp",
+        "alt": "Documentación Swagger de CompetitorWatch API con las rutas de salud, autenticación e ingesta del catálogo.",
+        "width": 960,
+        "height": 585
+      },
+      "caption": "Captura real de la documentación Swagger de la API.",
+      "taskIds": ["be-crud", "be-database", "be-docker", "be-auth", "be-scraper", "be-10x"]
+    }
+  ]
+}

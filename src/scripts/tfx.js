@@ -1,5 +1,5 @@
 import { RM } from "./core.js";
-import { C } from "./projects-data.js";
+import { NODES } from "./projects-data.js";
 
 /* A living current between the nodes: an aurora of colours behind and strands with lights travelling through the gaps. */
 export const TFX = (function () {
@@ -18,7 +18,7 @@ export const TFX = (function () {
     IDS = ["be", "sy", "un", "fe"];
   const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const RGB = {};
-  for (const k in C) RGB[k] = rgb(C[k]);
+  for (const n of NODES) RGB[n.id] = rgb(n.color);
   const col = (k, a) => "rgba(" + RGB[k].join(",") + "," + a + ")";
   const FSM = `#version 300 es
 precision highp float;

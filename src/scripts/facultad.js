@@ -1,106 +1,11 @@
 import { $, esc, RM } from "./core.js";
-import { t, tf, lang } from "./i18n.js";
+import { t, tf } from "./i18n.js";
 import { TOPO } from "./topo.js";
+import { pageData } from "./page-data.js";
 
-// Facultad: the 36 subjects of the 2023 plan, their prerequisites and areas, year by year.
+// Facultad: the 36 subjects of the 2023 plan, their prerequisites and areas, year by year (src/data/subjects.json).
 (function () {
-  const S = [
-      [1, "Análisis Matemático I", 1, 0, [], []],
-      [2, "Álgebra y Geometría Analítica", 1, 0, [], []],
-      [3, "Física I", 1, 0, [], []],
-      [4, "Inglés I", 1, 0, [], []],
-      [5, "Lógica y Estructuras Discretas", 1, 0, [], []],
-      [6, "Algoritmos y Estructuras de Datos", 1, 0, [], []],
-      [7, "Arquitectura de Computadoras", 1, 0, [], []],
-      [8, "Sistemas y Procesos de Negocio", 1, 0, [], []],
-      [9, "Análisis Matemático II", 2, 0, [1, 2], []],
-      [10, "Física II", 2, 0, [1, 3], []],
-      [11, "Ingeniería y Sociedad", 2, 0, [], []],
-      [12, "Inglés II", 2, 0, [4], []],
-      [13, "Sintaxis y Semántica de los Lenguajes", 2, 0, [5, 6], []],
-      [14, "Paradigmas de Programación", 2, 0, [5, 6], []],
-      [15, "Sistemas Operativos", 2, 0, [7], []],
-      [16, "Análisis de Sistemas de Información", 2, 1, [6, 8], []],
-      [17, "Probabilidad y Estadística", 3, 0, [1, 2], []],
-      [18, "Economía", 3, 0, [], [1, 2]],
-      [19, "Bases de Datos", 3, 0, [13, 16], [5, 6]],
-      [20, "Desarrollo de Software", 3, 0, [14, 16], [5, 6]],
-      [21, "Comunicación de Datos", 3, 0, [], [3, 7]],
-      [22, "Análisis Numérico", 3, 0, [9], [1, 2]],
-      [23, "Diseño de Sistemas de Información", 3, 1, [14, 16], [4, 6, 8]],
-      [24, "Legislación", 4, 0, [11], []],
-      [25, "Ingeniería y Calidad de Software", 4, 0, [19, 20, 23], [13, 14]],
-      [26, "Redes de Datos", 4, 0, [15, 21], []],
-      [27, "Investigación Operativa", 4, 0, [17, 22], []],
-      [28, "Simulación", 4, 0, [17], [9]],
-      [29, "Tecnologías para la automatización", 4, 0, [10, 22], [9]],
-      [30, "Administración de Sistemas de Información", 4, 1, [18, 23], [16]],
-      [31, "Inteligencia Artificial", 5, 0, [28], [17, 22]],
-      [32, "Ciencia de Datos", 5, 0, [28], [17, 19]],
-      [33, "Sistemas de Gestión", 5, 0, [18, 27], [23]],
-      [34, "Gestión Gerencial", 5, 0, [24, 30], [18]],
-      [35, "Seguridad en los Sistemas de Información", 5, 0, [26, 30], [20, 21]],
-      [36, "Proyecto Final", 5, 1, [25, 26, 30], [12, 20, 23]],
-    ],
-    PROJ = {
-      6: [
-        [
-          "Archivo de la materia y un visualizador de listas",
-          2023,
-          "https://github.com/wolkowyski/algoritmos-y-estructuras-de-datos",
-        ],
-      ],
-      14: [
-        ["La Conquista, juego de trivia en Pharo", 2024, "https://github.com/wolkowyski/la-conquista-pharo"],
-        [
-          "Ejercicios de programación funcional y lógica en Haskell y Prolog",
-          2024,
-          "https://github.com/wolkowyski/paradigmas-haskell-prolog",
-        ],
-      ],
-      13: [
-        ["Intérprete JSON con PLY que traduce a HTML", 2024, "https://github.com/wolkowyski/TPI-SSL-2024"],
-        ["Lexer, parser LALR y traductor a HTML para JSON", 2025, "https://github.com/wolkowyski/TPI-SSL-2025"],
-      ],
-      16: [
-        [
-          "EcoSys Vitales, requisitos de una residencia geriátrica",
-          2024,
-          "https://github.com/wolkowyski/ecosys-vitales",
-        ],
-        ["SquatGym, requisitos de un gimnasio", 2025, "https://github.com/wolkowyski/squatgym-manager"],
-      ],
-      15: [
-        [
-          "KernelFlow, simulador de memoria y planificación de CPU",
-          2026,
-          "https://github.com/wolkowyski/KernelFlow-SO-Grupo15",
-        ],
-      ],
-      19: [
-        [
-          "Ejercicios de SQL y álgebra relacional, en SQLite y PostgreSQL",
-          2026,
-          "https://github.com/wolkowyski/bases-de-datos-sql",
-        ],
-      ],
-      20: [
-        [
-          "Demo de idempotencia y concurrencia, y el TPI de la materia",
-          2026,
-          "https://github.com/wolkowyski/demo-idempotencia-concurrencia",
-        ],
-      ],
-      23: [
-        [
-          "Diseño de SquatGym: casos de uso, arquitectura y patrón State",
-          2026,
-          "https://github.com/wolkowyski/squatgym-manager/tree/main/docs/diseno-2026",
-        ],
-        ["Diagramas de las prácticas", 2026, "https://github.com/wolkowyski/diseno-de-sistemas-2026"],
-        ["Prototipo navegable de SquatGym", 2026, "https://github.com/wolkowyski/SquatGym"],
-      ],
-    },
+  const { areas: AREAS, subjects: S } = pageData.university,
     YEARS = [2023, 2024, 2025, 2026, 2027];
   const map = $("#umap"),
     svg = $("#ulines"),
@@ -109,29 +14,13 @@ import { TOPO } from "./topo.js";
     cap = $("#ucap"),
     pbtn = $("#uplay");
   const by = {};
-  S.forEach((s) => (by[s[0]] = s));
-  /* áreas del diseño curricular (Ordenanza 1877), con sus horas */
-  const AREAS = [
-    ["mat", "Matemática", 432, "#2f4fa8", [1, 2, 9, 17]],
-    ["fis", "Física", 240, "#3f8a9a", [3, 10]],
-    ["soc", "Ciencias Sociales", 168, "#9a7b2c", [11, 18, 24]],
-    ["idi", "Idiomas", 96, "#b0603a", [4, 12]],
-    ["dev", "Desarrollo de Software", 648, "#6b3a8a", [5, 6, 13, 14, 19, 20, 25]],
-    ["ccd", "Computación y Comunicación de Datos", 384, "#8c3a2e", [7, 15, 21, 26]],
-    ["gin", "Gestión Ingenieril", 240, "#5d6b22", [33, 34, 35]],
-    ["sin", "Sistemas Inteligentes", 456, "#b04a78", [22, 27, 28, 29, 31, 32]],
-    ["sis", "Sistemas de Información", 648, "#1f6b4c", [8, 16, 23, 30, 36]],
-  ];
-  /* English: names and project titles are written in Spanish and translated once here. */
-  if (lang !== "es") {
-    S.forEach((s) => (s[1] = t(s[1])));
-    AREAS.forEach((a) => (a[1] = t(a[1])));
-    for (const k in PROJ) PROJ[k].forEach((p) => (p[0] = t(p[0])));
-  }
+  S.forEach((s) => (by[s.number] = s));
   const areaOf = {};
-  AREAS.forEach((a) => a[4].forEach((n) => (areaOf[n] = a)));
+  S.forEach((s) => (areaOf[s.number] = AREAS.find((a) => a.id === s.area)));
   const down = {};
-  S.forEach((s) => [...s[4], ...s[5]].forEach((p) => (down[p] = down[p] || []).push(s[0])));
+  S.forEach((s) =>
+    [...s.requires.taken, ...s.requires.passed].forEach((p) => (down[p] = down[p] || []).push(s.number)),
+  );
   let yr = 2026,
     sel = 0,
     timer = 0;
@@ -143,19 +32,19 @@ import { TOPO } from "./topo.js";
           '<div class="ucol"><h3>' +
           tf("{n}.º año", { n: y }) +
           "</h3><ol>" +
-          S.filter((s) => s[2] === y)
+          S.filter((s) => s.year === y)
             .map(
               (s) =>
                 '<li><button type="button" class="ucell' +
-                (s[3] ? " ig" : "") +
-                (PROJ[s[0]] ? " gh" : "") +
+                (s.integrator ? " ig" : "") +
+                (s.projects ? " gh" : "") +
                 '" data-n="' +
-                s[0] +
+                s.number +
                 '" style="--a:' +
-                areaOf[s[0]][3] +
+                areaOf[s.number].color +
                 '">' +
-                esc(s[1]) +
-                (PROJ[s[0]] ? '<span class="gh" aria-label="' + t(", con proyecto") + '">GH</span>' : "") +
+                esc(s.name) +
+                (s.projects ? '<span class="gh" aria-label="' + t(", con proyecto") + '">GH</span>' : "") +
                 "</button></li>",
             )
             .join("") +
@@ -179,20 +68,20 @@ import { TOPO } from "./topo.js";
   let afoc = "";
   uarea.innerHTML =
     '<div class="uabar" aria-hidden="true">' +
-    AREAS.map((a) => '<i style="--a:' + a[3] + ";flex:" + a[2] + ' 1 0"></i>').join("") +
+    AREAS.map((a) => '<i style="--a:' + a.color + ";flex:" + a.hours + ' 1 0"></i>').join("") +
     '</div><div class="uachips" role="group" aria-label="' +
     t("Filtrar por área") +
     '">' +
     AREAS.map(
       (a) =>
         '<button type="button" data-a="' +
-        a[0] +
+        a.id +
         '" aria-pressed="false" style="--a:' +
-        a[3] +
+        a.color +
         '">' +
-        esc(a[1]) +
+        esc(a.name) +
         "<small>" +
-        a[2] +
+        a.hours +
         " h</small></button>",
     ).join("") +
     '</div><p class="uanote">' +
@@ -206,7 +95,7 @@ import { TOPO } from "./topo.js";
     uarea.querySelectorAll("[data-a]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.a === afoc));
     map
       .querySelectorAll(".ucell")
-      .forEach((c) => c.classList.toggle("ain", !!afoc && areaOf[+c.dataset.n][0] === afoc));
+      .forEach((c) => c.classList.toggle("ain", !!afoc && areaOf[+c.dataset.n].id === afoc));
   }
   uarea.addEventListener("click", (e) => {
     const b = e.target.closest("[data-a]");
@@ -231,7 +120,7 @@ import { TOPO } from "./topo.js";
   const cell = (n) => map.querySelector('[data-n="' + n + '"]');
   /* año a año según el plan: lo anterior al año elegido ya pasó, el elegido es el que toca */
   function stateAt(n, y) {
-    const l = by[n][2],
+    const l = by[n].year,
       cy = y - 2022;
     return l < cy ? "c" : l === cy ? "p" : "0";
   }
@@ -240,12 +129,12 @@ import { TOPO } from "./topo.js";
     let h = "";
     for (const s of S)
       for (const [kind, arr] of [
-        ["c", s[4]],
-        ["r", s[5]],
+        ["c", s.requires.taken],
+        ["r", s.requires.passed],
       ])
         for (const p of arr) {
           const a = cell(p).getBoundingClientRect(),
-            b = cell(s[0]).getBoundingClientRect();
+            b = cell(s.number).getBoundingClientRect();
           const x1 = a.right - R.left,
             y1 = a.top + a.height / 2 - R.top,
             x2 = b.left - R.left,
@@ -257,7 +146,7 @@ import { TOPO } from "./topo.js";
             '" data-f="' +
             p +
             '" data-t="' +
-            s[0] +
+            s.number +
             '" d="M' +
             x1.toFixed(1) +
             " " +
@@ -280,7 +169,7 @@ import { TOPO } from "./topo.js";
     if (sel) mark(sel);
   }
   function anc(n, acc) {
-    for (const p of [...by[n][4], ...by[n][5]])
+    for (const p of [...by[n].requires.taken, ...by[n].requires.passed])
       if (!acc.has(p)) {
         acc.add(p);
         anc(p, acc);
@@ -316,7 +205,7 @@ import { TOPO } from "./topo.js";
       p.classList.toggle("flow", !!n && (u || d) && !rm);
     });
   }
-  const names = (a) => (a.length ? a.map((n) => by[n][1]).join(", ") : t("Ninguna"));
+  const names = (a) => (a.length ? a.map((n) => by[n].name).join(", ") : t("Ninguna"));
   function detail(n) {
     if (!n) {
       det.innerHTML =
@@ -331,29 +220,29 @@ import { TOPO } from "./topo.js";
       st = stateAt(n, yr),
       a = areaOf[n];
     const txt = t({ c: "Anterior al año elegido.", p: "Es del año elegido.", 0: "Viene más adelante en el plan." }[st]);
-    const pr = PROJ[n] || [];
+    const pr = s.projects || [];
     det.innerHTML =
       "<h3>" +
-      esc(s[1]) +
+      esc(s.name) +
       '</h3><p class="uy">' +
-      tf("{n}.º año del plan, {y}", { n: s[2], y: 2022 + s[2] }) +
-      (s[3] ? t(", integradora") : "") +
+      tf("{n}.º año del plan, {y}", { n: s.year, y: 2022 + s.year }) +
+      (s.integrator ? t(", integradora") : "") +
       '</p><p class="ust"><i class="sw st-' +
       st +
       '"></i><span>' +
       txt +
       '</span></p><p class="ust"><i style="background:' +
-      a[3] +
+      a.color +
       '"></i><span>' +
-      esc(a[1]) +
+      esc(a.name) +
       "</span></p><dl><dt>" +
       t("Para cursarla, cursadas") +
       "</dt><dd>" +
-      esc(names(s[4])) +
+      esc(names(s.requires.taken)) +
       "</dd><dt>" +
       t("Y con el final aprobado") +
       "</dt><dd>" +
-      esc(names(s[5])) +
+      esc(names(s.requires.passed)) +
       "</dd><dt>" +
       t("Habilita") +
       "</dt><dd>" +
@@ -365,11 +254,11 @@ import { TOPO } from "./topo.js";
             .map(
               (p) =>
                 '<li><a href="' +
-                p[2] +
+                p.url +
                 '">' +
-                esc(p[0]) +
+                esc(p.title) +
                 '</a> <span style="color:var(--gr)">' +
-                p[1] +
+                p.year +
                 "</span></li>",
             )
             .join("") +
@@ -383,9 +272,9 @@ import { TOPO } from "./topo.js";
       c = 0;
     yrs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.y === y));
     for (const s of S) {
-      const el = cell(s[0]),
-        st = stateAt(s[0], y),
-        was = stateAt(s[0], prev);
+      const el = cell(s.number),
+        st = stateAt(s.number, y),
+        was = stateAt(s.number, prev);
       el.classList.remove("st-0", "st-c", "st-p", "st-x");
       el.classList.add("st-" + st);
       if (st !== "0") c++;
