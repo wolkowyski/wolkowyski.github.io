@@ -80,6 +80,21 @@
   cards.forEach((c) => { c.dataset.y = ALL.find((p) => "w-" + p.id === c.id).y; });
   order();
 
+  /* tarjetas parejas: cada descripción se corta en el último renglón que entra, con puntos suspensivos,
+     así el alto de la tarjeta no cambia aunque el título o los enlaces ocupen dos renglones */
+  function fitText() {
+    for (const c of cards) {
+      if (c.hidden) continue;
+      const wb = c.querySelector(".wb"), wx = c.querySelector(".wx"), cs = getComputedStyle(wb), kids = [...wb.children];
+      let used = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + (parseFloat(cs.rowGap) || 0) * (kids.length - 1);
+      for (const k of kids) if (k !== wx) used += k.offsetHeight;
+      const lines = Math.floor((wb.clientHeight - used) / parseFloat(getComputedStyle(wx).lineHeight));
+      wx.style.setProperty("--lines", Math.max(1, Math.min(4, lines)));
+    }
+  }
+  new ResizeObserver(fitText).observe(wall);
+  if (document.fonts) document.fonts.ready.then(fitText);
+
   function apply() {
     let n = 0;
     for (const c of cards) { const on = (fa === "all" || c.dataset.n === fa) && (fo === "all" || c.dataset.o === fo); c.hidden = !on; if (on) n++; }
@@ -87,6 +102,7 @@
     $("#wf").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.fa === fa));
     $("#wo").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.fo === fo));
     $("#wcount").textContent = n === 1 ? t("1 proyecto") : tf("{n} proyectos", { n });
+    fitText();
   }
   $("#wf").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { fa = b.dataset.fa; vt(apply); } });
   $("#wo").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { fo = b.dataset.fo; vt(apply); } });

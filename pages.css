@@ -242,6 +242,11 @@ body[data-v=A] .pjB,body[data-v=B] .pjA{display:none}
 .ctnet .hubt{font:860 22px var(--sans);fill:var(--c-ink);letter-spacing:-.04em}
 
 @media (max-width:700px){
+ /* en el celular los filtros no quedan fijos tapando las tarjetas: cada grupo es una fila que se desliza de costado */
+ .wbar{position:static;flex-direction:column;flex-wrap:nowrap;gap:8px;margin-top:28px;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .wf,.wo{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding:2px var(--gut);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+ .wf::-webkit-scrollbar,.wo::-webkit-scrollbar{display:none}
+ .wf button,.wo button{flex:none}
  .pg main{padding-bottom:132px}
  .vpick{bottom:calc(84px + env(safe-area-inset-bottom));left:8px;font-size:12px}
  .ctmain{grid-template-columns:1fr;grid-template-areas:"body" "ch" "where"}
@@ -309,7 +314,7 @@ button.wv.shot:hover img{transform:scale(1.025)}
 .wopen::after{content:"";position:absolute;inset:0;border-radius:18px}
 .wopen:focus-visible{outline:none}
 .wc:has(.wopen:focus-visible){outline:2px solid var(--c-ink);outline-offset:2px}
-.wc .wx{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.wc .wx{display:-webkit-box;-webkit-line-clamp:var(--lines,4);line-clamp:var(--lines,4);-webkit-box-orient:vertical;overflow:hidden;margin:0}
 .wfoot{margin:auto 0 0;padding-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;font-size:14px}
 .wsee{color:var(--c);font-weight:650}
 :root[data-theme=dark] .wsee{color:var(--g)}
