@@ -115,6 +115,16 @@ const fmtDate = (d, long) => {
   return new Intl.DateTimeFormat(window.I18N.lang === "es" ? "es-AR" : "en-US", { day: "numeric", month: long ? "long" : "short", year: "numeric", timeZone: "UTC" }).format(Date.UTC(y, m - 1, dd));
 };
 
+/* La fecha del pie es la de la última publicación: GitHub Pages manda la hora del despliegue en
+   Last-Modified y el navegador la deja en document.lastModified, así nunca queda vieja. */
+(function () {
+  const el = document.getElementById("updated");
+  const when = new Date(document.lastModified);
+  if (!el || isNaN(when)) return;
+  const day = new Intl.DateTimeFormat(window.I18N.lang === "es" ? "es-AR" : "en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Argentina/Buenos_Aires" }).format(when);
+  el.textContent = tf("Actualizado el {d}.", { d: day });
+})();
+
 /* Entradas al bajar: títulos, textos e ítems de cada página aparecen una sola vez, al entrar en pantalla.
    Lo que ya se ve al cargar no se toca, y con movimiento reducido no corre. */
 function REVEAL() {

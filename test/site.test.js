@@ -130,6 +130,8 @@ async function open(browser, url, lang, options = {}) {
     check(academy.filter((h) => h.startsWith("academy/")).every((h) => resolves(h, PAGES[0][1])), "the highlighted courses open their PDF in academy/");
     await page.click('#folds [data-pile="fr"]');
     check((await page.locator('#clist a[href="flyrank/#f-cert"]').count()) === 3, "the FlyRank folder leads to the internship certificates");
+    const updated = (await page.textContent("#updated")).trim();
+    check(/^Updated on [A-Z][a-z]+ \d{1,2}, \d{4}\.$/.test(updated), "the footer date is written from the last publication", updated);
     const cv = await page.getAttribute(".hcta a[data-href-en]", "href");
     check(/cv-en\.pdf$/.test(cv) && resolves(cv, PAGES[0][1]), "the CV button opens the English CV in English", cv);
     const ld = await page.$eval('script[type="application/ld+json"]', (s) => s.textContent);
