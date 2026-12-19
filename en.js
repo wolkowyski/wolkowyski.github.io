@@ -686,4 +686,5 @@ window.EN = {
   "La misma información, en inglés": "The same information, in English",
   "Dónde estoy": "Where I am",
   "Ahora son las": "It's now",
+  "Secciones de esta página": "Sections of this page",
 };

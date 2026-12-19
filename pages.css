@@ -155,7 +155,7 @@ body[data-v=A] .pjB,body[data-v=B] .pjA{display:none}
 .wf button,.wo button{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border:1px solid var(--c-rule);border-radius:999px;background:var(--c-card);cursor:pointer;font-size:14px;font-weight:600}
 .wf button[aria-pressed=true],.wo button[aria-pressed=true]{background:var(--c-ink);color:var(--c-bg);border-color:var(--c-ink)}
 .wcount{font-family:var(--mono);font-size:12.5px;color:var(--c-gr);margin:6px 0 14px}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:18px;align-items:start}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));grid-auto-flow:row dense;gap:18px;align-items:start}
 .wc{display:flex;flex-direction:column;background:var(--c-card);border:1px solid var(--c-rule);border-radius:18px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
 .wc:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--c-rule))}
 :root[data-theme=dark] .wc:hover{border-color:color-mix(in srgb,var(--g) 55%,var(--c-rule));box-shadow:0 0 0 1px color-mix(in srgb,var(--g) 25%,transparent),0 20px 50px -30px var(--g)}
@@ -163,6 +163,8 @@ body[data-v=A] .pjB,body[data-v=B] .pjA{display:none}
 .wv{display:block;position:relative}
 .wv.shot{background:var(--c-surf);border-bottom:1px solid var(--c-rule)}
 .wc.wide .wv.shot{border-bottom:0;border-right:1px solid var(--c-rule)}
+.wv.shot img.dk,:root[data-theme=dark] .wv.shot img.lt,.gshot img.dk,:root[data-theme=dark] .gshot img.lt{display:none}
+:root[data-theme=dark] .wv.shot img.dk,:root[data-theme=dark] .gshot img.dk{display:block}
 .wv.shot img{display:block;width:100%;height:100%;min-height:220px;aspect-ratio:16/10;object-fit:cover;object-position:top left}
 .wv.num{min-height:150px;padding:22px 22px 18px;display:flex;flex-direction:column;justify-content:flex-end;border-bottom:1px solid var(--c-rule);
  background:repeating-radial-gradient(circle at 92% 118%,transparent 0 15px,color-mix(in srgb,var(--c) 20%,transparent) 15px 16px),color-mix(in srgb,var(--c) 7%,var(--c-card))}

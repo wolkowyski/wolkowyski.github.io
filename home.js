@@ -257,8 +257,8 @@ labsBox.addEventListener("click",e=>{const b=e.target.closest(".nlab");if(!b)ret
 
 /* portada: Sistemas arriba a la izquierda, Backend arriba a la derecha, Facultad abajo a la derecha, Frontend abajo a la izquierda; al bajar, Sistemas y Backend se cruzan */
 const OFF=[[-.20,.15],[.17,.21],[.21,-.14],[-.14,-.19]];
-/* enlaces de la portada; la variante B del boceto usa los enlaces de la versión del 17 de diciembre, con Backend y Frontend unidos desde el principio */
-const LW=pr=>document.body.dataset.v==="B"?[1,1-pr,1,0,1,1]:[1,1-pr,1,1-pr,1,pr];
+/* enlaces de la portada: Backend y Frontend se unen al bajar */
+const LW=pr=>[1,1-pr,1,1-pr,1,pr];
 /* destino en el mapa: Sistemas arriba a la derecha, Backend arriba a la izquierda, Facultad abajo a la derecha, Frontend abajo a la izquierda */
 const TGT=[[1,1],[-1,1],[1,-1],[-1,-1]];
 const FS=`#version 300 es

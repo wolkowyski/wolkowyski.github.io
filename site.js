@@ -176,3 +176,80 @@ document.addEventListener("DOMContentLoaded", REVEAL);
   });
   addEventListener("pageshow", () => { document.querySelectorAll("a[style*=view-transition-name]").forEach((a) => { a.style.viewTransitionName = ""; }); });
 })();
+
+/* ================= MONOGRAMA, BARRA Y ÍNDICE =================
+   Cada uno depende de un atributo del body, que el boceto cambia con su selector y el sitio fija:
+   data-mono (A solo el monograma, B el nombre aparece al pasar el mouse), data-bar (A vuelve al subir,
+   B siempre fija, C idioma y tema dentro de la píldora) y data-idx (A al costado, B en la píldora, C rótulo al cambiar). */
+(function () {
+  const B = document.body;
+  const MONO = '<svg class="mono" viewBox="0 0 120 120" aria-hidden="true"><circle class="r0" cx="60" cy="60" r="56"/><text x="60" y="74" text-anchor="middle">BW</text><circle class="d" cx="60" cy="4" r="5" style="--c:#6b8fff"/><circle class="d" cx="116" cy="60" r="5" style="--c:#db6659"/><circle class="d" cx="60" cy="116" r="5" style="--c:#a3c75c"/><circle class="d" cx="4" cy="60" r="5" style="--c:#c285eb"/></svg>';
+  document.querySelectorAll(".hnav .me,.ftop .me,.u3top .me,.lqtop .me").forEach((me) => {
+    me.innerHTML = MONO + '<span class="met">' + esc(me.textContent.trim()) + "</span>";
+  });
+
+  /* la barra de arriba: una copia fija que aparece cuando la original queda fuera de la pantalla */
+  const bar = $(".hnav"), dock = $("#dock");
+  if (bar) {
+    const fl = bar.cloneNode(true);
+    fl.classList.add("hfloat"); fl.classList.remove("pgtop"); fl.inert = true;
+    fl.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
+    const oLang = bar.querySelector("[data-lang-switch]"), oTh = bar.querySelector(".thb");
+    fl.addEventListener("click", (e) => {
+      if (e.target.closest("[data-lang-switch]")) oLang.click();
+      else if (e.target.closest(".thb")) oTh.click();
+    });
+    const zone = document.createElement("div"); zone.className = "hzone"; zone.setAttribute("aria-hidden", "true");
+    B.append(zone, fl);
+    let out = false, up = false, lastY = scrollY;
+    const sync = () => { B.classList.toggle("bar-out", out); B.classList.toggle("bar-up", up); fl.inert = !(out && (B.dataset.bar === "B" || (B.dataset.bar === "A" && up))); };
+    new IntersectionObserver((es) => { out = !es[0].isIntersecting; if (!out) up = false; sync(); }).observe(bar);
+    addEventListener("scroll", () => { const y = scrollY; if (y < lastY - 6) up = true; else if (y > lastY + 6) up = false; lastY = y; sync(); }, { passive: true });
+    zone.addEventListener("mouseenter", () => { up = true; sync(); });
+    fl.addEventListener("mouseleave", () => { if (scrollY > 0) { up = false; sync(); } });
+    addEventListener("boceto", sync);
+    /* C: idioma y tema dentro de la píldora */
+    if (dock && oLang && oTh) {
+      const nx = document.createElement("span"); nx.className = "nx";
+      nx.innerHTML = '<button type="button" class="nlang" lang="' + oLang.lang + '">' + esc(oLang.textContent) + '</button><button type="button" class="thb" aria-label="' + esc(oTh.getAttribute("aria-label")) + '">' + oTh.innerHTML + "</button>";
+      nx.addEventListener("click", (e) => { if (e.target.closest(".nlang")) oLang.click(); else if (e.target.closest(".thb")) oTh.click(); });
+      dock.querySelector(".nmain").append(nx);
+      addEventListener("themechange", () => { const b = nx.querySelector(".thb"); b.setAttribute("aria-pressed", oTh.getAttribute("aria-pressed")); });
+    }
+    addEventListener("themechange", () => { const b = fl.querySelector(".thb"); if (b) b.setAttribute("aria-pressed", oTh.getAttribute("aria-pressed")); });
+  }
+
+  /* índice de la página: las secciones con título propio; con menos de tres no vale la pena */
+  const secs = [...document.querySelectorAll("main section[aria-labelledby]")].map((s) => ({ s, h: document.getElementById(s.getAttribute("aria-labelledby")) }))
+    .filter((x) => x.h && x.h.tagName === "H2" && x.h.textContent.trim());
+  if (secs.length < 3) return;
+  B.classList.add("has-idx");
+  const lab = (x) => x.h.textContent.trim().replace(/[¿?]/g, "");
+  const toc = document.createElement("nav"); toc.className = "toc"; toc.setAttribute("aria-label", t("Secciones de esta página"));
+  toc.innerHTML = "<ol>" + secs.map((x, i) => '<li><a href="#' + x.s.id + '" data-i="' + i + '"><i></i><span>' + esc(lab(x)) + "</span></a></li>").join("") + "</ol>";
+  const chip = document.createElement("p"); chip.className = "secchip"; chip.setAttribute("aria-hidden", "true");
+  const nsec = document.createElement("span"); nsec.className = "nsec"; nsec.setAttribute("aria-hidden", "true");
+  B.append(toc, chip);
+  if (dock) dock.querySelector(".nmain").append(nsec);
+  toc.addEventListener("click", (e) => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); goTo(secs[+a.dataset.i].s, 70); history.replaceState(null, "", a.getAttribute("href")); });
+  let cur = -2, hideT = 0, raf = 0;
+  function update() {
+    raf = 0;
+    const line = innerHeight * 0.35;
+    let i = -1;
+    secs.forEach((x, k) => { if (x.s.offsetParent !== null && x.s.getBoundingClientRect().top <= line) i = k; });
+    if (i === cur) return;
+    cur = i;
+    B.classList.toggle("idx-on", i >= 0);
+    toc.querySelectorAll("a").forEach((a, k) => { if (k === i) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
+    if (i < 0) return;
+    const name = lab(secs[i]);
+    nsec.textContent = name;
+    chip.innerHTML = "<b>" + esc(name) + "</b><span>" + (i + 1) + " / " + secs.length + "</span>";
+    toc.classList.add("flash"); chip.classList.add("show");
+    clearTimeout(hideT); hideT = setTimeout(() => { toc.classList.remove("flash"); chip.classList.remove("show"); }, 1800);
+  }
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  addEventListener("resize", () => { if (!raf) raf = requestAnimationFrame(update); });
+  update();
+})();

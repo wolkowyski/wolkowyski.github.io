@@ -23,7 +23,15 @@
   const GL = { sy: "#db6659", be: "#6b8fff", un: "#a3c75c", fe: "#c285eb" };
   const ORIG = (p) => /^(Facultad|University)/.test(p.o) ? "fac" : /^FlyRank/.test(p.o) ? "fly" : "own";
   const en = window.I18N.lang === "en";
-  const SHOT = { competitor: "competitor-watch.webp", numa: en ? "numa-monitor-en.webp" : "numa-monitor-es.webp", ld: "light-designer.webp", cursada: "cursada.webp" };
+  /* una captura por proyecto, sacadas de sus README; Inventario tiene una clara y una oscura que siguen el tema */
+  const SHOT = { competitor: "competitor-watch.webp", numa: en ? "numa-monitor-en.webp" : "numa-monitor-es.webp", ld: "light-designer.webp", cursada: "cursada.webp",
+    squatgym: "squatgym.webp", vitales: "vitales.webp", idempotency: "idempotency.webp", inventario: ["inventario-claro.webp", "inventario-oscuro.webp"],
+    openrgb: "openrgb.webp", hero: "hero.webp", kernelflow: "kernelflow.webp", bdsql: "bdsql.webp", listas: "listas.webp", ssl: "ssl.webp", conquista: "conquista.webp", aed: "aed.webp" };
+  const img = (sh, alt) => Array.isArray(sh)
+    ? '<img class="lt" src="../img/' + sh[0] + '" alt="' + alt + '" loading="lazy" decoding="async"><img class="dk" src="../img/' + sh[1] + '" alt="' + alt + '" loading="lazy" decoding="async">'
+    : '<img src="../img/' + sh + '" alt="' + alt + '" loading="lazy" decoding="async">';
+  /* en el muro van anchas las dos primeras de cada año, para que la grilla no quede como una lista */
+  const WIDE = new Set(["competitor", "numa", "ssl"]);
   const list = ALL.slice().sort((a, b) => b.y - a.y || (SHOT[b.id] ? 1 : 0) - (SHOT[a.id] ? 1 : 0));
   const by = { fac: 0, fly: 0, own: 0 };
   for (const p of ALL) by[ORIG(p)]++;
@@ -32,7 +40,7 @@
 
   /* galería de la variante A: solo capturas reales; cada una abre el proyecto en el mapa */
   if ($("#gstrip")) $("#gstrip").innerHTML = ALL.filter((p) => SHOT[p.id]).map((p) =>
-    '<figure class="gshot" style="--c:' + C[p.node.id] + '"><a href="#p-' + p.id + '"><img src="../img/' + SHOT[p.id] + '" alt="' + esc(tf("Captura de {t}", { t: p.t })) + '" loading="lazy" decoding="async"></a>' +
+    '<figure class="gshot" style="--c:' + C[p.node.id] + '"><a href="#p-' + p.id + '">' + img(SHOT[p.id], esc(tf("Captura de {t}", { t: p.t }))) + '</a>' +
     '<figcaption><b>' + esc(p.t) + '</b><span>' + esc(p.node.name) + '</span></figcaption></figure>').join("");
 
   /* muro de la variante B */
@@ -43,9 +51,9 @@
   $("#wo").innerHTML = Object.keys(OL).map((k) => '<button type="button" data-fo="' + k + '" aria-pressed="' + (k === "all") + '">' + esc(OL[k]) + '</button>').join("");
   const card = (p) => {
     const sh = SHOT[p.id];
-    const vis = sh ? '<a class="wv shot" href="' + esc(p.l[0][1]) + '" tabindex="-1" aria-hidden="true"><img src="../img/' + sh + '" alt="" loading="lazy" decoding="async"></a>'
+    const vis = sh ? '<a class="wv shot" href="' + esc(p.l[0][1]) + '" tabindex="-1" aria-hidden="true">' + img(sh, "") + '</a>'
       : '<div class="wv num" aria-hidden="true"><b>' + esc(p.n) + '</b><span>' + esc(p.u) + '</span></div>';
-    return '<article class="wc' + (sh ? " wide" : "") + '" id="w-' + p.id + '" data-n="' + p.node.id + '" data-o="' + ORIG(p) + '" style="--c:' + C[p.node.id] + ';--g:' + GL[p.node.id] + '">' + vis +
+    return '<article class="wc' + (sh && WIDE.has(p.id) ? " wide" : "") + '" id="w-' + p.id + '" data-n="' + p.node.id + '" data-o="' + ORIG(p) + '" style="--c:' + C[p.node.id] + ';--g:' + GL[p.node.id] + '">' + vis +
       '<div class="wb"><p class="wm"><span>' + esc(p.node.short) + '</span><span>' + esc(p.o) + '</span><span>' + esc(p.y) + '</span></p>' +
       '<h3>' + ico(p.id) + '<span>' + esc(p.t) + '</span></h3>' + (sh ? '<p class="wk"><b>' + esc(p.n) + '</b> ' + esc(p.u) + '</p>' : "") +
       '<p class="wx">' + esc(p.x) + '</p>' +
