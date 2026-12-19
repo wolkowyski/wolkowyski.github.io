@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://wolkowyski.github.io/sitemap.xml

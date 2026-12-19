@@ -1,0 +1,27 @@
+---
+// The BW monogram that stands for the name in every top bar; the name shows on hover.
+// With href it links home; without it (the home page) it is plain text.
+interface Props {
+  href?: string;
+}
+const { href } = Astro.props;
+const Tag = href ? "a" : "span";
+---
+
+<Tag class="me" href={href}>
+  <svg class="mono" viewBox="0 0 120 120" aria-hidden="true">
+    <circle class="r0" cx="60" cy="60" r="56" />
+    <text x="60" y="74" text-anchor="middle">
+      BW
+    </text>
+    <g class="dots">
+      <circle class="d" cx="60" cy="4" r="5" style="--c:#6b8fff" />
+      <circle class="d" cx="116" cy="60" r="5" style="--c:#db6659" />
+      <circle class="d" cx="60" cy="116" r="5" style="--c:#a3c75c" />
+      <circle class="d" cx="4" cy="60" r="5" style="--c:#c285eb" />
+    </g>
+  </svg>
+  <span class="met" data-t>
+    Braian Wolkowyski
+  </span>
+</Tag>

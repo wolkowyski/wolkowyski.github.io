@@ -1,2 +1,4 @@
 node_modules/
 cv/private/
+dist/
+.astro/

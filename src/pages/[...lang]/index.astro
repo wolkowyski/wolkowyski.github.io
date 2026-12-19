@@ -1,0 +1,791 @@
+---
+import Base from "../../layouts/Base.astro";
+import TopBar from "../../components/TopBar.astro";
+import Dock from "../../components/Dock.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { getLangPaths } from "../../i18n";
+import transitions from "../../scripts/transitions.js?raw";
+
+export const getStaticPaths = getLangPaths;
+const { lang } = Astro.props;
+---
+
+<Base
+  lang={lang}
+  page=""
+  title={"Braian Wolkowyski, desarrollador backend"}
+  description={
+    "Estudiante de 4.º año de Ingeniería en Sistemas en la UTN FRRe. Backend, herramientas de sistemas e interfaces, con 16 proyectos en cuatro áreas y una pasantía en FlyRank AI."
+  }
+  ogTitle={"Braian Wolkowyski"}
+  ogDescription={
+    "Backend, systems tools and interfaces: 16 projects in four areas, the FlyRank AI internship and the UTN FRRe computer lab. In English and Spanish."
+  }
+  darkTop
+>
+  <script
+    type="application/ld+json"
+    is:inline
+    slot="head"
+    set:html={
+      '{"@context":"https://schema.org","@type":"Person","name":"Braian Wolkowyski","url":"https://wolkowyski.github.io/","jobTitle":"Estudiante de Ingeniería en Sistemas de Información","description":"Backend, herramientas de sistemas e interfaces.","affiliation":{"@type":"CollegeOrUniversity","name":"Universidad Tecnológica Nacional, Facultad Regional Resistencia"},"knowsAbout":["Java","Spring Boot","Python","FastAPI","PostgreSQL","Rust","React","Next.js","WebGL2"],"sameAs":["https://github.com/wolkowyski","https://www.linkedin.com/in/wolkowyski/"]}'
+    }
+  />
+  <div class="s">
+    <div class="stage" id="stage">
+      <span id="top"></span>
+      <header class="hero" id="hero" aria-label="Portada" data-ta="aria-label">
+        <canvas id="gl" aria-hidden="true"></canvas>
+        <div class="fdots" id="fdots" aria-hidden="true"></div>
+        <TopBar home />
+        <div class="htext">
+          <h1 data-t>Braian Wolkowyski</h1>
+          <p id="phrase" data-t>
+            Estudiante de 4.º año de Ingeniería en Sistemas en la UTN FRRe. Hago backend, herramientas de sistemas e
+            interfaces, y las dejo probadas para que se puedan usar.
+          </p>
+          <div class="hcta">
+            <a class="pri" href="#proyectos" data-t>
+              Ver proyectos
+            </a>
+            <a href="/cv/braian-wolkowyski-cv-es.pdf" data-href-en="/cv/braian-wolkowyski-cv-en.pdf" data-t>
+              CV en PDF
+            </a>
+            <a href="https://github.com/wolkowyski" data-t>
+              GitHub
+            </a>
+          </div>
+        </div>
+        <div id="nlabs"></div>
+        <div class="tour" id="tour"></div>
+        <div class="hsig" aria-hidden="true">
+          <p class="hsn">
+            <span>Braian</span> <span>Wolkowyski</span>
+          </p>
+          <p class="hsp" data-t>
+            Estudiante de 4.º año de Ingeniería en Sistemas en la UTN FRRe. Hago backend, herramientas de sistemas e
+            interfaces, y las dejo probadas para que se puedan usar.
+          </p>
+        </div>
+        <div class="peek">
+          <span>
+            <b data-t>Proyectos</b> <span data-t>16 en 4 nodos</span>
+          </span>
+          <span class="hint" data-t>
+            Bajá o tocá un nodo<i class="cue" aria-hidden="true"></i>
+          </span>
+        </div>
+      </header>
+    </div>
+    <Dock />
+    <main id="main">
+      <section class="proj" id="proyectos" aria-labelledby="mp-t">
+        <div class="phead">
+          <h2 id="mp-t" data-t>
+            Proyectos
+          </h2>
+          <div class="seg" role="group" aria-label="Vista" id="vsw" data-ta="aria-label">
+            <button type="button" data-v="map" aria-pressed="true" data-t>
+              Mapa
+            </button>
+            <button type="button" data-v="index" aria-pressed="false" data-t>
+              Índice
+            </button>
+            <button type="button" data-v="stack" aria-pressed="false" data-t>
+              Stack
+            </button>
+          </div>
+        </div>
+        <noscript>
+          <p class="nojs">
+            Esta página dibuja su contenido con JavaScript. Sin él, mi código está en{" "}
+            <a href="https://github.com/wolkowyski">GitHub</a> y mi recorrido en el{" "}
+            <a href="/cv/braian-wolkowyski-cv-es.pdf">CV en PDF</a>.{" "}
+            <span lang="en">
+              This page draws its content with JavaScript. Without it, my code is on GitHub and my background is in the
+              PDF CV.
+            </span>
+          </p>
+        </noscript>
+        <div id="pview"></div>
+      </section>
+      <section class="edu" id="formacion" aria-labelledby="mfo-t" data-enter>
+        <div class="eduh">
+          <h2 id="mfo-t" data-t>
+            Formación
+          </h2>
+          <p data-t>
+            Ingeniería en Sistemas de Información en la UTN FRRe, Resistencia. Entré en 2023, estoy en 4.º año y en 2026
+            sumé la pasantía en FlyRank y una beca en el laboratorio de la facultad.
+          </p>
+          <a class="facgo" href="/facultad/" data-t>
+            Ver la carrera materia por materia
+          </a>
+        </div>
+        <div class="edutl">
+          <ol class="eduyrs" aria-label="Cursando 4.º año de 5" data-ta="aria-label">
+            <li class="d" style="--i:0">
+              <b>1.º</b>
+              <span>2023</span>
+            </li>
+            <li class="d" style="--i:1">
+              <b>2.º</b>
+              <span>2024</span>
+            </li>
+            <li class="d" style="--i:2">
+              <b>3.º</b>
+              <span>2025</span>
+            </li>
+            <li class="now" style="--i:3">
+              <b data-t>4.º, ahora</b>
+              <span>2026</span>
+            </li>
+            <li style="--i:4">
+              <b>5.º</b>
+              <span>2027</span>
+            </li>
+          </ol>
+          <ul class="edumk">
+            <li class="up" style="--at:70%;--k:#1f6b4c">
+              <time datetime="2026-07" data-t>
+                jul. 2026
+              </time>
+              <a href="/flyrank/" data-t>
+                Pasantía en FlyRank AI
+              </a>
+            </li>
+            <li class="dn" style="--at:72%;--k:#183f31">
+              <time datetime="2026-08" data-t>
+                ago. 2026
+              </time>
+              <a href="/laboratorio/" data-t>
+                Becario del Laboratorio de Informática
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="how" id="como-trabajo" aria-labelledby="mh-t">
+        <div class="howh">
+          <div>
+            <h2 id="mh-t" data-t>
+              Cómo trabajo
+            </h2>
+            <p data-t>
+              Cada proyecto, de la facultad o propio, pasa por los mismos pasos, en vueltas cortas que se pueden mostrar
+              y corregir.
+            </p>
+          </div>
+          <button type="button" id="howgo" data-t>
+            Ver un ejemplo: SquatGym
+          </button>
+        </div>
+        <ol class="howline">
+          <li style="--k:0">
+            <span class="hd">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3h9l3 3v15H6z"></path>
+                <path d="M9 10h6M9 14h6M9 18h4"></path>
+              </svg>
+            </span>
+            <span class="hs" data-t>
+              Relevar
+            </span>
+            <b data-t>requisitos</b>
+            <small data-t>entender el problema, a quién le sirve y escribirlo</small>
+          </li>
+          <li style="--k:1">
+            <span class="hd">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="7" height="6" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="6" rx="1"></rect>
+                <path d="M6.5 10v4h7.5"></path>
+              </svg>
+            </span>
+            <span class="hs" data-t>
+              Diseñar
+            </span>
+            <b data-t>modelos</b>
+            <small data-t>casos de uso, arquitectura, datos y un prototipo</small>
+          </li>
+          <li style="--k:2">
+            <span class="hd">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"></path>
+              </svg>
+            </span>
+            <span class="hs" data-t>
+              Construir
+            </span>
+            <b data-t>git</b>
+            <small data-t>de a partes chicas, con control de versiones y revisión</small>
+          </li>
+          <li style="--k:3">
+            <span class="hd">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 12.5l5 5L20 6"></path>
+              </svg>
+            </span>
+            <span class="hs" data-t>
+              Probar
+            </span>
+            <b data-t>tests</b>
+            <small data-t>pruebas automáticas que corren con cada cambio</small>
+          </li>
+          <li style="--k:4">
+            <span class="hd">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 13h18v6H3z"></path>
+                <path d="M6 13V9h4v4M10 13V9h4v4M8 9V5h4v4"></path>
+              </svg>
+            </span>
+            <span class="hs" data-t>
+              Entregar
+            </span>
+            <b data-t>deploy</b>
+            <small data-t>un despliegue que se puede repetir sin sorpresas</small>
+          </li>
+        </ol>
+        <div class="howsp">
+          <div class="hscol hsbk">
+            <span data-t>Backlog</span>
+            <div class="hscards" aria-hidden="true">
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+            <small data-t>Lo que falta, ordenado por lo que más le sirve a quien lo va a usar.</small>
+          </div>
+          <div class="hsloop">
+            <svg
+              viewBox="0 0 220 220"
+              role="img"
+              aria-label="Un sprint: planificación, construcción con una reunión diaria, revisión y retrospectiva"
+              data-ta="aria-label"
+            >
+              <circle class="trk" cx="110" cy="110" r="76"></circle>
+              <circle class="arc" cx="110" cy="110" r="76" transform="rotate(-90 110 110)"></circle>
+              <circle class="trk2" cx="110" cy="110" r="32"></circle>
+              <g class="orb">
+                <circle cx="110" cy="34" r="6"></circle>
+              </g>
+              <g class="orb2">
+                <circle cx="110" cy="78" r="3.6"></circle>
+              </g>
+              <text class="c1" x="110" y="112" data-t>
+                Sprint
+              </text>
+              <text class="c2" x="110" y="128" data-t>
+                daily
+              </text>
+              <text x="110" y="20" data-t>
+                Planificación
+              </text>
+              <text x="200" y="114" data-t>
+                Construcción
+              </text>
+              <text x="110" y="208" data-t>
+                Revisión
+              </text>
+              <text x="20" y="114" data-t>
+                Retro
+              </text>
+            </svg>
+          </div>
+          <div class="hscol hsinc">
+            <span data-t>Incremento</span>
+            <div class="hscards" aria-hidden="true">
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+            <small data-t>Una parte que ya funciona y se puede mostrar al final de cada vuelta.</small>
+          </div>
+          <p data-t>
+            Me organizo con metodologías ágiles como Scrum: planifico qué entra en el sprint, hago un control corto cada
+            día, muestro lo terminado y ajusto cómo trabajo antes de la vuelta siguiente.
+          </p>
+        </div>
+      </section>
+      <section class="cmp" id="competencias" aria-labelledby="mcp-t">
+        <div class="cmph">
+          <h2 id="mcp-t" data-t>
+            Mapa de competencias
+          </h2>
+          <p data-t>
+            Las áreas en las que forma el título, según el perfil profesional de la carrera. Estoy en 4.º año.
+          </p>
+        </div>
+        <div class="cmpmap">
+          <svg class="cmplines" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="150" y1="150" x2="50" y2="50" style="--k:0"></line>
+            <line x1="150" y1="150" x2="150" y2="50" style="--k:1"></line>
+            <line x1="150" y1="150" x2="250" y2="50" style="--k:2"></line>
+            <line x1="150" y1="150" x2="250" y2="150" style="--k:3"></line>
+            <line x1="150" y1="150" x2="250" y2="250" style="--k:4"></line>
+            <line x1="150" y1="150" x2="150" y2="250" style="--k:5"></line>
+            <line x1="150" y1="150" x2="50" y2="250" style="--k:6"></line>
+            <line x1="150" y1="150" x2="50" y2="150" style="--k:7"></line>
+          </svg>
+          <ul class="cmpgrid">
+            <li class="cmpc" style="--k:0;grid-column:1;grid-row:1">
+              <button
+                type="button"
+                class="cmpb"
+                aria-pressed="false"
+                data-x="Relevé en equipo los requisitos de SquatGym y de EcoSys Vitales, antes de escribir una línea de código."
+                data-ta="data-x"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="4" y="5" width="16" height="15" rx="1.5"></rect>
+                  <path d="M4 10h16M9 3v4M15 3v4M8 14h3M13 14h3M8 17h3"></path>
+                </svg>
+                <b data-t>Planificación</b>
+                <small data-t>de los sistemas de información de una organización</small>
+                <span class="cmpm" data-t>
+                  En el plan: Sistemas y Procesos de Negocio, Análisis de Sistemas de Información y Administración de
+                  Sistemas de Información.
+                </span>
+              </button>
+            </li>
+            <li class="cmpc" style="--k:1;grid-column:2;grid-row:1">
+              <button
+                type="button"
+                class="cmpb"
+                aria-pressed="false"
+                data-x="Organizo cada proyecto en sprints cortos: planifico, muestro lo terminado y ajusto."
+                data-ta="data-x"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="9" cy="8" r="3"></circle>
+                  <path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"></path>
+                  <path d="M16 4v8M16 4l4 1.6-4 1.6"></path>
+                </svg>
+                <b data-t>Dirección de proyectos</b>
+                <small data-t>personas, tiempos y recursos en la ejecución</small>
+                <span class="cmpm" data-t>
+                  En el plan: Administración de Sistemas de Información, Gestión Gerencial y Proyecto Final.
+                </span>
+              </button>
+            </li>
+            <li class="cmpc" style="--k:2;grid-column:3;grid-row:1">
+              <button
+                type="button"
+                class="cmpb"
+                aria-pressed="false"
+                data-x="Diseñé SquatGym con casos de uso, su arquitectura y el patrón State."
+                data-ta="data-x"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="4" y="3" width="16" height="5" rx="1"></rect>
+                  <rect x="4" y="10" width="7" height="5" rx="1"></rect>
+                  <rect x="13" y="10" width="7" height="5" rx="1"></rect>
+                  <rect x="4" y="17" width="16" height="4" rx="1"></rect>
+                </svg>
+                <b data-t>Arquitectura</b>
+                <small data-t>estructura de los sistemas, eficiente y usable</small>
+                <span class="cmpm" data-t>
+                  En el plan: Diseño de Sistemas de Información, Desarrollo de Software e Ingeniería y Calidad de
+                  Software.
+                </span>
+              </button>
+            </li>
+            <li class="cmpc" style="--k:3;grid-column:3;grid-row:2">
+              <button
+                type="button"
+                class="cmpb"
+                aria-pressed="false"
+                data-x="En KernelFlow simulamos en grupo la memoria y la planificación de CPU de un sistema operativo."
+                data-ta="data-x"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 17c3 0 3-8 6-8s3 6 6 6 3-9 6-9"></path>
+                  <path d="M3 21h18"></path>
+                </svg>
+                <b data-t>Simulación</b>
+                <small data-t>modelos de simulación y sistemas expertos</small>
+                <span class="cmpm" data-t>
+                  En el plan: Simulación, Investigación Operativa e Inteligencia Artificial.
+                </span>
+              </button>
+            </li>
+            <li class="cmpc" style="--k:4;grid-column:3;grid-row:3">
+              <button
+                type="button"
+                class="cmpb"
+                aria-pressed="false"
+                data-x="Monitor NUMA muestra la RAM y la CPU de cada nodo NUMA, en Windows y en Linux."
+                data-ta="data-x"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="6" y="6" width="12" height="12" rx="1.5"></rect>
+                  <rect x="9.5" y="9.5" width="5" height="5"></rect>
+                  <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"></path>
+                </svg>
+                <b data-t>Hardware y software</b>
+                <small data-t>evaluar y elegir lo adecuado para cada sistema</small>
+                <span class="cmpm" data-t>
+                  En el plan: Arquitectura de Computadoras y Sistemas Operativos.
+                </span>
+              </button>
+            </li>
+            <li class="cmpc" style="--k:5;grid-column:2;grid-row:3">
+              <button
+                type="button"
+                class="cmpb"
+                aria-pressed="false"
+                data-x="En el laboratorio mantengo 7 aulas: instalaciones, licencias, usuarios y PCs listas para clases."
+                data-ta="data-x"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="5" r="2.2"></circle>
+                  <circle cx="5" cy="18" r="2.2"></circle>
+                  <circle cx="19" cy="18" r="2.2"></circle>
+                  <path d="M11 7l-5 9M13 7l5 9M7.2 18h9.6"></path>
+                </svg>
+                <b data-t>Recursos y redes</b>
+                <small data-t>uso eficiente de equipos, programas y redes</small>
+                <span class="cmpm" data-t>
+                  En el plan: Comunicación de Datos y Redes de Datos.
+                </span>
+              </button>
+            </li>
+            <li class="cmpc" style="--k:6;grid-column:1;grid-row:3">
+              <button
+                type="button"
+                class="cmpb"
+                aria-pressed="false"
+                data-x="Contraseñas con hash, tokens que vencen y secretos fuera del código, como cuento más abajo."
+                data-ta="data-x"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3l8 3v6c0 4.6-3.4 8-8 9-4.6-1-8-4.4-8-9V6z"></path>
+                  <path d="M8.5 12l2.5 2.5 4.5-5"></path>
+                </svg>
+                <b data-t>Seguridad y privacidad</b>
+                <small data-t>normas para cuidar los datos y el acceso</small>
+                <span class="cmpm" data-t>
+                  En el plan: Seguridad en los Sistemas de Información y Legislación.
+                </span>
+              </button>
+            </li>
+            <li class="cmpc" style="--k:7;grid-column:1;grid-row:2">
+              <button
+                type="button"
+                class="cmpb"
+                aria-pressed="false"
+                data-x="Audité el rendimiento de Cursada y bajé su desplazamiento de diseño de 0,457 a 0."
+                data-ta="data-x"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="10.5" cy="10.5" r="6"></circle>
+                  <path d="M15 15l5.5 5.5M8 10.5l1.8 1.8 3.2-3.6"></path>
+                </svg>
+                <b data-t>Auditoría y pericias</b>
+                <small data-t>evaluaciones técnicas, arbitrajes y tasaciones</small>
+                <span class="cmpm" data-t>
+                  En el plan: Ingeniería y Calidad de Software, Legislación y Seguridad en los Sistemas de Información.
+                </span>
+              </button>
+            </li>
+            <li class="cmpcore" style="grid-column:2;grid-row:2">
+              <svg class="utn" viewBox="0 0 100 100" role="img" aria-label="Logo de la UTN" data-ta="aria-label">
+                <circle class="ur" cx="50" cy="50" r="46"></circle>
+                <g class="ug" transform="translate(50 50) scale(.278) translate(-148 -136)">
+                  <path
+                    fill-rule="evenodd"
+                    d="M63.5 28V33A84.5 93.5 0 0 0 232.5 33V28ZM100.6 28A47.5 60 0 0 0 195.4 28ZM63.5 244V239A84.5 93.5 0 0 1 232.5 239V244ZM100.6 244A47.5 60 0 0 1 195.4 244Z"
+                  ></path>
+                  <path d="M128 28H168V244H128ZM63 116H233V156H63Z"></path>
+                </g>
+              </svg>
+              <div class="cmpdef">
+                <b data-t>Ingeniería en Sistemas de Información</b>
+                <small data-t>UTN Facultad Regional Resistencia, plan 2023</small>
+                <span class="cmphint" data-t>
+                  Tocá una competencia para ver dónde la practico.
+                </span>
+              </div>
+              <div class="cmpsel" aria-live="polite"></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="sgp" id="seguridad" aria-labelledby="ms-t">
+        <div class="sgph">
+          <svg class="sgpsh" viewBox="0 0 48 48" aria-hidden="true">
+            <circle class="ring" cx="24" cy="24" r="21"></circle>
+            <path d="M24 9l12 4.5v8.5c0 7-5 12-12 14-7-2-12-7-12-14v-8.5z"></path>
+            <path d="M18.5 23.5l4 4 7-7.5"></path>
+          </svg>
+          <div>
+            <h2 id="ms-t" data-t>
+              Seguridad y privacidad
+            </h2>
+            <p data-t>Lo que cuido en cada proyecto, desde el primer commit.</p>
+          </div>
+        </div>
+        <ul class="sgpl">
+          <li style="--k:0">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="1.5"></rect>
+              <path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"></path>
+            </svg>
+            <b data-t>Contraseñas con hash</b>
+            <small data-t>nunca se guardan en texto plano.</small>
+          </li>
+          <li style="--k:1">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="13" r="7.5"></circle>
+              <path d="M12 9v4l2.5 2M9.5 2.5h5"></path>
+            </svg>
+            <b data-t>Tokens que vencen</b>
+            <small data-t>en las rutas que cambian datos.</small>
+          </li>
+          <li style="--k:2">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="8" cy="15" r="4"></circle>
+              <path d="M11 12l8-8M16 7l2 2M14 9l2 2"></path>
+            </svg>
+            <b data-t>Secretos fuera del código</b>
+            <small data-t>las claves van en variables de entorno, no en el repositorio.</small>
+          </li>
+          <li style="--k:3">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"></path>
+              <circle cx="12" cy="12" r="2.5"></circle>
+              <path d="M4 4l16 16"></path>
+            </svg>
+            <b data-t>Solo los datos necesarios</b>
+            <small data-t>y nada sensible en los registros.</small>
+          </li>
+          <li style="--k:4">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h16M4 12h10M4 18h7"></path>
+              <path d="M15 17l2 2 4-4.5"></path>
+            </svg>
+            <b data-t>Entradas validadas</b>
+            <small data-t>todo lo que llega se revisa antes de usarse.</small>
+          </li>
+        </ul>
+      </section>
+      <section class="intern" id="pasantia" aria-labelledby="mf-t">
+        <div class="iphead">
+          <h2 id="mf-t" data-t>
+            Experiencia en pasantías
+          </h2>
+          <p data-t>
+            Una pasantía de ingeniería con IA, a ritmo propio desde julio de 2026. Cada trayecto pide cinco tareas y un
+            proyecto final aceptado, y completé los tres.
+          </p>
+          <a class="go" href="/flyrank/" data-t>
+            Ver la pasantía
+          </a>
+        </div>
+        <ol class="itracks">
+          <li>
+            <a href="/flyrank/#tr-fluency" style="--d:#80550c">
+              <span class="mini m-chain" aria-hidden="true">
+                <i style="--i:0"></i>
+                <i style="--i:1"></i>
+                <i style="--i:2"></i>
+                <i style="--i:3"></i>
+                <i style="--i:4"></i>
+                <i style="--i:5"></i>
+              </span>
+              <span>
+                <b data-t>AI Fluency</b>
+                <small data-t>Completo el 7 de octubre de 2026</small>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/flyrank/#tr-backend" style="--d:#2f4fa8">
+              <span class="mini m-stack" aria-hidden="true">
+                <i style="--i:0"></i>
+                <i style="--i:1"></i>
+                <i style="--i:2"></i>
+                <i style="--i:3"></i>
+                <i style="--i:4"></i>
+              </span>
+              <span>
+                <b data-t>Backend AI Engineering</b>
+                <small data-t>Completo el 16 de octubre de 2026</small>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/flyrank/#tr-frontend" style="--d:#6b3a8a">
+              <span class="mini m-leds" aria-hidden="true">
+                <i style="--i:0"></i>
+                <i style="--i:1"></i>
+                <i style="--i:2"></i>
+                <i style="--i:3"></i>
+                <i style="--i:4"></i>
+                <i style="--i:5"></i>
+              </span>
+              <span>
+                <b data-t>Front-end AI Engineering</b>
+                <small data-t>Completo el 7 de diciembre de 2026</small>
+              </span>
+            </a>
+          </li>
+        </ol>
+      </section>
+      <section class="certbox" id="certificados" aria-labelledby="mc2-t">
+        <div class="chead">
+          <h2 id="mc2-t" data-t>
+            Certificados
+          </h2>
+          <p data-t>27 cursos y certificados, cada uno con su verificación, en una carpeta por quién los emite.</p>
+        </div>
+        <div class="folds" id="folds" role="group" aria-label="Carpetas de certificados" data-ta="aria-label"></div>
+        <div class="cpanel" id="cpanel">
+          <div>
+            <div class="cphead">
+              <b id="cpt"></b>
+              <span class="cnav">
+                <button type="button" id="cprev" aria-label="Ver los anteriores" data-ta="aria-label">
+                  ‹
+                </button>
+                <button type="button" id="cnext" aria-label="Ver los siguientes" data-ta="aria-label">
+                  ›
+                </button>
+                <button type="button" class="cpx" id="cpx" data-t>
+                  Cerrar carpeta
+                </button>
+              </span>
+            </div>
+            <div
+              class="cstrip"
+              id="clist"
+              tabindex="0"
+              role="region"
+              aria-label="Certificados de la carpeta abierta"
+              data-ta="aria-label"
+            ></div>
+          </div>
+        </div>
+      </section>
+      <section class="labx" id="laboratorio" aria-labelledby="ml-t">
+        <div>
+          <h2 id="ml-t" data-t>
+            Laboratorio de Informática
+          </h2>
+          <p data-t>
+            Becario del área de Informática de la UTN FRRe desde agosto de 2026, con la beca Manuel Belgrano. Mantengo
+            las 7 aulas informáticas, de la 1.1 a la 1.6 y el Aula VC: instalaciones, licencias, usuarios y PCs listas
+            para clases, hackathons y exámenes.
+          </p>
+          <a class="go" href="/laboratorio/" data-t>
+            Ver el laboratorio
+          </a>
+        </div>
+        <div id="lxmini" aria-hidden="true"></div>
+      </section>
+      <section class="close" id="contacto" aria-labelledby="mc-t">
+        <svg class="cnet" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+          <path class="ln" d="M140.0 240.0 L500 500" pathLength="1" style="--dl:0s"></path>
+          <path class="ln" d="M860.0 240.0 L500 500" pathLength="1" style="--dl:.15s"></path>
+          <path class="ln" d="M140.0 780.0 L500 500" pathLength="1" style="--dl:.3s"></path>
+          <path class="ln" d="M860.0 780.0 L500 500" pathLength="1" style="--dl:.45s"></path>
+          <path class="ln" d="M140 240 L860 240" pathLength="1" style="--dl:.6s"></path>
+          <path class="ln" d="M140 780 L860 780" pathLength="1" style="--dl:.7s"></path>
+          <path class="sp" d="M500 500 L140.0 240.0" pathLength="1" style="--g:#6b8fff;--dl:0s"></path>
+          <path class="sp" d="M500 500 L860.0 240.0" pathLength="1" style="--g:#db6659;--dl:.15s"></path>
+          <path class="sp" d="M500 500 L140.0 780.0" pathLength="1" style="--g:#c285eb;--dl:.3s"></path>
+          <path class="sp" d="M500 500 L860.0 780.0" pathLength="1" style="--g:#a3c75c;--dl:.45s"></path>
+        </svg>
+        <span class="cn" style="--x:14%;--y:24%;--g:#6b8fff;--dl:0s"></span>
+        <span class="cnl" style="--x:14%;--y:24%" data-t>
+          Backend
+        </span>
+        <span class="cn" style="--x:86%;--y:24%;--g:#db6659;--dl:.15s"></span>
+        <span class="cnl" style="--x:86%;--y:24%" data-t>
+          Sistemas
+        </span>
+        <span class="cn" style="--x:14%;--y:78%;--g:#c285eb;--dl:.3s"></span>
+        <span class="cnl" style="--x:14%;--y:78%" data-t>
+          Frontend
+        </span>
+        <span class="cn" style="--x:86%;--y:78%;--g:#a3c75c;--dl:.45s"></span>
+        <span class="cnl" style="--x:86%;--y:78%" data-t>
+          Facultad
+        </span>
+        <div class="cbody">
+          <h2 id="mc-t" data-t>
+            ¿Hablamos?
+          </h2>
+          <p class="clede" data-t>
+            Si querés comentarme algo de un proyecto, preguntarme cómo hice algo o avisarme de un error en el sitio,
+            escribime. Respondo yo.
+          </p>
+          <div class="mail">
+            <a href="mailto:braianwolkowyski2005@gmail.com" id="mailA" data-t>
+              braianwolkowyski2005@gmail.com
+            </a>
+            <button type="button" class="copy" id="copyM">
+              <svg class="cp" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+                <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path>
+              </svg>
+              <svg class="ck" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+              </svg>
+              <span data-t>Copiar correo</span>
+            </button>
+          </div>
+          <p class="cstat" id="cstat" role="status" aria-live="polite"></p>
+          <dl class="cfacts">
+            <div>
+              <dt data-t>Desde</dt>
+              <dd data-t>Resistencia, Chaco, Argentina</dd>
+            </div>
+            <div>
+              <dt data-t>Hora local</dt>
+              <dd data-t>
+                <time id="ltime">--:--</time> (UTC−3)
+              </dd>
+            </div>
+          </dl>
+          <ul class="clinks">
+            <li>
+              <a href="https://github.com/wolkowyski" data-t>
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/wolkowyski/" data-t>
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href="/cv/braian-wolkowyski-cv-es.pdf" hreflang="es" data-t>
+                CV en español (PDF)
+              </a>
+            </li>
+            <li>
+              <a href="/cv/braian-wolkowyski-cv-en.pdf" hreflang="en" data-t>
+                CV en inglés (PDF)
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+  <script is:inline set:html={transitions} />
+  <script>
+    import "../../scripts/theme.js";
+    import "../../scripts/pill.js";
+    import "../../scripts/reveal.js";
+    import "../../scripts/projects-map.js";
+    import "../../scripts/hero.js";
+    import "../../scripts/competencies.js";
+    import "../../scripts/certificates.js";
+    import "../../scripts/home-contact.js";
+    import "../../scripts/home-lab.js";
+  </script>
+</Base>

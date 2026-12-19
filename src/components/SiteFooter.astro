@@ -1,0 +1,27 @@
+---
+// Footer of the home page and of About, Projects and Contact. The date is the last commit's, read when the site is built.
+import { updatedOn } from "../lib/updated";
+interface Props {
+  lang: "es" | "en";
+}
+const { lang } = Astro.props;
+---
+
+<footer class="sfoot">
+  <div data-th>
+    <b>Braian Wolkowyski</b>Ingeniería en Sistemas, UTN FRRe
+  </div>
+  <p id="updated">{updatedOn(lang)}</p>
+  <p data-t>Sin cookies ni analíticas: el sitio no registra quién lo visita.</p>
+  <p data-th>
+    Hecho a mano con Astro. <a href="https://github.com/wolkowyski/wolkowyski.github.io">Ver el código fuente</a>
+  </p>
+  <nav class="fnav" aria-label="Pie" data-ta="aria-label">
+    <button type="button" class="langb" data-lang-switch="long">
+      English
+    </button>
+    <a href="#top" data-t>
+      Volver arriba
+    </a>
+  </nav>
+</footer>

@@ -1,6 +1,4 @@
-// English versions of the Spanish texts in the four pages, keyed by the Spanish text.
-// Write the page in Spanish, then add its English here; the tests fail on any text left out.
-window.EN = {
+{
   "Braian Wolkowyski, desarrollador backend": "Braian Wolkowyski, backend developer",
   "Saltar al contenido": "Skip to content",
   "Braian Wolkowyski": "Braian Wolkowyski",
@@ -125,7 +123,7 @@ window.EN = {
   "Sin cookies ni analíticas: el sitio no registra quién lo visita.": "No cookies or analytics: the site does not record who visits it.",
   "Volver arriba": "Back to top",
   "<b>Braian Wolkowyski</b>Ingeniería en Sistemas, UTN FRRe": "<b>Braian Wolkowyski</b>Information Systems Engineering, UTN FRRe",
-  "Hecho a mano, sin frameworks. <a href=\"https://github.com/wolkowyski/wolkowyski.github.io\">Ver el código fuente</a>": "Handmade, no frameworks. <a href=\"https://github.com/wolkowyski/wolkowyski.github.io\">View the source code</a>",
+  "Hecho a mano con Astro. <a href=\"https://github.com/wolkowyski/wolkowyski.github.io\">Ver el código fuente</a>": "Handmade with Astro. <a href=\"https://github.com/wolkowyski/wolkowyski.github.io\">View the source code</a>",
   "Estudiante de 4.º año de Ingeniería en Sistemas en la UTN FRRe. Backend, herramientas de sistemas e interfaces, con 16 proyectos en cuatro áreas y una pasantía en FlyRank AI.": "4th-year Information Systems Engineering student at UTN FRRe. Backend, systems tools and interfaces, with 16 projects in four areas and an internship at FlyRank AI.",
   "Portada": "Cover",
   "Principal": "Main",
@@ -563,7 +561,7 @@ window.EN = {
   "Pantalla principal de Cursada con las materias de ejemplo: Esta semana estudiá esto cuenta 7 días al primer parcial de Bases de Datos y lista sus unidades.": "Cursada's main screen with the example subjects: This week study this counts 7 days to the first Bases de Datos exam and lists its units.",
   "Documentación Swagger de CompetitorWatch API con las rutas de salud, autenticación e ingesta del catálogo.": "CompetitorWatch API Swagger docs with the health, authentication and catalog ingestion routes.",
   "Captura real de la documentación Swagger de la API.": "Real screenshot of the API's Swagger docs.",
-"En el plan: Sistemas y Procesos de Negocio, Análisis de Sistemas de Información y Administración de Sistemas de Información.": "In the curriculum: Systems and Business Processes, Information Systems Analysis and Information Systems Management.",
+  "En el plan: Sistemas y Procesos de Negocio, Análisis de Sistemas de Información y Administración de Sistemas de Información.": "In the curriculum: Systems and Business Processes, Information Systems Analysis and Information Systems Management.",
   "Relevé en equipo los requisitos de SquatGym y de EcoSys Vitales, antes de escribir una línea de código.": "I gathered the requirements of SquatGym and EcoSys Vitales with my team, before writing a line of code.",
   "En el plan: Administración de Sistemas de Información, Gestión Gerencial y Proyecto Final.": "In the curriculum: Information Systems Management, Executive Management and Final Project.",
   "Organizo cada proyecto en sprints cortos: planifico, muestro lo terminado y ajusto.": "I organize every project in short sprints: I plan, show what is done and adjust.",
@@ -589,7 +587,6 @@ window.EN = {
   "Esta dirección no lleva a ninguna página del portfolio. Puede que la página haya cambiado de lugar o que el enlace tenga un error.": "This address does not lead to any page of the portfolio. The page may have moved, or the link may have a typo.",
   "Volver al inicio": "Back to the home page",
   "Cuatro nodos conectados y un quinto que falta": "Four connected nodes and a fifth one that is missing",
-  // Sobre mí, Proyectos y Contacto
   "Sobre mí, Braian Wolkowyski": "About me, Braian Wolkowyski",
   "Quién soy, mi recorrido en Ingeniería en Sistemas en la UTN FRRe, la Huawei ICT Competition y mis certificados.": "Who I am, my path through Systems Engineering at UTN FRRe, the Huawei ICT Competition and my certificates.",
   "Recorrido": "Path",
@@ -621,16 +618,16 @@ window.EN = {
   "dic.": "Dec",
   "principios": "early in the year",
   "Entré a Ingeniería en Sistemas de Información en la UTN Facultad Regional Resistencia.": "I started Information Systems Engineering at UTN Facultad Regional Resistencia.",
-  "Para estudiar, hice <a href=\"../proyectos/#p-listas\">Listas enlazadas, paso a paso</a> y empecé el <a href=\"../proyectos/#p-aed\">Archivo de Algoritmos</a>.": "To study, I built <a href=\"../proyectos/#p-listas\">Linked lists, step by step</a> and started the <a href=\"../proyectos/#p-aed\">Algorithms archive</a>.",
+  "Para estudiar, hice <a href=\"/proyectos/#p-listas\">Listas enlazadas, paso a paso</a> y empecé el <a href=\"/proyectos/#p-aed\">Archivo de Algoritmos</a>.": "To study, I built <a href=\"/proyectos/#p-listas\">Linked lists, step by step</a> and started the <a href=\"/proyectos/#p-aed\">Algorithms archive</a>.",
   "<b>Yo puedo programar</b>, de Junior Achievement con Microsoft, 16 h.": "<b>Yo puedo programar</b> (I can code), by Junior Achievement with Microsoft, 16 h.",
-  "<a href=\"../proyectos/#p-conquista\">La Conquista</a>, un juego de preguntas en Pharo, en equipo de 4.": "<a href=\"../proyectos/#p-conquista\">La Conquista</a>, a trivia game in Pharo, in a team of 4.",
-  "<a href=\"../proyectos/#p-ssl\">Lexer y parser de JSON</a>, en equipo de 4.": "<a href=\"../proyectos/#p-ssl\">JSON lexer and parser</a>, in a team of 4.",
+  "<a href=\"/proyectos/#p-conquista\">La Conquista</a>, un juego de preguntas en Pharo, en equipo de 4.": "<a href=\"/proyectos/#p-conquista\">La Conquista</a>, a trivia game in Pharo, in a team of 4.",
+  "<a href=\"/proyectos/#p-ssl\">Lexer y parser de JSON</a>, en equipo de 4.": "<a href=\"/proyectos/#p-ssl\">JSON lexer and parser</a>, in a team of 4.",
   "<b>Desarrollo Web</b> en el Informatorio de Chaco: Python, Django y SQL, 200 h.": "<b>Web Development</b> at Informatorio, Chaco: Python, Django and SQL, 200 h.",
-  "Empecé la pasantía de ingeniería con IA en <a href=\"../flyrank/\">FlyRank AI</a>.": "I started the AI engineering internship at <a href=\"../flyrank/\">FlyRank AI</a>.",
+  "Empecé la pasantía de ingeniería con IA en <a href=\"/flyrank/\">FlyRank AI</a>.": "I started the AI engineering internship at <a href=\"/flyrank/\">FlyRank AI</a>.",
   "<b>20 certificados</b> de Anthropic Academy, sobre la API de Claude, MCP y Claude Code.": "<b>20 certificates</b> from Anthropic Academy, on the Claude API, MCP and Claude Code.",
-  "Becario del <a href=\"../laboratorio/\">Laboratorio de Informática</a>, con la beca Manuel Belgrano.": "Student assistant at the <a href=\"../laboratorio/\">Computer Lab</a>, with the Manuel Belgrano scholarship.",
+  "Becario del <a href=\"/laboratorio/\">Laboratorio de Informática</a>, con la beca Manuel Belgrano.": "Student assistant at the <a href=\"/laboratorio/\">Computer Lab</a>, with the Manuel Belgrano scholarship.",
   "Completé los tres trayectos de FlyRank: AI Fluency, Backend AI Engineering y Front-end AI Engineering.": "I completed the three FlyRank tracks: AI Fluency, Backend AI Engineering and Front-end AI Engineering.",
-  "12 de los <a href=\"../proyectos/\">16 proyectos</a> son de este año, entre ellos KernelFlow, SquatGym y Monitor NUMA.": "12 of the <a href=\"../proyectos/\">16 projects</a> are from this year, among them KernelFlow, SquatGym and NUMA Monitor.",
+  "12 de los <a href=\"/proyectos/\">16 proyectos</a> son de este año, entre ellos KernelFlow, SquatGym y Monitor NUMA.": "12 of the <a href=\"/proyectos/\">16 projects</a> are from this year, among them KernelFlow, SquatGym and NUMA Monitor.",
   "Me inscribí en la <a href=\"#participaciones\">Huawei ICT Competition</a> con el equipo larperOS.": "I signed up for the <a href=\"#participaciones\">Huawei ICT Competition</a> with the larperOS team.",
   "Las competencias de la Huawei ICT Competition.": "The Huawei ICT Competition rounds.",
   "Competencias y actividades fuera de la cursada.": "Competitions and activities outside of class.",
@@ -678,7 +675,6 @@ window.EN = {
   "Captura {n}": "Screenshot {n}",
   "Ver el proyecto": "See the project",
   "Ver el proyecto y sus {n} capturas": "See the project and its {n} screenshots",
-  // Texto alternativo de las capturas de cada proyecto
   "Swagger UI con las rutas de ingesta, consulta y seguimiento de precios": "Swagger UI with the ingestion, query and price-tracking endpoints",
   "Resumen": "Overview",
   "Memoria": "Memory",
@@ -713,5 +709,5 @@ window.EN = {
   "Árbol sintáctico de un documento válido": "Syntax tree of a valid document",
   "Tabla de tokens": "Token table",
   "Error sintáctico con línea y columna": "Syntax error with line and column",
-  "La búsqueda binaria del ejercicio 3.7 en pseudocódigo y su versión en C compilada y ejecutada": "The binary search of exercise 3.7 in pseudocode and its C version, compiled and run",
-};
+  "La búsqueda binaria del ejercicio 3.7 en pseudocódigo y su versión en C compilada y ejecutada": "The binary search of exercise 3.7 in pseudocode and its C version, compiled and run"
+}
