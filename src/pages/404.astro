@@ -1,0 +1,84 @@
+---
+// GitHub Pages serves this one file for every address that does not exist, in both languages:
+// it is built in Spanish with the English text beside it (data-en), and the script below picks one.
+import Base from "../layouts/Base.astro";
+import "../styles/not-found.css";
+---
+
+<Base
+  lang="es"
+  page=""
+  title="Nodo no encontrado, Braian Wolkowyski"
+  description=""
+  ogTitle=""
+  ogDescription=""
+  darkTop
+  noindex
+  dual
+>
+  <div class="nf">
+    <canvas id="nftopo" aria-hidden="true"></canvas>
+    <header class="nftop">
+      <a href="/" data-t>
+        Braian Wolkowyski
+      </a>
+      <button type="button" class="langb" data-lang-switch="">
+        EN
+      </button>
+    </header>
+    <main id="main" class="nfm">
+      <div>
+        <h1 data-t>Nodo no encontrado</h1>
+        <p data-t>
+          Esta dirección no lleva a ninguna página del portfolio. Puede que la página haya cambiado de lugar o que el
+          enlace tenga un error.
+        </p>
+        <ul class="nfl">
+          <li>
+            <a href="/" style="--c:#eef2ef" data-t>
+              Volver al inicio
+            </a>
+          </li>
+          <li>
+            <a href="/#proyectos" style="--c:#6b8fff" data-t>
+              Proyectos
+            </a>
+          </li>
+          <li>
+            <a href="/flyrank/" style="--c:#c285eb" data-t>
+              Pasantía en FlyRank AI
+            </a>
+          </li>
+          <li>
+            <a href="/facultad/" style="--c:#a3c75c" data-t>
+              Facultad
+            </a>
+          </li>
+          <li>
+            <a href="/laboratorio/" style="--c:#db6659" data-t>
+              Laboratorio
+            </a>
+          </li>
+        </ul>
+      </div>
+      <svg
+        class="nfg"
+        id="nfg"
+        viewBox="0 0 520 440"
+        role="img"
+        aria-label="Cuatro nodos conectados y un quinto que falta"
+        data-ta="aria-label"
+      >
+        <g id="nflinks"></g>
+        <g id="nfnodes"></g>
+        <circle class="hole" id="nfhole" cx="380" cy="300" r="54" />
+        <text id="nftext" x="380" y="312" text-anchor="middle">
+          404
+        </text>
+      </svg>
+    </main>
+  </div>
+  <script>
+    import "../scripts/not-found.js";
+  </script>
+</Base>

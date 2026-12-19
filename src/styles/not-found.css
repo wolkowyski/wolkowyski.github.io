@@ -1,0 +1,225 @@
+/* The 404 page: four nodes and the hole where the fifth should be, always on the dark background. */
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #0e1311;
+  color: #eef2ef;
+}
+
+.nf {
+  position: relative;
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  font-family: "Schibsted Grotesk", system-ui, sans-serif;
+}
+
+.nf canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.nftop {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px clamp(20px, 5vw, 56px);
+}
+
+.nftop a,
+.nftop .langb {
+  color: #eef2ef;
+  font-weight: 700;
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nftop .langb {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.nfm {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+  padding: 0 clamp(20px, 5vw, 56px) 56px;
+  max-width: 1240px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+.nfm h1 {
+  font-size: clamp(44px, 7vw, 92px);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  font-weight: 850;
+  margin: 0 0 20px;
+}
+
+.nfm p {
+  font-size: 19px;
+  line-height: 1.5;
+  color: #b9c2bc;
+  max-width: 34em;
+  margin: 0 0 28px;
+}
+
+.nfl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nfl a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #eef2ef33;
+  border-radius: 3px;
+  color: #eef2ef;
+  text-decoration: none;
+  font-weight: 650;
+  background: #0e1311b3;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.2s;
+}
+
+.nfl a::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c, #eef2ef);
+  box-shadow: 0 0 12px var(--c, #eef2ef);
+}
+
+.nfl a:hover,
+.nfl a:focus-visible {
+  border-color: var(--c, #eef2ef);
+  background: #151c19;
+  transform: translateY(-2px);
+}
+
+.nfl a:first-child {
+  background: #eef2ef;
+  color: #0e1311;
+}
+
+.nfg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.nfg .lk {
+  fill: none;
+  stroke: #eef2ef;
+  stroke-opacity: 0.28;
+  stroke-width: 1.6;
+}
+
+.nfg .lost {
+  fill: none;
+  stroke: #eef2ef;
+  stroke-opacity: 0.55;
+  stroke-width: 1.6;
+  stroke-dasharray: 4 9;
+  animation: nfdash 1.6s linear infinite;
+}
+
+.nfg .nd {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nfpulse 3.4s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+
+.nfg .hole {
+  fill: #0e1311;
+  stroke: #eef2ef;
+  stroke-width: 2;
+  stroke-dasharray: 6 7;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nfspin 14s linear infinite;
+}
+
+.nfg text {
+  fill: #eef2ef;
+  font:
+    800 34px "Schibsted Grotesk",
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.nfg .lbl {
+  fill: #b9c2bc;
+  font:
+    600 15px "Schibsted Grotesk",
+    system-ui,
+    sans-serif;
+  letter-spacing: 0;
+}
+
+@keyframes nfdash {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+@keyframes nfpulse {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes nfspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (width <= 820px) {
+  .nfm {
+    grid-template-columns: 1fr;
+  }
+
+  .nfg {
+    max-width: 420px;
+    order: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nfg * {
+    animation: none !important;
+  }
+
+  .nfl a {
+    transition: none;
+  }
+}
