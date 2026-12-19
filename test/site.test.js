@@ -128,6 +128,10 @@ async function open(browser, url, lang, options = {}) {
     const ld = await page.$eval('script[type="application/ld+json"]', (s) => s.textContent);
     let person = null; try { person = JSON.parse(ld); } catch (e) { /* checked below */ }
     check(person && person["@type"] === "Person" && !/@/.test(JSON.stringify(person.email || "")), "the search engine card is valid JSON and has no email");
+    await page.goto(PAGES[0][1] + "#academy");
+    await page.waitForTimeout(1500);
+    const academyLink = await page.evaluate(() => ({ open: document.querySelector('#folds [data-pile="an"]').getAttribute("aria-expanded"), top: Math.round(document.getElementById("certificados").getBoundingClientRect().top) }));
+    check(academyLink.open === "true" && Math.abs(academyLink.top) < 200, "#academy (the link in the CV and the GitHub profile) opens the Anthropic Academy folder", JSON.stringify(academyLink));
     await page.goto(PAGES[0][1] + "#p-vitales");
     await page.waitForTimeout(700);
     check(/EcoSys Vitales/.test(await page.textContent("#pview")) && (await page.locator('#pview .row[aria-pressed="true"]').count()) === 1, "#p-vitales opens that project");

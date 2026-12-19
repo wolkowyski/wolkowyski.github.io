@@ -566,6 +566,10 @@ onScroll();update();
  $("#cprev").addEventListener("click",()=>list.scrollBy({left:-list.clientWidth*.8,behavior:RM()?"auto":"smooth"}));
  $("#cnext").addEventListener("click",()=>list.scrollBy({left:list.clientWidth*.8,behavior:RM()?"auto":"smooth"}));
  $("#cpx").addEventListener("click",()=>{const f=folds.querySelector('[data-pile="'+cur+'"]');show("");if(f)f.focus();});
+ /* #academy, el enlace del CV y del perfil de GitHub, abre la carpeta de Anthropic Academy */
+ const academy=jump=>{if(location.hash!=="#academy")return;show("an");const top=docTop($("#certificados"))-70;scrollTo({top,behavior:RM()||jump?"auto":"smooth"});};
+ addEventListener("hashchange",()=>academy(false));
+ if(location.hash==="#academy")requestAnimationFrame(()=>academy(true));
 })();
 
 if($("#lxmini"))$("#lxmini").innerHTML=labSVG("lqh1",false).replace('class="lqsvg"','class="lqsvg lxmap"');
