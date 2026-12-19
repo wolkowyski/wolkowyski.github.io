@@ -1078,3 +1078,66 @@ background:var(--c-card2);border:1px solid var(--rule);border-left:3px solid col
 @media (min-width:701px) and (max-width:980px){
  .dock .ni .nt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
+
+/* ================= monograma, barra fija e índice (atributos data-mono, data-bar y data-idx del body) ================= */
+.me .mono{display:none;width:34px;height:34px;overflow:visible;flex:none}
+.me .mono .r0{fill:var(--c-card);stroke:var(--c-rule);stroke-width:2.5}
+.me .mono text{font:860 46px var(--sans);letter-spacing:-.05em;fill:var(--c-ink)}
+.me .mono .d{fill:var(--c);filter:drop-shadow(0 0 4px var(--c))}
+body[data-mono] .me{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+body[data-mono] .me .mono{display:block}
+body[data-mono=A] .me .met{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body[data-mono=B] .me .met{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .4s cubic-bezier(.2,.7,.2,1),opacity .25s}
+body[data-mono=B] .me:hover .met,body[data-mono=B] .me:focus-visible .met{max-width:200px;opacity:1}
+@media (prefers-reduced-motion:reduce){body[data-mono=B] .me .met{transition:none}}
+
+.hfloat{position:fixed;z-index:38;top:0;left:0;right:0;margin:0;background:color-mix(in srgb,var(--c-bg) 82%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--c-rule);transform:translateY(-105%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.7,.2,1),visibility 0s .32s}
+body[data-bar=B].bar-out .hfloat,body[data-bar=A].bar-out.bar-up .hfloat{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+.hzone{display:none;position:fixed;z-index:37;top:0;left:0;right:0;height:16px}
+body[data-bar=A].bar-out .hzone{display:block}
+.dock .nx,.dock .nsec{display:none}
+.dock .nlang{font:inherit;font-size:13.5px;font-weight:650;min-width:40px;min-height:38px;padding:0 8px;border:0;border-radius:999px;background:none;color:inherit;cursor:pointer}
+.dock .nlang:hover,.dock .nx .thb:hover{background:color-mix(in srgb,var(--c-ink) 8%,transparent)}
+.dock .nx .thb{width:38px;height:38px;margin:0}
+@media (prefers-reduced-motion:reduce){.hfloat{transition:none}}
+
+.toc,.secchip{display:none}
+@media (min-width:1100px){
+ body[data-idx=A].has-idx .toc{display:block;position:fixed;z-index:30;left:max(10px,calc(var(--gut) - 34px));top:50%;transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity .3s}
+ body[data-idx=A].idx-on .toc{opacity:1;pointer-events:auto}
+}
+.toc ol{list-style:none;margin:0;padding:10px 12px 10px 8px;display:flex;flex-direction:column;gap:2px;border-radius:14px;transition:background .25s,box-shadow .25s}
+.toc a{display:flex;align-items:center;gap:10px;min-height:26px;text-decoration:none;color:var(--c-gr);font-size:13px;white-space:nowrap}
+.toc i{display:block;width:12px;height:2px;border-radius:2px;background:currentColor;opacity:.45;transition:width .25s,opacity .25s,background .25s}
+.toc span{opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s;pointer-events:none}
+.toc a[aria-current] {color:var(--c-ink);font-weight:650}
+.toc a[aria-current] i{width:24px;opacity:1;background:var(--c-acc)}
+.toc:hover ol,.toc:focus-within ol{background:color-mix(in srgb,var(--c-card) 92%,transparent);box-shadow:0 10px 40px -18px #0006;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.toc:hover span,.toc:focus-within span,.toc.flash a[aria-current] span{opacity:1;transform:none;pointer-events:auto}
+.toc a:hover{color:var(--c-ink)}
+body[data-idx=C].has-idx .secchip{display:flex;position:fixed;z-index:30;left:var(--gut);top:74px;margin:0;gap:10px;align-items:baseline;padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--c-card) 90%,transparent);border:1px solid var(--c-rule);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:13.5px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .3s,transform .3s}
+.secchip span{font-family:var(--mono);font-size:12px;color:var(--c-gr)}
+body[data-idx=C] .secchip.show{opacity:1;transform:none}
+@media (max-width:700px){body[data-idx=C].has-idx .secchip{top:12px}}
+@media (prefers-reduced-motion:reduce){.toc,.toc i,.toc span,.secchip{transition:none}}
+
+/* idioma, tema y sección dentro de la píldora: entran sin saltos; data-anim elige cómo (A se despliega, B entra desde la derecha, C brota) */
+.me .mono .dots{transform-origin:60px 60px;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+body[data-monofx] .me:hover .mono .dots,body[data-monofx] .me:focus-visible .mono .dots{transform:rotate(90deg)}
+body[data-monofx] .me:hover .mono .d{filter:drop-shadow(0 0 7px var(--c))}
+body[data-bar=C] .dock .nx,body[data-idx=B].has-idx .dock .nsec{display:inline-flex;align-items:center;gap:2px;max-width:0;opacity:0;visibility:hidden;overflow:hidden;white-space:nowrap;margin-left:0;padding-left:0;border-left:1px solid transparent;
+ transition:max-width .5s cubic-bezier(.2,.7,.2,1),margin .5s cubic-bezier(.2,.7,.2,1),padding .5s cubic-bezier(.2,.7,.2,1),opacity .25s,border-color .3s,visibility 0s .5s}
+body[data-bar=C].bar-out .dock .nx{max-width:110px;opacity:1;visibility:visible;margin-left:4px;padding-left:6px;border-left-color:var(--c-rule);
+ transition:max-width .5s cubic-bezier(.2,.7,.2,1),margin .5s cubic-bezier(.2,.7,.2,1),padding .5s cubic-bezier(.2,.7,.2,1),opacity .3s .12s,border-color .3s}
+body[data-idx=B].idx-on .dock .nsec{max-width:190px;opacity:1;visibility:visible;margin-left:4px;padding:0 8px 0 10px;border-left-color:var(--c-rule);font-size:13px;color:var(--c-gr);
+ transition:max-width .5s cubic-bezier(.2,.7,.2,1),margin .5s cubic-bezier(.2,.7,.2,1),padding .5s cubic-bezier(.2,.7,.2,1),opacity .3s .12s,border-color .3s}
+.dock .nsec span{display:block;overflow:hidden;text-overflow:ellipsis;animation:nsecIn .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes nsecIn{from{opacity:0;transform:translateY(6px)}}
+@media (max-width:700px){body[data-idx=B].has-idx .dock .nsec{display:none}}
+body[data-anim=B] .dock .nx>*,body[data-anim=B] .dock .nsec>span{opacity:0;transform:translateX(16px);filter:blur(5px);transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1),filter .4s}
+body[data-anim=B].bar-out .dock .nx>*,body[data-anim=B].idx-on .dock .nsec>span{opacity:1;transform:none;filter:none}
+body[data-anim=B].bar-out .dock .nx>:nth-child(1){transition-delay:.12s}body[data-anim=B].bar-out .dock .nx>:nth-child(2){transition-delay:.2s}
+body[data-anim=C] .dock .nx>*{opacity:0;transform:scale(.3);transition:opacity .2s,transform .55s cubic-bezier(.34,1.56,.64,1)}
+body[data-anim=C].bar-out .dock .nx>*{opacity:1;transform:none}
+body[data-anim=C].bar-out .dock .nx>:nth-child(1){transition-delay:.15s}body[data-anim=C].bar-out .dock .nx>:nth-child(2){transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){body .dock .nx,body .dock .nx>*,body .dock .nsec,body .dock .nsec span,.me .mono .dots{transition:none!important;animation:none!important}}

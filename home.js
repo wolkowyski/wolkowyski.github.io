@@ -255,7 +255,10 @@ const labEls=[...labsBox.children],dotEls=[...fdots.children];
 labsBox.addEventListener("click",e=>{const b=e.target.closest(".nlab");if(!b)return;
  goNode(b.dataset.n);});
 
-const OFF=[[.17,.21],[-.20,.15],[.21,-.14],[-.14,-.19]];
+/* portada: Sistemas arriba a la izquierda, Backend arriba a la derecha, Facultad abajo a la derecha, Frontend abajo a la izquierda; al bajar, Sistemas y Backend se cruzan */
+const OFF=[[-.20,.15],[.17,.21],[.21,-.14],[-.14,-.19]];
+/* enlaces de la portada: Backend y Frontend se unen al bajar */
+const LW=pr=>[1,1-pr,1,1-pr,1,pr];
 /* destino en el mapa: Sistemas arriba a la derecha, Backend arriba a la izquierda, Facultad abajo a la derecha, Frontend abajo a la izquierda */
 const TGT=[[1,1],[-1,1],[1,-1],[-1,-1]];
 const FS=`#version 300 es
@@ -310,7 +313,7 @@ void main(){
  paper=mix(paper,P,.45*scrim*(1.-day));
  paper*=1.-.06*pow(length(uv-.5)*1.3,2.5);
  vec3 col=mix(night,paper,day);
- col+=(h2(gl_FragCoord.xy+gk)-.5)*mix(.042,.018,day);
+ col+=(h2(gl_FragCoord.xy+gk)-.5)*mix(.03,.018,day);
  o=vec4(col,1);}`;
 addEventListener("themechange",()=>dispatchEvent(new Event("scroll")));
 const S={t:0,last:0,raf:0,boot:0,on:true,ptr:null,lean:null,fT:-1,fIdx:-1,fAmt:0,day:0,sp:0,prog:0,tour:0};
@@ -379,7 +382,7 @@ function draw(){
  gl.uniform2f(U.res,cv.width,cv.height);
  gl.uniform2f(U.mouse,S.lean&&pr<.5?S.lean[0]*k:-1,S.lean?(H-S.lean[1])*k:-1);
  gl.uniform2fv(U.nd,new Float32Array(nd.flat()));
- gl.uniform1fv(U.lw,new Float32Array([1,1-pr,1,0,1,1]));
+ gl.uniform1fv(U.lw,new Float32Array(LW(pr)));
  gl.drawArrays(gl.TRIANGLES,0,3);
 }
 function tick(now){
