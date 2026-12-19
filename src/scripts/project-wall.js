@@ -1,13 +1,15 @@
 import { $, escapeHtml, withViewTransition, goTo } from "./core.js";
-import { t, tf, href } from "./i18n.js";
+import { t, tf } from "./i18n.js";
 import { AREAS, PROJECTS, projectIcon } from "./projects-data.js";
+import { pageData } from "./page-data.js";
 
 /* The projects page: the wall of 16 cards with its filters and order, and the viewer that opens a project
    with its screenshots. */
 function initProjectWall() {
   const wall = $("#wall");
   if (!wall) return;
-  const screenshotsOf = (p) => p.screenshots.map((s) => ({ ...s, alt: s.alt || p.title }));
+  /* each screenshot comes in several widths (src/lib/page-data.ts); Inventario's also has a light version */
+  const screenshotsOf = (p) => pageData.screenshots[p.id].map((s) => ({ ...s, alt: s.alt || p.title }));
   const byYear = (a, b) => b.year - a.year;
   const byYearList = PROJECTS.slice().sort(byYear);
   /* filtros con su conteo adentro: una sola fila por criterio */
@@ -56,7 +58,7 @@ function initProjectWall() {
 
   /* tarjetas parejas: el dato que distingue al proyecto arriba, sin capturas; las capturas y el detalle se ven al abrir el proyecto */
   const cardHTML = (p) => {
-    const screenshotCount = p.screenshots.length;
+    const screenshotCount = p.screenshotCount;
     return (
       '<article class="wc" id="w-' +
       p.id +
@@ -239,7 +241,7 @@ function initProjectWall() {
   let viewedProject = null,
     screenshotIndex = 0;
   const isDark = () => document.documentElement.dataset.theme === "dark";
-  const screenshotSrc = (s) => href("/img/" + (s.lightFile && !isDark() ? s.lightFile : s.file));
+  const forTheme = (s) => (s.light && !isDark() ? s.light : s);
   function showScreenshot(i) {
     const screenshots = screenshotsOf(viewedProject);
     screenshotIndex = (i + screenshots.length) % screenshots.length;
@@ -247,7 +249,10 @@ function initProjectWall() {
     const img = viewer.querySelector(".gfig img");
     img.classList.remove("in");
     void img.offsetWidth;
-    img.src = screenshotSrc(s);
+    const shown = forTheme(s);
+    img.sizes = "(width <= 820px) 100vw, 60vw";
+    img.srcset = shown.srcset;
+    img.src = shown.src;
     img.alt = s.alt;
     img.classList.add("in");
     viewer.querySelector(".gfig figcaption").textContent =
@@ -272,7 +277,7 @@ function initProjectWall() {
           '" aria-label="' +
           escapeHtml(tf("Captura {n}", { n: k + 1 })) +
           '"><img src="' +
-          screenshotSrc(s) +
+          forTheme(s).thumbnail +
           '" alt="" loading="lazy"></button>',
       )
       .join("");
@@ -325,7 +330,7 @@ function initProjectWall() {
   addEventListener("themechange", () => {
     if (viewer.open) {
       viewer.querySelectorAll(".gthumbs img").forEach((im, k) => {
-        im.src = screenshotSrc(screenshotsOf(viewedProject)[k]);
+        im.src = forTheme(screenshotsOf(viewedProject)[k]).thumbnail;
       });
       showScreenshot(screenshotIndex);
     }

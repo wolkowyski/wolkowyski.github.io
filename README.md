@@ -44,10 +44,11 @@ flowchart LR
 | `src/pages/404.astro`    | The page for an address that does not exist, in both languages from one file                                                                                                |
 | `src/scripts/`           | What each page draws, as ES modules: the hero and its tour, the projects map, the certificate folders, the internship, the university plan, the lab, the pill and the theme |
 | `src/data/`              | The projects, the internship, the subjects, the lab rooms and the certificates as JSON, and `schema.ts`, their shape; a wrong field or a broken reference stops the build   |
-| `src/lib/`               | What runs when the site is built: the data each page carries for its scripts, in its language, and the "Updated" date                                                       |
+| `src/lib/`               | What runs when the site is built: the data each page carries for its scripts, in its language, the screenshots in several widths and the "Updated" date                     |
 | `src/i18n/`              | `en.json` (the English of every Spanish text, keyed by the Spanish text) and the build-time translation                                                                     |
 | `src/styles/`            | Palette, type and layout, and the two typefaces, served from the site itself                                                                                                |
-| `public/`                | Images, the Anthropic Academy certificates and the CV PDFs, published as they are                                                                                           |
+| `src/assets/img/`        | The project screenshots; the build resizes them and pages get them with `srcset`, so a phone downloads a small copy                                                         |
+| `public/`                | The images for sharing links, the Anthropic Academy certificates and the CV PDFs, published as they are                                                                     |
 | `cv/`                    | The CV in English and Spanish, and the script that prints it to PDF                                                                                                         |
 
 ```bash
@@ -67,7 +68,7 @@ Spanish lives at `/` and English at `/en/`; each page points to its other-langua
 - the texts in `src/data` are translated when the page is built (`src/lib/page-data.ts`), so the scripts get them in the page's language;
 - the build fails if a marked text has no English version, and the tests fail if a script draws one.
 
-To change a text, change it in Spanish where it is written and change its key and English version in `src/i18n/en.json`. Links are written as site paths (`/flyrank/`, `/img/hero.webp`): the build points them to the page in the same language and adds the base path.
+To change a text, change it in Spanish where it is written and change its key and English version in `src/i18n/en.json`. Links are written as site paths (`/flyrank/`, `/img/og-flyrank.png`): the build points them to the page in the same language and adds the base path.
 
 On a first visit, a browser whose language is not Spanish goes to the English copy; the language button remembers the choice.
 

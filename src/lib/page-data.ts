@@ -3,6 +3,7 @@
 // Only texts written in Spanish are translated: names of products, courses and technologies stay as they are.
 import { t, type Lang } from "../i18n";
 import { areas, projects, flyrank, subjects, labs, certificates } from "../data";
+import { responsiveImage, thumbnail } from "./images";
 
 function translator(lang: Lang) {
   return (text: string) => {
@@ -16,16 +17,26 @@ function translator(lang: Lang) {
 const translateLinks = (tr: (s: string) => string, links: { label: string; url: string }[]) =>
   links.map((l) => ({ ...l, label: tr(l.label) }));
 
-export function projectsData(lang: Lang) {
+// The screenshot shown inside a project's cell on the map, by preview kind (src/scripts/previews.js).
+const PREVIEW_FILES = { tab: "competitor-watch.webp", ld: "light-designer.webp" };
+const PREVIEW_WIDTH = 960;
+
+export async function projectsData(lang: Lang) {
   const tr = translator(lang);
+  const numa = lang === "en" ? "numa-monitor-en.webp" : "numa-monitor-es.webp";
   return {
+    previews: {
+      numa: await thumbnail(numa, PREVIEW_WIDTH),
+      tab: await thumbnail(PREVIEW_FILES.tab, PREVIEW_WIDTH),
+      ld: await thumbnail(PREVIEW_FILES.ld, PREVIEW_WIDTH),
+    },
     areas: areas.map((a) => ({
       ...a,
       name: tr(a.name),
       shortName: tr(a.shortName),
       description: tr(a.description),
     })),
-    projects: projects.map((p) => ({
+    projects: projects.map(({ screenshots, ...p }) => ({
       ...p,
       stat: tr(p.stat),
       statLabel: tr(p.statLabel),
@@ -38,13 +49,40 @@ export function projectsData(lang: Lang) {
       stack: p.stack.map((s) => (s === "Pseudocódigo" ? tr(s) : s)),
       links: translateLinks(tr, p.links),
       related: p.related?.map((r) => ({ ...r, note: tr(r.note) })),
-      screenshots: p.screenshots.map((s) => ({ ...s, alt: s.alt && tr(s.alt) })),
+      screenshotCount: screenshots.length,
     })),
   };
 }
 
-export function flyrankData(lang: Lang) {
+// The viewer shows a screenshot across a phone and in about 60% of a wide screen.
+const SCREENSHOT_WIDTHS = [480, 960, 1600];
+const THUMBNAIL_WIDTH = 192; // 96 CSS pixels at 2x
+
+async function screenshot(file: string) {
+  return { ...(await responsiveImage(file, SCREENSHOT_WIDTHS)), thumbnail: await thumbnail(file, THUMBNAIL_WIDTH) };
+}
+
+/** Each project's screenshots, for the viewer on the projects page. */
+export async function screenshotsData(lang: Lang) {
   const tr = translator(lang);
+  const entries = await Promise.all(
+    projects.map(async (p) => [
+      p.id,
+      await Promise.all(
+        p.screenshots.map(async (s) => ({
+          alt: s.alt && tr(s.alt),
+          ...(await screenshot(s.file)),
+          light: s.lightFile && (await screenshot(s.lightFile)),
+        })),
+      ),
+    ]),
+  );
+  return Object.fromEntries(entries);
+}
+
+export async function flyrankData(lang: Lang) {
+  const tr = translator(lang);
+  const images = await Promise.all(flyrank.cases.map((c) => responsiveImage(c.image.file, [480, 960])));
   return {
     tracks: flyrank.tracks.map((track) => ({
       ...track,
@@ -57,14 +95,14 @@ export function flyrankData(lang: Lang) {
         links: translateLinks(tr, task.links),
       })),
     })),
-    cases: flyrank.cases.map((c) => ({
+    cases: flyrank.cases.map((c, i) => ({
       ...c,
       kicker: tr(c.kicker),
       lede: tr(c.lede),
       facts: c.facts.map((f) => ({ value: tr(f.value), label: tr(f.label) })),
       highlights: c.highlights.map(tr),
       links: translateLinks(tr, c.links),
-      image: { ...c.image, alt: tr(c.image.alt) },
+      image: { ...images[i], alt: tr(c.image.alt) },
       caption: c.caption && tr(c.caption),
     })),
   };

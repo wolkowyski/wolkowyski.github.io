@@ -1,12 +1,18 @@
 import { escapeHtml } from "./core.js";
-import { t, lang } from "./i18n.js";
+import { t } from "./i18n.js";
+import { pageData } from "./page-data.js";
 
-/* Project previews: real screenshots, and a drawing where there is no screenshot (KernelFlow). */
-const screenshotPreview = (k, alt) =>
-  '<div class="pv shot-pv shot-' + k + '" role="img" aria-label="' + escapeHtml(alt) + '"></div>';
+/* Project previews: real screenshots (resized when the site is built, src/lib/page-data.ts), and a drawing
+   where there is no screenshot (KernelFlow). */
+const screenshotPreview = (kind, alt) =>
+  '<div class="pv shot-pv" style="background-image:url(' +
+  pageData.previews?.[kind] +
+  ')" role="img" aria-label="' +
+  escapeHtml(alt) +
+  '"></div>';
 export const PREVIEWS = {
   numa: screenshotPreview(
-    "numa-" + (lang === "en" ? "en" : "es"),
+    "numa",
     t("Captura real de Monitor NUMA: el resumen con la RAM y la CPU de cada nodo, y el nodo 1 de solo memoria."),
   ),
   tab: screenshotPreview("tab", t("Captura real de la documentación Swagger de CompetitorWatch API.")),

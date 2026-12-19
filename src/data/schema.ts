@@ -5,6 +5,7 @@ const text = z.string().trim().min(1);
 const slug = z.string().regex(/^[a-z0-9-]+$/);
 const color = z.string().regex(/^#[0-9a-f]{6}$/i);
 const date = z.iso.date();
+// An image in src/assets/img (screenshots) or, for certificates, in public/academy.
 const file = z.string().regex(/^[a-z0-9/-]+\.(webp|png)$/);
 const link = z.strictObject({ label: text, url: z.url() });
 
@@ -97,12 +98,7 @@ export const flyrank = z.strictObject({
       facts: z.array(z.strictObject({ value: text, label: text })).min(1),
       highlights: z.array(text).min(1),
       links: z.array(link).min(1),
-      image: z.strictObject({
-        file,
-        alt: text,
-        width: z.int().positive().optional(),
-        height: z.int().positive().optional(),
-      }),
+      image: z.strictObject({ file, alt: text }),
       caption: text.optional(),
       taskIds: z.array(slug).min(1),
     }),

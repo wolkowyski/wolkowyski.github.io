@@ -1217,22 +1217,6 @@ button {
   border: 1px solid #0001;
 }
 
-.pv.shot-ld {
-  background-image: url("/img/light-designer.webp");
-}
-
-.pv.shot-numa-es {
-  background-image: url("/img/numa-monitor-es.webp");
-}
-
-.pv.shot-numa-en {
-  background-image: url("/img/numa-monitor-en.webp");
-}
-
-.pv.shot-tab {
-  background-image: url("/img/competitor-watch.webp");
-}
-
 .det .pv.shot-pv {
   height: 230px;
 }

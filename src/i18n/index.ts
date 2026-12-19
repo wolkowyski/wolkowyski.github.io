@@ -29,7 +29,7 @@ const escAttr = (s: string) => s.replace(/&/g, "&amp;");
 
 /**
  * Where a link written in the pages goes. Pages write site paths as if the site lived at "/" in
- * Spanish ("/flyrank/", "/img/hero.webp"); a built page needs the base path and, for a page in
+ * Spanish ("/flyrank/", "/img/og-flyrank.png"); a built page needs the base path and, for a page in
  * English, its /en/ copy. Files (anything with an extension) exist once, for both languages.
  */
 export function resolvePath(path: string, lang: Lang, base: string): string {

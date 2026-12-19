@@ -1,6 +1,7 @@
 // The site's data, checked against src/data/schema.ts when the site is built: a wrong field, a missing
 // text or a reference to something that does not exist stops the build with the file and the reason.
 import * as schema from "./schema";
+import { hasImage } from "../lib/images";
 import areasJson from "./areas.json";
 import projectsJson from "./projects.json";
 import flyrankJson from "./flyrank.json";
@@ -43,6 +44,10 @@ check("projects.json", [
     ...(p.flyrankTask && !tasks.some((k) => k.id === p.flyrankTask)
       ? [`${p.id}: no FlyRank task ${p.flyrankTask}`]
       : []),
+    ...p.screenshots
+      .flatMap((s) => [s.file, s.lightFile ?? s.file])
+      .filter((file) => !hasImage(file))
+      .map((file) => `${p.id}: no image src/assets/img/${file}`),
   ]),
 ]);
 
@@ -61,6 +66,7 @@ check("flyrank.json", [
   ...flyrank.cases.flatMap((c) => {
     const track = flyrank.tracks.find((t) => t.id === c.track);
     if (!track) return [`${c.id}: no track ${c.track}`];
+    if (!hasImage(c.image.file)) return [`${c.id}: no image src/assets/img/${c.image.file}`];
     return c.taskIds.filter((id) => !track.tasks.some((k) => k.id === id)).map((id) => `${c.id}: no task ${id}`);
   }),
 ]);

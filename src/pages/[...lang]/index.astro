@@ -10,6 +10,7 @@ import transitions from "../../scripts/transitions.js?raw";
 
 export const getStaticPaths = getLangPaths;
 const { lang } = Astro.props;
+const pageData = { ...(await projectsData(lang)), certificates: certificatesData(lang), labs: labsData(lang) };
 ---
 
 <Base
@@ -778,7 +779,7 @@ const { lang } = Astro.props;
     </main>
     <SiteFooter lang={lang} />
   </div>
-  <PageData data={{ ...projectsData(lang), certificates: certificatesData(lang), labs: labsData(lang) }} />
+  <PageData data={pageData} />
   <script is:inline set:html={transitions} />
   <script>
     import "../../scripts/theme.js";

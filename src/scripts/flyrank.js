@@ -1,5 +1,5 @@
 import { $, escapeHtml, prefersReducedMotion, goTo } from "./core.js";
-import { t, tf, formatDate, lang, href } from "./i18n.js";
+import { t, tf, formatDate, lang } from "./i18n.js";
 import { drawTopography } from "./topo.js";
 import { pageData } from "./page-data.js";
 
@@ -323,13 +323,15 @@ $("#cases").innerHTML = CASES.map((c, i) => {
   const track = TRACKS.find((x) => x.id === c.track);
   const media =
     '<figure class="shot" style="margin:0"><img src="' +
-    href("/img/" + c.image.file) +
-    '" alt="' +
+    c.image.src +
+    '" srcset="' +
+    c.image.srcset +
+    '" sizes="(width <= 760px) 100vw, 55vw" alt="' +
     escapeHtml(c.image.alt) +
     '" width="' +
-    (c.image.width || 960) +
+    c.image.width +
     '" height="' +
-    (c.image.height || 840) +
+    c.image.height +
     '" loading="lazy"></figure><p class="cap2">' +
     escapeHtml(c.caption || t("Captura real de la pantalla principal.")) +
     "</p>";

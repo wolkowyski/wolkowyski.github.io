@@ -9,6 +9,7 @@ import transitions from "../../../scripts/transitions.js?raw";
 
 export const getStaticPaths = getLangPaths;
 const { lang } = Astro.props;
+const pageData = { flyrank: await flyrankData(lang) };
 ---
 
 <Base
@@ -198,7 +199,7 @@ const { lang } = Astro.props;
     </main>
     <AreaFooter />
   </div>
-  <PageData data={{ flyrank: flyrankData(lang) }} />
+  <PageData data={pageData} />
   <script is:inline set:html={transitions} />
   <script>
     import "../../../scripts/theme.js";
