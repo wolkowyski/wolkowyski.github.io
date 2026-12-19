@@ -219,14 +219,6 @@ if(location.hash)requestAnimationFrame(()=>routeP(true));
 
 /* la portada solo existe en la página principal */
 if($("#hero")){
-/* ================= FRASES ================= */
-const PHR=[
- "Estudiante de 4.º año de Ingeniería en Sistemas en la UTN FRRe. Hago backend, herramientas de sistemas e interfaces, y las dejo probadas para que se puedan usar.",
- "16 proyectos en cuatro áreas y tres trayectos de FlyRank aprobados, mientras curso 4.º año de Ingeniería en Sistemas.",
- "Cuando no encuentro la herramienta que necesito, la hago: un monitor de memoria NUMA, un simulador para enseñar listas enlazadas, una agenda de estudio con IA."];
-function setPhrase(i){$("#phrase").textContent=t(PHR[i]);}
-setPhrase(0);
-
 /* ================= HERO SHADER ================= */
 const hero=$("#hero"),cv=$("#gl"),stage=$("#stage"),labsBox=$("#nlabs"),fdots=$("#fdots");
 const GLN=[...NODES].sort((a,b)=>a.gl-b.gl);
@@ -356,8 +348,9 @@ function covered(X,Y,w,h,s,zones){const W2=w*s/2,l=X-W2,r=X+W2,t=Y,b=Y+h*s,A=Mat
 function camAt(k,nd,asp){const g=KEYS[k];
  if(g===-1)return fitMap(1,asp);
  if(g===-2)return fitMap(1.3,asp);
- const fm=hero.dataset.fill,side=fm==="glowside"&&HX.gx!=null;
- return[nd[g][0],nd[g][1],asp<1?0:side?HX.gx:-.25*asp,asp<1?.22:fm==="nodedown"?-.29:(fm==="glowdown"||fm==="glowside")&&!side?-.31:.03,asp<1?1.8:2.2];}
+ /* en pantallas anchas el nodo va al hueco entre el nombre y la tarjeta; si no hay hueco, abajo del centro */
+ const side=HX.gx!=null;
+ return[nd[g][0],nd[g][1],asp<1?0:side?HX.gx:-.25*asp,asp<1?.22:side?.03:-.31,asp<1?1.8:2.2];}
 /* vista de los 4 nodos: si la firma o la barra no dejan lugar, la cámara sube o achica el rectángulo para que nada tape un nodo ni su etiqueta */
 function fitMap(z0,asp){const H=hero.clientHeight;if(!HX.sb)return[0,0,0,0,z0];
  const half=asp<1?.16:.2,m0=asp<1?-.02:0,lab=20+34*(z0-1)+34*(1.18+(z0-1)*.12),top=HX.st,bot=HX.sb-lab,cy=z=>H/2-m0*z*H;
@@ -378,15 +371,13 @@ function draw(){
  const tk=tourKey(),fI=tk.fa>0?KEYS[tk.r]:S.fIdx,fA=tk.fa>0?tk.fa:S.fAmt;
  const sc=1+.18*pr+(z-1)*.12;
  const off=20+34*(z-1);
- const FM=W>700?hero.dataset.fill:"";
+ const lift=W>700;
  const zones=textZones(),placed=[];
  labEls.forEach((el,i)=>{const on=tk.fa>.5&&i===fI;el.classList.toggle("tf",on);
   const nx=nd[i][0]*H+W/2,ny=H/2-nd[i][1]*H,s1=on?Math.max(sc,1.12):sc;let X=nx,Y=ny+off,op=tk.fa>0&&i!==fI?1-tk.fa:1;
-  const a=i===fI&&tk.fa>0&&["nodedown","tagtop","glowdown","glowside","phbtn","phnobtn"].includes(FM)?sm(0,1,tk.fa):0;
-  if(a>0){const w=el.offsetWidth*s1,h=el.offsetHeight*s1;let tx,ty;
-   if(FM==="nodedown"){tx=nx+30+w/2;ty=ny-h/2;}
-   else if(FM==="tagtop"||FM==="glowdown"||FM==="glowside"){tx=HX.x+w/2;ty=Math.max(84,HX.y-h-16);}
-   else{tx=HX.x+w/2;ty=FM==="phbtn"?HX.py+(HX.ph-h)/2:HX.py+4;}
+  /* en pantallas anchas la etiqueta del nodo enfocado sube arriba del nombre */
+  const a=lift&&i===fI&&tk.fa>0?sm(0,1,tk.fa):0;
+  if(a>0){const w=el.offsetWidth*s1,h=el.offsetHeight*s1,tx=HX.x+w/2,ty=Math.max(84,HX.y-h-16);
    /* la etiqueta no cruza por encima del texto: se apaga en el nodo y se prende en su lugar nuevo */
    if(a<.5)op=1-2*a;else{X=tx;Y=ty;op=2*a-1;}}
   /* tampoco se pisan entre ellas cuando los nodos se cruzan: la que llega después se apaga */
@@ -431,21 +422,22 @@ function onScroll(){
  S.sp=sm(.05,.8,S.prog);S.day=document.documentElement.dataset.theme==="dark"?0:S.sp;
  hero.style.setProperty("--day",S.day.toFixed(3));hero.style.setProperty("--sp",S.sp.toFixed(3));
  {const u=S.tour*(KEYS.length-1),tf=sm(.35,.85,u)*(1-sm(KEYS.length-2+.15,KEYS.length-2+.65,u));hero.style.setProperty("--tf",tf.toFixed(3));
-  const big=innerWidth>700&&hero.hasAttribute("data-big"),eo=Math.max(1-S.sp*2.4,big?(tf-.5)*2.5:0);
-  htx.style.visibility=eo<.04?"hidden":"";hcta.style.visibility=big&&hero.dataset.fill==="phnobtn"&&tf>.5?"hidden":"";}
+  /* el nombre oculto tampoco se puede tocar ni enfocar: misma cuenta que la opacidad del CSS */
+  const eo=Math.max(1-S.sp*2.4,innerWidth>700?(tf-.5)*2.5:0);
+  htx.style.visibility=eo<.04?"hidden":"";}
  tourUI();if(!S.raf)draw();
 }
 /* al llegar al mapa, el cuadrado se abre desde las esquinas y se encienden sus líneas */
 let grown=false;
 new IntersectionObserver(([en])=>{
- if(!en.isIntersecting||grown||view!=="map"||RM()||stage.classList.contains("cut"))return;
+ if(!en.isIntersecting||grown||view!=="map"||RM())return;
  grown=true;const tp=pview.querySelector(".topo");if(!tp)return;
  tp.classList.remove("grow");void tp.offsetWidth;tp.classList.add("grow");
  setTimeout(()=>{for(const l of pview.querySelectorAll(".lk")){l.classList.remove("run");void l.offsetWidth;l.classList.add("run");}},800);
 },{threshold:.2}).observe($("#proyectos"));
 /* vista de los nodos: el nodo enfocado se ubica en el hueco entre el texto y la tarjeta, y su etiqueta sube arriba del nombre */
-const htx=$(".htext"),hph=$("#phrase"),hcta=$(".hcta"),HX={x:0,y:0,py:0,ph:0,gx:null,st:0,sb:0},hsg=$(".hsig"),hnv=$(".hnav");
-function measureHX(){if(!htx)return;HX.x=htx.offsetLeft;HX.y=hero.clientHeight*.46-htx.offsetHeight/2;HX.py=HX.y+hph.offsetTop;HX.ph=hph.offsetHeight;
+const htx=$(".htext"),HX={x:0,y:0,gx:null,st:0,sb:0},hsg=$(".hsig"),hnv=$(".hnav");
+function measureHX(){if(!htx)return;HX.x=htx.offsetLeft;HX.y=hero.clientHeight*.46-htx.offsetHeight/2;
  const W=hero.clientWidth,H=hero.clientHeight,R=htx.offsetLeft+htx.offsetWidth,cl=W-htx.offsetLeft-Math.min(390,.4*W);HX.gx=W>700&&cl-R>160?((R+cl)/2-W/2)/H:null;
  HX.sb=0;if(hsg&&getComputedStyle(hsg).display!=="none"){const t=hsg.offsetTop,b=t+hsg.offsetHeight,nb=hnv.offsetTop+hnv.offsetHeight;
   if(t>H/2){HX.st=Math.max(nb,100)+28;HX.sb=t-16;}else{HX.st=Math.max(b,nb)+28;HX.sb=H-70;}}}

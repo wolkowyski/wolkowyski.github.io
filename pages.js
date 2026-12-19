@@ -1,21 +1,4 @@
-// Sobre mí, Proyectos y Contacto: el selector de variantes del boceto, el muro y la galería de proyectos, y el contacto.
-(function () {
-  const P = $("#vpick");
-  if (!P) return;
-  const key = P.dataset.key;
-  let v = P.dataset.def;
-  try { v = (new URLSearchParams(location.search).get("v") || "").toUpperCase() || localStorage.getItem(key) || v; } catch (e) { /* sin almacenamiento */ }
-  if (!P.querySelector('[data-v="' + v + '"]')) v = P.dataset.def;
-  function set(x, save) {
-    document.body.dataset.v = x;
-    P.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === x));
-    if (save) try { localStorage.setItem(key, x); } catch (e) { /* solo esta visita */ }
-    dispatchEvent(new Event("variant"));
-  }
-  P.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) set(b.dataset.v, true); });
-  set(v);
-})();
-
+// Sobre mí, Proyectos y Contacto: el muro y la galería de proyectos, y el contacto.
 /* ================= PROYECTOS ================= */
 (function () {
   const wall = $("#wall");
@@ -154,14 +137,13 @@
   /* un enlace a #p-id (como los del recorrido) en el muro lleva a su tarjeta */
   function hit() {
     const m = /^#p-([a-z0-9-]+)$/.exec(location.hash);
-    if (!m || document.body.dataset.v !== "B") return;
+    if (!m) return;
     const c = $("#w-" + m[1]);
     if (!c) return;
     fa = "all"; fo = "all"; apply();
     setTimeout(() => { goTo(c, 90); c.classList.remove("hit"); void c.offsetWidth; c.classList.add("hit"); }, 80);
   }
   addEventListener("hashchange", hit);
-  addEventListener("variant", hit);
   if (location.hash) setTimeout(hit, 120);
 })();
 
@@ -201,11 +183,10 @@
   }
   tick(); setInterval(tick, 30000);
 
-  /* variante B: los cuatro canales cuelgan del centro con líneas que se mueven como en la portada */
+  /* en pantallas anchas los cuatro canales cuelgan del centro con líneas que se mueven como en la portada */
   const fig = $(".ctnet"), svg = $("#ctsvg"), lis = [...box.querySelectorAll(".ctch li")];
   let raf = 0, t0 = 0, geo = null;
   function measure() {
-    if (document.body.dataset.v !== "B") { geo = null; return; }
     const f = fig.getBoundingClientRect();
     if (!f.width) { geo = null; return; }
     svg.setAttribute("viewBox", "0 0 " + f.width.toFixed(0) + " " + f.height.toFixed(0));
@@ -213,7 +194,7 @@
     geo = { O, P: lis.map((li) => { const r = li.getBoundingClientRect(); const cx = r.left + r.width / 2 - f.left, cy = r.top + r.height / 2 - f.top;
       return [cx + (O[0] - cx) * (r.width / 2 / Math.max(1, Math.abs(O[0] - cx))) * .9, cy + (O[1] - cy) * (r.height / 2 / Math.max(1, Math.abs(O[1] - cy))) * .9]; }) };
     svg.innerHTML = geo.P.map((_, i) => '<path class="ln" style="--g:' + getComputedStyle(lis[i]).getPropertyValue("--g") + '"/>').join("") +
-      '<circle class="pulse" r="5" cx="-20" cy="-20"/><circle class="hub" cx="' + O[0] + '" cy="' + O[1] + '" r="34"/><text class="hubt" x="' + O[0] + '" y="' + (O[1] + 7) + '" text-anchor="middle">BW</text>';
+      '<circle class="hub" cx="' + O[0] + '" cy="' + O[1] + '" r="34"/><text class="hubt" x="' + O[0] + '" y="' + (O[1] + 7) + '" text-anchor="middle">BW</text>';
     draw(0);
   }
   function draw(s) {
@@ -223,18 +204,12 @@
       const mx = (O[0] + q[0]) / 2, my = (O[1] + q[1]) / 2, dx = q[0] - O[0], dy = q[1] - O[1], L = Math.hypot(dx, dy) || 1, w = Math.sin(s * .45 + i * 1.7) * .1 * L;
       ps[i].setAttribute("d", "M" + O[0] + " " + O[1] + " Q" + (mx - dy / L * w).toFixed(1) + " " + (my + dx / L * w).toFixed(1) + " " + q[0].toFixed(1) + " " + q[1].toFixed(1));
     });
-    /* línea viva, variante B: un pulso viaja del centro a la tarjeta que tenés debajo del mouse */
-    const pu = svg.querySelector(".pulse");
-    if (pu) { if (hov >= 0 && document.body.dataset.line === "B" && ps[hov].getTotalLength) { const L = ps[hov].getTotalLength(), pt = ps[hov].getPointAtLength(L * ((s * .7) % 1));
-      pu.setAttribute("cx", pt.x.toFixed(1)); pu.setAttribute("cy", pt.y.toFixed(1)); pu.style.setProperty("--g", getComputedStyle(lis[hov]).getPropertyValue("--g")); pu.classList.add("on"); } else pu.classList.remove("on"); }
   }
   /* línea viva: la tarjeta bajo el mouse o con el foco ilumina su línea */
-  let hov = -1;
-  const light = (i) => { hov = i; svg.querySelectorAll(".ln").forEach((l, k) => { l.classList.toggle("on", k === i); l.classList.toggle("dim", i >= 0 && k !== i); }); if (!raf && geo) draw(t0 ? (performance.now() - t0) / 1000 : 0); };
+  const light = (i) => { svg.querySelectorAll(".ln").forEach((l, k) => { l.classList.toggle("on", k === i); l.classList.toggle("dim", i >= 0 && k !== i); }); if (!raf && geo) draw(t0 ? (performance.now() - t0) / 1000 : 0); };
   lis.forEach((li, i) => { li.addEventListener("pointerenter", () => light(i)); li.addEventListener("pointerleave", () => light(-1)); li.addEventListener("focusin", () => light(i)); li.addEventListener("focusout", () => light(-1)); });
   function loop(now) { raf = 0; if (!geo || RM() || document.hidden) return; if (!t0) t0 = now; draw((now - t0) / 1000); raf = requestAnimationFrame(loop); }
   function start() { measure(); if (geo && !RM() && !raf) raf = requestAnimationFrame(loop); }
-  addEventListener("variant", () => requestAnimationFrame(start));
   addEventListener("resize", start);
   document.addEventListener("visibilitychange", start);
   if (document.fonts) document.fonts.ready.then(start);
