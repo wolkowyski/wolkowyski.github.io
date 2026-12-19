@@ -1,16 +1,19 @@
-import { esc } from "./core.js";
+import { escapeHtml } from "./core.js";
 import { t, lang } from "./i18n.js";
 
 /* Project previews: real screenshots, and a drawing where there is no screenshot (KernelFlow). */
-const shot = (k, alt) => '<div class="pv shot-pv shot-' + k + '" role="img" aria-label="' + esc(alt) + '"></div>';
-export const pv = {
-  numa: shot(
+const screenshotPreview = (k, alt) =>
+  '<div class="pv shot-pv shot-' + k + '" role="img" aria-label="' + escapeHtml(alt) + '"></div>';
+export const PREVIEWS = {
+  numa: screenshotPreview(
     "numa-" + (lang === "en" ? "en" : "es"),
     t("Captura real de Monitor NUMA: el resumen con la RAM y la CPU de cada nodo, y el nodo 1 de solo memoria."),
   ),
-  tab: shot("tab", t("Captura real de la documentación Swagger de CompetitorWatch API.")),
-  cal: shot("cal", t("Captura real de Cursada: la semana de estudio armada con las materias de ejemplo.")),
-  ld: shot("ld", t("Captura real de Light designer: la escena Warm Reading lista, con la tira encendida en ámbar.")),
+  tab: screenshotPreview("tab", t("Captura real de la documentación Swagger de CompetitorWatch API.")),
+  ld: screenshotPreview(
+    "ld",
+    t("Captura real de Light designer: la escena Warm Reading lista, con la tira encendida en ámbar."),
+  ),
   gan:
     '<div class="pv pv-gan">' +
     [

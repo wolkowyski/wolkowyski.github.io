@@ -1,26 +1,26 @@
-import { RM } from "./core.js";
-import { NODES } from "./projects-data.js";
+import { prefersReducedMotion } from "./core.js";
+import { AREAS } from "./projects-data.js";
 
 /* A living current between the nodes: an aurora of colours behind and strands with lights travelling through the gaps. */
-export const TFX = (function () {
+export const nodeCurrent = (function () {
   let topo = null,
-    cv = null,
-    cx = null,
+    canvas = null,
+    ctx = null,
     gl = null,
-    pg = null,
-    U = {},
+    program = null,
+    uniforms = {},
     raf = 0,
-    vis = true,
+    visible = true,
     W = 0,
     H = 0,
     dpr = 1;
   const PAD = 28,
-    IDS = ["be", "sy", "un", "fe"];
+    AREA_IDS = ["be", "sy", "un", "fe"];
   const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const RGB = {};
-  for (const n of NODES) RGB[n.id] = rgb(n.color);
-  const col = (k, a) => "rgba(" + RGB[k].join(",") + "," + a + ")";
-  const FSM = `#version 300 es
+  for (const n of AREAS) RGB[n.id] = rgb(n.color);
+  const rgbaOf = (k, a) => "rgba(" + RGB[k].join(",") + "," + a + ")";
+  const FRAGMENT_SOURCE = `#version 300 es
 precision highp float;
 uniform vec2 res;uniform float t,dp;uniform vec4 R[4];uniform vec3 K[4];out vec4 o;
 float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -42,19 +42,19 @@ void main(){
  vec2 gd=(.5-abs(fract(p/dp/34.)-.5))*34.;float g=1.-smoothstep(0.,1.,min(gd.x,gd.y));
  float a=l*(.05+.11*near)+f*.035+g*.018;
  o=vec4(c*a,a);}`;
-  function size() {
-    if (!cv) return;
-    const r = cv.getBoundingClientRect();
+  function resize() {
+    if (!canvas) return;
+    const r = canvas.getBoundingClientRect();
     dpr = Math.min(2, window.devicePixelRatio || 1);
     W = r.width;
     H = r.height;
-    cv.width = Math.max(1, Math.round(W * dpr));
-    cv.height = Math.max(1, Math.round(H * dpr));
+    canvas.width = Math.max(1, Math.round(W * dpr));
+    canvas.height = Math.max(1, Math.round(H * dpr));
   }
   function rects() {
     const o = topo.getBoundingClientRect(),
       R = {};
-    for (const k of IDS) {
+    for (const k of AREA_IDS) {
       const n = topo.querySelector("#n-" + k);
       if (!n) return null;
       const b = n.getBoundingClientRect();
@@ -77,74 +77,79 @@ void main(){
         if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(sh);
         return sh;
       };
-      pg = gl.createProgram();
-      gl.attachShader(pg, mk(gl.VERTEX_SHADER, "#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));
-      gl.attachShader(pg, mk(gl.FRAGMENT_SHADER, FSM));
-      gl.linkProgram(pg);
-      if (!gl.getProgramParameter(pg, gl.LINK_STATUS)) throw "link";
-      gl.useProgram(pg);
+      program = gl.createProgram();
+      gl.attachShader(
+        program,
+        mk(gl.VERTEX_SHADER, "#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"),
+      );
+      gl.attachShader(program, mk(gl.FRAGMENT_SHADER, FRAGMENT_SOURCE));
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw "link";
+      gl.useProgram(program);
       const b = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, b);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      const a = gl.getAttribLocation(pg, "a");
+      const a = gl.getAttribLocation(program, "a");
       gl.enableVertexAttribArray(a);
       gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-      for (const n of ["res", "t", "dp", "R", "K"]) U[n] = gl.getUniformLocation(pg, n);
-      gl.uniform3fv(U.K, new Float32Array(IDS.flatMap((k) => RGB[k].map((v) => v / 255))));
+      for (const n of ["res", "t", "dp", "R", "K"]) uniforms[n] = gl.getUniformLocation(program, n);
+      gl.uniform3fv(uniforms.K, new Float32Array(AREA_IDS.flatMap((k) => RGB[k].map((v) => v / 255))));
       return true;
     } catch (e) {
       gl = null;
       return false;
     }
   }
-  function draw(t) {
-    const R = rects();
-    if (!R || !W) return;
+  function draw(time) {
+    const boxes = rects();
+    if (!boxes || !W) return;
     if (gl) {
-      gl.viewport(0, 0, cv.width, cv.height);
+      gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform2f(U.res, cv.width, cv.height);
-      gl.uniform1f(U.t, t / 1000);
-      gl.uniform1f(U.dp, dpr);
+      gl.uniform2f(uniforms.res, canvas.width, canvas.height);
+      gl.uniform1f(uniforms.t, time / 1000);
+      gl.uniform1f(uniforms.dp, dpr);
       gl.uniform4fv(
-        U.R,
-        new Float32Array(IDS.flatMap((k) => [R[k].x * dpr, R[k].y * dpr, R[k].w * dpr, R[k].h * dpr])),
+        uniforms.R,
+        new Float32Array(
+          AREA_IDS.flatMap((k) => [boxes[k].x * dpr, boxes[k].y * dpr, boxes[k].w * dpr, boxes[k].h * dpr]),
+        ),
       );
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       return;
     }
-    if (!cx) return;
-    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cx.clearRect(0, 0, W, H);
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
     let i = 0;
-    for (const k of IDS) {
-      const r = R[k],
+    for (const k of AREA_IDS) {
+      const r = boxes[k],
         sz = Math.max(r.w, r.h);
       for (let j = 0; j < 2; j++) {
         const ph = i * 1.7 + j * 2.9,
-          x = r.x + r.w / 2 + Math.cos(t * 0.00018 + ph) * r.w * 0.34,
-          y = r.y + r.h / 2 + Math.sin(t * 0.00023 + ph * 1.3) * r.h * 0.3;
-        const g = cx.createRadialGradient(x, y, 0, x, y, sz * (0.55 + 0.12 * Math.sin(t * 0.0004 + ph)));
-        g.addColorStop(0, col(k, 0.2));
-        g.addColorStop(1, col(k, 0));
-        cx.fillStyle = g;
-        cx.fillRect(0, 0, W, H);
+          x = r.x + r.w / 2 + Math.cos(time * 0.00018 + ph) * r.w * 0.34,
+          y = r.y + r.h / 2 + Math.sin(time * 0.00023 + ph * 1.3) * r.h * 0.3;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, sz * (0.55 + 0.12 * Math.sin(time * 0.0004 + ph)));
+        g.addColorStop(0, rgbaOf(k, 0.2));
+        g.addColorStop(1, rgbaOf(k, 0));
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
       }
       i++;
     }
   }
-  function loop(t) {
+  function loop(time) {
     raf = 0;
     if (!topo || !topo.isConnected) return;
-    draw(t);
-    if (!RM() && vis && !document.hidden) raf = requestAnimationFrame(loop);
+    draw(time);
+    if (!prefersReducedMotion() && visible && !document.hidden) raf = requestAnimationFrame(loop);
   }
   function kick() {
     if (!raf && topo && topo.isConnected) raf = requestAnimationFrame(loop);
   }
-  let ro = null,
-    io = null;
+  let resizeObserver = null,
+    intersectionObserver = null;
   function attach(el) {
     if (raf) {
       cancelAnimationFrame(raf);
@@ -155,42 +160,42 @@ void main(){
       x?.loseContext();
     }
     topo = el;
-    cv = el && el.querySelector(".topofx");
+    canvas = el && el.querySelector(".topofx");
     gl = null;
-    cx = null;
-    if (!cv) {
+    ctx = null;
+    if (!canvas) {
       topo = null;
       return;
     }
-    if (!initGL(cv)) cx = cv.getContext ? cv.getContext("2d") : null;
+    if (!initGL(canvas)) ctx = canvas.getContext ? canvas.getContext("2d") : null;
     if (gl) {
-      const me = cv;
+      const me = canvas;
       me.addEventListener("webglcontextlost", (e) => {
         e.preventDefault();
-        if (cv === me) gl = null;
+        if (canvas === me) gl = null;
       });
     }
-    if (!gl && !cx) {
+    if (!gl && !ctx) {
       topo = null;
       return;
     }
     el.classList.add("fx");
-    size();
+    resize();
     if (window.ResizeObserver) {
-      ro?.disconnect();
-      ro = new ResizeObserver(() => {
-        size();
+      resizeObserver?.disconnect();
+      resizeObserver = new ResizeObserver(() => {
+        resize();
         kick();
       });
-      ro.observe(el);
+      resizeObserver.observe(el);
     }
     if (window.IntersectionObserver) {
-      io?.disconnect();
-      io = new IntersectionObserver((es) => {
-        vis = es[0].isIntersecting;
+      intersectionObserver?.disconnect();
+      intersectionObserver = new IntersectionObserver((es) => {
+        visible = es[0].isIntersecting;
         kick();
       });
-      io.observe(el);
+      intersectionObserver.observe(el);
     }
     kick();
   }

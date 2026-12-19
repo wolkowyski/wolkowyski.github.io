@@ -1,58 +1,59 @@
-import { $, esc } from "./core.js";
+import { $, escapeHtml } from "./core.js";
 
 /* The pill in the middle of the bar. When the top bar leaves the screen, the pill takes the language and
    the theme, and on pages with three sections or more, the section being read. */
 function initPill() {
-  const B = document.body;
+  const body = document.body;
   const bar = $(".hnav"),
     dock = $("#dock");
   if (!bar || !dock) return;
-  new IntersectionObserver((es) => B.classList.toggle("bar-out", !es[0].isIntersecting)).observe(bar);
-  const oLang = bar.querySelector("[data-lang-switch]"),
-    oTh = bar.querySelector(".thb");
-  const nx = document.createElement("span");
-  nx.className = "nx";
-  nx.innerHTML =
+  new IntersectionObserver((es) => body.classList.toggle("bar-out", !es[0].isIntersecting)).observe(bar);
+  const langButton = bar.querySelector("[data-lang-switch]"),
+    themeButton = bar.querySelector(".thb");
+  const extras = document.createElement("span");
+  extras.className = "nx";
+  extras.innerHTML =
     '<button type="button" class="nlang" lang="' +
-    oLang.lang +
+    langButton.lang +
     '">' +
-    esc(oLang.textContent) +
+    escapeHtml(langButton.textContent) +
     '</button><button type="button" class="thb" aria-label="' +
-    esc(oTh.getAttribute("aria-label")) +
+    escapeHtml(themeButton.getAttribute("aria-label")) +
     '">' +
-    oTh.innerHTML +
+    themeButton.innerHTML +
     "</button>";
-  nx.addEventListener("click", (e) => {
-    if (e.target.closest(".nlang")) oLang.click();
-    else if (e.target.closest(".thb")) oTh.click();
+  extras.addEventListener("click", (e) => {
+    if (e.target.closest(".nlang")) langButton.click();
+    else if (e.target.closest(".thb")) themeButton.click();
   });
-  dock.querySelector(".nmain").append(nx);
+  dock.querySelector(".nmain").append(extras);
   addEventListener("themechange", () =>
-    nx.querySelector(".thb").setAttribute("aria-pressed", oTh.getAttribute("aria-pressed")),
+    extras.querySelector(".thb").setAttribute("aria-pressed", themeButton.getAttribute("aria-pressed")),
   );
 
-  const secs = [...document.querySelectorAll("main section[aria-labelledby]")]
+  const sections = [...document.querySelectorAll("main section[aria-labelledby]")]
     .map((s) => ({ s, h: document.getElementById(s.getAttribute("aria-labelledby")) }))
     .filter((x) => x.h && x.h.tagName === "H2" && x.h.textContent.trim());
-  if (secs.length < 3) return;
-  B.classList.add("has-idx");
-  const nsec = document.createElement("span");
-  nsec.className = "nsec";
-  nsec.setAttribute("aria-hidden", "true");
-  dock.querySelector(".nmain").insertBefore(nsec, nx);
-  let cur = -2,
+  if (sections.length < 3) return;
+  body.classList.add("has-idx");
+  const sectionLabel = document.createElement("span");
+  sectionLabel.className = "nsec";
+  sectionLabel.setAttribute("aria-hidden", "true");
+  dock.querySelector(".nmain").insertBefore(sectionLabel, extras);
+  let currentSection = -2,
     raf = 0;
   function update() {
     raf = 0;
     const line = innerHeight * 0.35;
     let i = -1;
-    secs.forEach((x, k) => {
+    sections.forEach((x, k) => {
       if (x.s.offsetParent !== null && x.s.getBoundingClientRect().top <= line) i = k;
     });
-    if (i === cur) return;
-    cur = i;
-    B.classList.toggle("idx-on", i >= 0);
-    if (i >= 0) nsec.innerHTML = "<span>" + esc(secs[i].h.textContent.trim().replace(/[¿?]/g, "")) + "</span>";
+    if (i === currentSection) return;
+    currentSection = i;
+    body.classList.toggle("idx-on", i >= 0);
+    if (i >= 0)
+      sectionLabel.innerHTML = "<span>" + escapeHtml(sections[i].h.textContent.trim().replace(/[¿?]/g, "")) + "</span>";
   }
   const later = () => {
     if (!raf) raf = requestAnimationFrame(update);

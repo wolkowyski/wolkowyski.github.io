@@ -1,46 +1,46 @@
-import { $, esc, RM, vt, docTop } from "./core.js";
+import { $, escapeHtml, prefersReducedMotion, withViewTransition, docTop } from "./core.js";
 import { t, tf, href } from "./i18n.js";
-import { pv } from "./previews.js";
-import { TFX } from "./tfx.js";
-import { NODES, ico, ALL, byId, LINKS } from "./projects-data.js";
+import { PREVIEWS } from "./previews.js";
+import { nodeCurrent } from "./tfx.js";
+import { AREAS, projectIcon, PROJECTS, projectById, AREA_LINKS } from "./projects-data.js";
 
 /* ================= PROJECTS: map / focus / index ================= */
-const pview = $("#pview") || document.createElement("div"),
-  vsw = $("#vsw") || document.createElement("div");
-let view = "map",
-  open = null,
-  filt = "all",
-  last = null;
-function tagHTML(p) {
-  return p.badge ? '<span class="tag">' + esc(p.badge) + "</span>" : "";
+const projectsView = $("#pview") || document.createElement("div"),
+  viewSwitch = $("#vsw") || document.createElement("div");
+let currentView = "map",
+  openProjectId = null,
+  indexFilter = "all",
+  lastOpenedId = null;
+function badgeHTML(p) {
+  return p.badge ? '<span class="tag">' + escapeHtml(p.badge) + "</span>" : "";
 }
-function cellHTML(p) {
+function mapCellHTML(p) {
   return (
     '<button type="button" class="cell' +
     (p.preview ? " big" : "") +
     '" data-p="' +
     p.id +
     '"' +
-    (p.id === last ? ' aria-current="true"' : "") +
+    (p.id === lastOpenedId ? ' aria-current="true"' : "") +
     ">" +
-    (p.preview ? pv[p.preview] : "") +
+    (p.preview ? PREVIEWS[p.preview] : "") +
     '<span class="n">' +
-    esc(p.stat) +
+    escapeHtml(p.stat) +
     '</span><span class="u">' +
-    esc(p.statLabel) +
+    escapeHtml(p.statLabel) +
     "</span>" +
-    tagHTML(p) +
+    badgeHTML(p) +
     '<span class="t">' +
-    ico(p.id) +
+    projectIcon(p.id) +
     "<span>" +
-    esc(p.title) +
+    escapeHtml(p.title) +
     "</span></span></button>"
   );
 }
 function mapHTML() {
   return (
     '<div class="topo"><canvas class="topofx" aria-hidden="true"></canvas>' +
-    NODES.map(
+    AREAS.map(
       (n) =>
         '<section class="node" id="n-' +
         n.id +
@@ -55,136 +55,96 @@ function mapHTML() {
         '</span><h3 id="nh-' +
         n.id +
         '">' +
-        esc(n.name) +
+        escapeHtml(n.name) +
         "</h3><span>" +
         tf("{n} proyectos", { n: n.projects.length }) +
         '</span></div><div class="cells' +
         (n.projects.filter((p) => !p.preview).length % 2 ? " odd" : "") +
         '">' +
-        n.projects.map(cellHTML).join("") +
+        n.projects.map(mapCellHTML).join("") +
         "</div></section>",
     ).join("") +
     '<i class="lk l1"><i></i></i><i class="lk v v1"><i></i></i><i class="lk v v2"><i></i></i><i class="lk l2"><i></i></i></div>'
   );
 }
-function detFR(p) {
-  const isCase = !!p.flyrankCase,
-    frHref = href("/flyrank/#" + (p.flyrankCase || p.flyrankTask));
-  const rel = p.related
-    ? '<div class="rel">' +
-      p.related
-        .map(({ id, note: why }) => {
-          const q = byId(id);
-          return (
-            tf("Se conecta con {p}, en {n}.", {
-              p: '<a href="#" data-p="' + q.id + '">' + esc(q.title) + "</a>",
-              n: esc(q.node.name),
-            }) +
-            " " +
-            esc(why) +
-            "."
-          );
-        })
-        .join("<br>") +
-      "</div>"
-    : "";
+/* "Se conecta con…": the projects this one is related to, in other areas. */
+function relatedHTML(p) {
+  if (!p.related) return "";
   return (
-    '<article class="det" id="det" aria-label="' +
-    esc(p.title) +
-    '"><div class="k">' +
-    esc(p.origin) +
-    ", " +
-    esc(p.year) +
-    "</div><h4>" +
-    ico(p.id) +
-    "<span>" +
-    esc(p.title) +
-    "</span></h4>" +
-    '<div class="big">' +
-    esc(p.stat) +
-    '</div><div class="bigu">' +
-    esc(p.statLabel) +
-    "</div>" +
-    (p.preview ? pv[p.preview] : "") +
-    "<p>" +
-    esc(p.summary) +
-    "</p>" +
-    '<p class="origin">' +
-    t(
-      isCase
-        ? "Nació en FlyRank, donde está su caso completo."
-        : "Nació como entrega del trayecto de Frontend de FlyRank.",
-    ) +
-    ' <a href="' +
-    frHref +
-    '">' +
-    t(isCase ? "Ver el caso" : "Ver la entrega") +
-    "</a></p>" +
-    '<div class="links" style="margin-top:12px">' +
-    p.links
-      .slice(0, 1)
-      .map((l) => '<a href="' + esc(l.url) + '">' + esc(l.label) + "</a>")
-      .join("") +
-    "</div>" +
-    rel +
-    "</article>"
+    '<div class="rel">' +
+    p.related
+      .map(({ id, note }) => {
+        const other = projectById(id);
+        return (
+          tf("Se conecta con {p}, en {n}.", {
+            p: '<a href="#" data-p="' + other.id + '">' + escapeHtml(other.title) + "</a>",
+            n: escapeHtml(other.area.name),
+          }) +
+          " " +
+          escapeHtml(note) +
+          "."
+        );
+      })
+      .join("<br>") +
+    "</div>"
   );
 }
-function detHTML(p) {
-  if (p.flyrankCase || p.flyrankTask) return detFR(p);
-  const rel = p.related
-    ? '<div class="rel">' +
-      p.related
-        .map(({ id, note: why }) => {
-          const q = byId(id);
-          return (
-            tf("Se conecta con {p}, en {n}.", {
-              p: '<a href="#" data-p="' + q.id + '">' + esc(q.title) + "</a>",
-              n: esc(q.node.name),
-            }) +
-            " " +
-            esc(why) +
-            "."
-          );
-        })
-        .join("<br>") +
+const linkHTML = (l) => '<a href="' + escapeHtml(l.url) + '">' + escapeHtml(l.label) + "</a>";
+/* The open project in the focus view. One that was born at FlyRank shows its first link and points to its
+   case or assignment there, where the rest of its detail lives. */
+function detailHTML(p) {
+  const flyrankId = p.flyrankCase || p.flyrankTask;
+  const rest = flyrankId
+    ? '<p class="origin">' +
+      t(
+        p.flyrankCase
+          ? "Nació en FlyRank, donde está su caso completo."
+          : "Nació como entrega del trayecto de Frontend de FlyRank.",
+      ) +
+      ' <a href="' +
+      href("/flyrank/#" + flyrankId) +
+      '">' +
+      t(p.flyrankCase ? "Ver el caso" : "Ver la entrega") +
+      "</a></p>" +
+      '<div class="links" style="margin-top:12px">' +
+      linkHTML(p.links[0]) +
       "</div>"
-    : "";
+    : (p.role ? '<p class="mine"><b>' + t("Mi parte:") + "</b> " + escapeHtml(p.role) + "</p>" : "") +
+      '<div class="chips">' +
+      p.stack.map((s) => "<span>" + escapeHtml(s) + "</span>").join("") +
+      '</div><div class="links">' +
+      p.links.map(linkHTML).join("") +
+      "</div>";
   return (
     '<article class="det" id="det" aria-label="' +
-    esc(p.title) +
+    escapeHtml(p.title) +
     '"><div class="k">' +
-    esc(p.origin) +
+    escapeHtml(p.origin) +
     ", " +
-    esc(p.year) +
+    escapeHtml(p.year) +
     "</div><h4>" +
-    ico(p.id) +
+    projectIcon(p.id) +
     "<span>" +
-    esc(p.title) +
+    escapeHtml(p.title) +
     "</span></h4>" +
     '<div class="big">' +
-    esc(p.stat) +
+    escapeHtml(p.stat) +
     '</div><div class="bigu">' +
-    esc(p.statLabel) +
+    escapeHtml(p.statLabel) +
     "</div>" +
-    (p.preview ? pv[p.preview] : "") +
+    (p.preview ? PREVIEWS[p.preview] : "") +
     "<p>" +
-    esc(p.summary) +
+    escapeHtml(p.summary) +
     "</p>" +
-    (p.role ? '<p class="mine"><b>' + t("Mi parte:") + "</b> " + esc(p.role) + "</p>" : "") +
-    '<div class="chips">' +
-    p.stack.map((s) => "<span>" + esc(s) + "</span>").join("") +
-    '</div><div class="links">' +
-    p.links.map((l) => '<a href="' + esc(l.url) + '">' + esc(l.label) + "</a>").join("") +
-    "</div>" +
-    rel +
+    rest +
+    relatedHTML(p) +
     "</article>"
   );
 }
 function focusHTML() {
-  const p = byId(open),
-    n = p.node;
-  const sw = NODES.map(
+  const p = projectById(openProjectId),
+    n = p.area;
+  const sw = AREAS.map(
     (m, i) =>
       (i ? '<i aria-hidden="true"></i>' : "") +
       '<button type="button" data-node="' +
@@ -194,7 +154,7 @@ function focusHTML() {
       '" aria-pressed="' +
       (m === n) +
       '">' +
-      esc(m.shortName) +
+      escapeHtml(m.shortName) +
       " " +
       m.projects.length +
       "</button>",
@@ -205,28 +165,28 @@ function focusHTML() {
       '<button type="button" class="row" data-p="' +
       q.id +
       '" aria-pressed="' +
-      (q.id === open) +
+      (q.id === openProjectId) +
       '"><span class="n">' +
-      esc(q.stat) +
+      escapeHtml(q.stat) +
       '</span><span class="t">' +
-      esc(q.title) +
+      escapeHtml(q.title) +
       '</span><span class="o">' +
-      esc(q.origin) +
+      escapeHtml(q.origin) +
       "</span></button>";
-    if (q.id === open) rows += detHTML(q);
+    if (q.id === openProjectId) rows += detailHTML(q);
   });
   return (
     '<div class="focus" style="--c:' +
     n.color +
     '"><div class="fbar"><button type="button" class="back" data-back>' +
-    t(prev === "stack" ? "Volver a Stack" : prev === "index" ? "Volver al índice" : "Volver al mapa") +
+    t(previousView === "stack" ? "Volver a Stack" : previousView === "index" ? "Volver al índice" : "Volver al mapa") +
     '</button><div class="nsw" role="group" aria-label="' +
     t("Nodos") +
     '">' +
     sw +
     "</div></div>" +
     '<div class="fbody"><div class="fnode"><h3>' +
-    esc(n.name) +
+    escapeHtml(n.name) +
     "</h3></div>" +
     rows +
     "</div></div>"
@@ -235,29 +195,31 @@ function focusHTML() {
 function indexHTML() {
   const f = [
     '<button type="button" data-f="all" aria-pressed="' +
-      (filt === "all") +
+      (indexFilter === "all") +
       '">' +
       t("Todos") +
       " " +
-      ALL.length +
+      PROJECTS.length +
       "</button>",
   ].concat(
-    NODES.map(
+    AREAS.map(
       (n) =>
         '<button type="button" data-f="' +
         n.id +
         '" data-c style="--c:' +
         n.color +
         '" aria-pressed="' +
-        (filt === n.id) +
+        (indexFilter === n.id) +
         '">' +
-        esc(n.shortName) +
+        escapeHtml(n.shortName) +
         " " +
         n.projects.length +
         "</button>",
     ),
   );
-  const list = ALL.filter((p) => filt === "all" || p.node.id === filt).sort((a, b) => b.year - a.year);
+  const list = PROJECTS.filter((p) => indexFilter === "all" || p.area.id === indexFilter).sort(
+    (a, b) => b.year - a.year,
+  );
   return (
     '<div class="ifilt" role="group" aria-label="' +
     t("Filtrar por nodo") +
@@ -278,22 +240,22 @@ function indexHTML() {
           '<button type="button" class="irow" data-p="' +
           p.id +
           '" style="--c:' +
-          p.node.color +
+          p.area.color +
           '"><span class="t">' +
-          esc(p.title) +
+          escapeHtml(p.title) +
           '</span><span class="o">' +
-          esc(p.origin) +
+          escapeHtml(p.origin) +
           '</span><span class="y">' +
-          esc(p.year) +
+          escapeHtml(p.year) +
           '</span><span class="n">' +
-          esc(p.stat) +
+          escapeHtml(p.stat) +
           "</span></button>",
       )
       .join("")
   );
 }
 /* Íconos de Stack, en 24 x 24 y del color de su grupo (currentColor). Los logos salen de Simple Icons (CC0, simpleicons.org); los que no tienen logo público son dibujos propios. Todo queda dentro del archivo, sin CDN. */
-const TICO = {
+const TECH_ICONS = {
   Python:
     '<path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/>',
   Java: '<path d="M11.915 0 11.7.215C9.515 2.4 7.47 6.39 6.046 10.483c-1.064 1.024-3.633 2.81-3.711 3.551-.093.87 1.746 2.611 1.55 3.235-.198.625-1.304 1.408-1.014 1.939.1.188.823.011 1.277-.491a13.389 13.389 0 0 0-.017 2.14c.076.906.27 1.668.643 2.232.372.563.956.911 1.667.911.397 0 .727-.114 1.024-.264.298-.149.571-.33.91-.5.68-.34 1.634-.666 3.53-.604 1.903.062 2.872.39 3.559.704.687.314 1.15.664 1.925.664.767 0 1.395-.336 1.807-.9.412-.563.631-1.33.72-2.24.06-.623.055-1.32 0-2.066.454.45 1.117.604 1.213.424.29-.53-.816-1.314-1.013-1.937-.198-.624 1.642-2.366 1.549-3.236-.08-.748-2.707-2.568-3.748-3.586C16.428 6.374 14.308 2.394 12.13.215zm.175 6.038a2.95 2.95 0 0 1 2.943 2.942 2.95 2.95 0 0 1-2.943 2.943A2.95 2.95 0 0 1 9.148 8.98a2.95 2.95 0 0 1 2.942-2.942zM8.685 7.983a3.515 3.515 0 0 0-.145.997c0 1.951 1.6 3.55 3.55 3.55 1.95 0 3.55-1.598 3.55-3.55 0-.329-.046-.648-.132-.951.334.095.64.208.915.336a42.699 42.699 0 0 1 2.042 5.829c.678 2.545 1.01 4.92.846 6.607-.082.844-.29 1.51-.606 1.94-.315.431-.713.651-1.315.651-.593 0-.932-.27-1.673-.61-.741-.338-1.825-.694-3.792-.758-1.974-.064-3.073.293-3.821.669-.375.188-.659.373-.911.5s-.466.2-.752.2c-.53 0-.876-.209-1.16-.64-.285-.43-.474-1.101-.545-1.948-.141-1.693.176-4.069.823-6.614a43.155 43.155 0 0 1 1.934-5.783c.348-.167.749-.31 1.192-.425zm-3.382 4.362a.216.216 0 0 1 .13.031c-.166.56-.323 1.116-.463 1.665a33.849 33.849 0 0 0-.547 2.555 3.9 3.9 0 0 0-.2-.39c-.58-1.012-.914-1.642-1.16-2.08.315-.24 1.679-1.755 2.24-1.781zm13.394.01c.562.027 1.926 1.543 2.24 1.783-.246.438-.58 1.068-1.16 2.08a4.428 4.428 0 0 0-.163.309 32.354 32.354 0 0 0-.562-2.49 40.579 40.579 0 0 0-.482-1.652.216.216 0 0 1 .127-.03z"/>',
@@ -358,9 +320,9 @@ const TICO = {
 };
 /* Stack: sale de las tecnologías que ya lista cada proyecto, así ninguna queda sin un proyecto que la respalde.
    HIDE saca las que no suman al perfil (siguen en el detalle de su proyecto). MAIN son las que se ven siempre; el resto, detrás de "Ver todas". */
-const SAME = { "Java 25": "Java", "Java 21": "Java" };
-const HIDE = new Set(["GLSL", "BeautifulSoup", "fpdf2", "Morphic", "Zod", "PyInstaller", "Testcontainers"]);
-const MAIN = new Set([
+const TECH_ALIASES = { "Java 25": "Java", "Java 21": "Java" };
+const HIDDEN_TECH = new Set(["GLSL", "BeautifulSoup", "fpdf2", "Morphic", "Zod", "PyInstaller", "Testcontainers"]);
+const MAIN_TECH = new Set([
   "Python",
   "Java",
   "TypeScript",
@@ -378,7 +340,7 @@ const MAIN = new Set([
   "pytest",
   "Playwright",
 ]);
-const KIND = [
+const TECH_GROUPS = [
   [
     "Lenguajes",
     "#1f6b4c",
@@ -397,20 +359,20 @@ const KIND = [
     ["WebGL2", "SVG", "Chrome built-in AI", "Win32", "Linux sysfs", "WinRT GATT", "Pharo"],
   ],
 ].map(([g, c, l]) => [g, c, l.map((x) => (x === "Pseudocódigo" ? t(x) : x))]);
-TICO[t("Pseudocódigo")] = TICO["Pseudocódigo"];
-TICO.egui =
+TECH_ICONS[t("Pseudocódigo")] = TECH_ICONS["Pseudocódigo"];
+TECH_ICONS.egui =
   '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M6 9h12M6 15h12"/><circle cx="10" cy="9" r="1.6" fill="currentColor"/><circle cx="15" cy="15" r="1.6" fill="currentColor"/></g>';
-const TECH = new Map();
-for (const p of ALL)
+const projectsByTech = new Map();
+for (const p of PROJECTS)
   for (const s of p.stack) {
-    const k = SAME[s] || s;
-    if (HIDE.has(k)) continue;
-    if (!TECH.has(k)) TECH.set(k, []);
-    TECH.get(k).push(p);
+    const k = TECH_ALIASES[s] || s;
+    if (HIDDEN_TECH.has(k)) continue;
+    if (!projectsByTech.has(k)) projectsByTech.set(k, []);
+    projectsByTech.get(k).push(p);
   }
-const byUse = (a, b) => TECH.get(b).length - TECH.get(a).length || a.localeCompare(b);
+const byProjectCount = (a, b) => projectsByTech.get(b).length - projectsByTech.get(a).length || a.localeCompare(b);
 /* #t-python, #t-cpp, #t-spring-boot: el nombre sin tildes ni signos, para pasar un enlace ya filtrado */
-const tslug = (k) =>
+const techSlug = (k) =>
   k
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
@@ -419,18 +381,24 @@ const tslug = (k) =>
     .replace(/#/g, "sharp")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
-const BYSLUG = new Map([...TECH.keys()].map((k) => [tslug(k), k]));
-let tech = [...TECH.keys()].sort(byUse)[0],
-  allTech = false;
+const techBySlug = new Map([...projectsByTech.keys()].map((k) => [techSlug(k), k]));
+let selectedTech = [...projectsByTech.keys()].sort(byProjectCount)[0],
+  showAllTech = false;
 function stackHTML() {
-  const known = new Set(KIND.flatMap((k) => k[2]));
-  const groups = KIND.concat([["Otras", "#4b5560", [...TECH.keys()].filter((k) => !known.has(k))]])
-    .map(([g, c, l]) => [g, c, l.filter((k) => TECH.has(k) && (allTech || MAIN.has(k) || k === tech)).sort(byUse)])
+  const known = new Set(TECH_GROUPS.flatMap((k) => k[2]));
+  const groups = TECH_GROUPS.concat([["Otras", "#4b5560", [...projectsByTech.keys()].filter((k) => !known.has(k))]])
+    .map(([g, c, l]) => [
+      g,
+      c,
+      l
+        .filter((k) => projectsByTech.has(k) && (showAllTech || MAIN_TECH.has(k) || k === selectedTech))
+        .sort(byProjectCount),
+    ])
     .filter((g) => g[2].length);
-  const ps = TECH.get(tech),
+  const ps = projectsByTech.get(selectedTech),
     cnt = (n) => (n === 1 ? t("1 proyecto") : tf("{n} proyectos", { n })),
     name = (k) => (k === "Pseudocódigo" ? t(k) : k);
-  const rest = [...TECH.keys()].filter((k) => !MAIN.has(k)).length;
+  const rest = [...projectsByTech.keys()].filter((k) => !MAIN_TECH.has(k)).length;
   return (
     '<div class="stk"><div class="stkg">' +
     groups
@@ -443,18 +411,18 @@ function stackHTML() {
           '</h3><div class="stkc">' +
           l
             .map((k) => {
-              const q = TECH.get(k);
+              const q = projectsByTech.get(k);
               return (
                 '<button type="button" data-tech="' +
-                esc(k) +
+                escapeHtml(k) +
                 '" aria-pressed="' +
-                (k === tech) +
+                (k === selectedTech) +
                 '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-                (TICO[k] || "") +
+                (TECH_ICONS[k] || "") +
                 '</svg><span class="k">' +
-                esc(name(k)) +
+                escapeHtml(name(k)) +
                 '</span><span class="dots" aria-hidden="true">' +
-                q.map((p) => '<i style="--c:' + p.node.color + '"></i>').join("") +
+                q.map((p) => '<i style="--c:' + p.area.color + '"></i>').join("") +
                 '</span><span class="vh">, ' +
                 cnt(q.length) +
                 "</span></button>"
@@ -465,12 +433,12 @@ function stackHTML() {
       )
       .join("") +
     '<button type="button" class="stkm" data-alltech aria-expanded="' +
-    allTech +
+    showAllTech +
     '">' +
-    (allTech ? t("Ver solo las principales") : tf("Ver todas ({n} más)", { n: rest })) +
+    (showAllTech ? t("Ver solo las principales") : tf("Ver todas ({n} más)", { n: rest })) +
     "</button></div>" +
     '<div class="stkp" aria-live="polite"><p class="stkh"><b>' +
-    esc(name(tech)) +
+    escapeHtml(name(selectedTech)) +
     "</b> " +
     tf(ps.length === 1 ? "en 1 proyecto" : "en {n} proyectos", { n: ps.length }) +
     "</p>" +
@@ -480,15 +448,15 @@ function stackHTML() {
           '<button type="button" class="irow" data-p="' +
           p.id +
           '" style="--c:' +
-          p.node.color +
+          p.area.color +
           '"><span class="t">' +
-          esc(p.title) +
+          escapeHtml(p.title) +
           '</span><span class="o">' +
-          esc(p.node.name) +
+          escapeHtml(p.area.name) +
           '</span><span class="y">' +
-          esc(p.year) +
+          escapeHtml(p.year) +
           '</span><span class="d">' +
-          esc(p.oneLiner) +
+          escapeHtml(p.oneLiner) +
           "</span></button>",
       )
       .join("") +
@@ -496,25 +464,33 @@ function stackHTML() {
     t("Los puntos son proyectos, del color de su nodo.") +
     "</p>" +
     '<p class="stkl"><button type="button" data-copytech>' +
-    tf("Copiar el enlace a {t}", { t: name(tech) }) +
+    tf("Copiar el enlace a {t}", { t: name(selectedTech) }) +
     "</button> <span>#t-" +
-    tslug(tech) +
+    techSlug(selectedTech) +
     "</span></p></div></div>"
   );
 }
 function render() {
-  pview.innerHTML =
-    view === "focus" ? focusHTML() : view === "index" ? indexHTML() : view === "stack" ? stackHTML() : mapHTML();
-  TFX.attach(pview.querySelector(".topo"));
-  vsw
+  projectsView.innerHTML =
+    currentView === "focus"
+      ? focusHTML()
+      : currentView === "index"
+        ? indexHTML()
+        : currentView === "stack"
+          ? stackHTML()
+          : mapHTML();
+  nodeCurrent.attach(projectsView.querySelector(".topo"));
+  viewSwitch
     .querySelectorAll("button")
-    .forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === (view === "focus" ? prev : view)));
+    .forEach((b) =>
+      b.setAttribute("aria-pressed", b.dataset.v === (currentView === "focus" ? previousView : currentView)),
+    );
 }
-let prev = "map";
-function pulse(nid) {
-  if (RM()) return;
-  for (const l of LINKS[nid]) {
-    const el = pview.querySelector("." + l);
+let previousView = "map";
+function pulseLinks(nid) {
+  if (prefersReducedMotion()) return;
+  for (const l of AREA_LINKS[nid]) {
+    const el = projectsView.querySelector("." + l);
     if (el) {
       el.classList.remove("run");
       void el.offsetWidth;
@@ -528,82 +504,83 @@ const setHash = (h) => {
     history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
   } catch (e) {}
 };
-function openP(id, jump) {
-  if (view !== "focus") prev = view;
-  last = id;
+function openProject(id, jump) {
+  if (currentView !== "focus") previousView = currentView;
+  lastOpenedId = id;
   setHash("p-" + id);
-  vt(() => {
-    view = "focus";
-    open = id;
+  withViewTransition(() => {
+    currentView = "focus";
+    openProjectId = id;
     render();
-    const r = pview.querySelector(".row[aria-pressed=true]");
+    const r = projectsView.querySelector(".row[aria-pressed=true]");
     r?.focus({ preventScroll: true });
   });
   const top = docTop($("#proyectos"));
-  if (scrollY > top + 40 || scrollY < top - 200) scrollTo({ top: top, behavior: RM() || jump ? "auto" : "smooth" });
+  if (scrollY > top + 40 || scrollY < top - 200)
+    scrollTo({ top: top, behavior: prefersReducedMotion() || jump ? "auto" : "smooth" });
 }
-function routeT(jump) {
-  const k = BYSLUG.get(location.hash.slice(3));
+function openTechFromHash(jump) {
+  const k = techBySlug.get(location.hash.slice(3));
   if (!k) return;
-  tech = k;
-  if (!MAIN.has(k)) allTech = true;
-  view = "stack";
-  prev = "stack";
-  open = null;
+  selectedTech = k;
+  if (!MAIN_TECH.has(k)) showAllTech = true;
+  currentView = "stack";
+  previousView = "stack";
+  openProjectId = null;
   render();
   const top = docTop($("#proyectos"));
-  scrollTo({ top: top, behavior: RM() || jump ? "auto" : "smooth" });
+  scrollTo({ top: top, behavior: prefersReducedMotion() || jump ? "auto" : "smooth" });
 }
-function routeP(jump) {
+function routeFromHash(jump) {
   if (!$("#proyectos")) return;
-  if (/^#t-/.test(location.hash)) return routeT(jump);
+  if (/^#t-/.test(location.hash)) return openTechFromHash(jump);
   const m = /^#p-([a-z0-9-]+)$/.exec(location.hash);
-  if (m && byId(m[1]) && open !== m[1]) openP(m[1], jump);
+  if (m && projectById(m[1]) && openProjectId !== m[1]) openProject(m[1], jump);
 }
-pview.addEventListener("click", (e) => {
+projectsView.addEventListener("click", (e) => {
   const a = e.target.closest("[data-p]");
   if (a) {
     e.preventDefault();
     const id = a.dataset.p;
-    if (view === "map") {
-      const nid = byId(id).node.id;
-      pulse(nid);
-      setTimeout(() => openP(id), RM() ? 0 : 260);
-    } else openP(id);
+    if (currentView === "map") {
+      const nid = projectById(id).area.id;
+      pulseLinks(nid);
+      setTimeout(() => openProject(id), prefersReducedMotion() ? 0 : 260);
+    } else openProject(id);
     return;
   }
   const nb = e.target.closest("[data-node]");
   if (nb) {
-    const n = NODES.find((x) => x.id === nb.dataset.node);
-    openP(n.projects[0].id);
+    const n = AREAS.find((x) => x.id === nb.dataset.node);
+    openProject(n.projects[0].id);
     return;
   }
   if (e.target.closest("[data-back]")) {
-    setHash(prev === "stack" ? "t-" + tslug(tech) : "proyectos");
-    vt(() => {
-      view = prev;
-      open = null;
+    setHash(previousView === "stack" ? "t-" + techSlug(selectedTech) : "proyectos");
+    withViewTransition(() => {
+      currentView = previousView;
+      openProjectId = null;
       render();
     });
     return;
   }
   const tb = e.target.closest("[data-tech]");
   if (tb) {
-    tech = tb.dataset.tech;
-    setHash("t-" + tslug(tech));
+    selectedTech = tb.dataset.tech;
+    setHash("t-" + techSlug(selectedTech));
     render();
-    pview.querySelector('[data-tech="' + CSS.escape(tech) + '"]').focus();
+    projectsView.querySelector('[data-tech="' + CSS.escape(selectedTech) + '"]').focus();
     return;
   }
   if (e.target.closest("[data-alltech]")) {
-    allTech = !allTech;
+    showAllTech = !showAllTech;
     render();
-    pview.querySelector("[data-alltech]").focus();
+    projectsView.querySelector("[data-alltech]").focus();
     return;
   }
   const cb = e.target.closest("[data-copytech]");
   if (cb) {
-    const u = location.origin + location.pathname + "#t-" + tslug(tech);
+    const u = location.origin + location.pathname + "#t-" + techSlug(selectedTech);
     const ok = () => {
       cb.textContent = t("Enlace copiado");
     };
@@ -614,42 +591,42 @@ pview.addEventListener("click", (e) => {
   }
   const fb = e.target.closest("[data-f]");
   if (fb) {
-    filt = fb.dataset.f;
+    indexFilter = fb.dataset.f;
     render();
-    pview.querySelector('[data-f="' + filt + '"]').focus();
+    projectsView.querySelector('[data-f="' + indexFilter + '"]').focus();
   }
 });
-pview.addEventListener("pointermove", (e) => {
+projectsView.addEventListener("pointermove", (e) => {
   const c = e.target.closest(".cell");
   if (!c) return;
   const r = c.getBoundingClientRect();
   c.style.setProperty("--mx", e.clientX - r.left + "px");
   c.style.setProperty("--my", e.clientY - r.top + "px");
 });
-vsw.addEventListener("click", (e) => {
+viewSwitch.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  if (b.dataset.v === "stack") setHash("t-" + tslug(tech));
-  else if (open || /^#t-/.test(location.hash)) setHash("proyectos");
-  vt(() => {
-    view = b.dataset.v;
-    prev = view;
-    open = null;
+  if (b.dataset.v === "stack") setHash("t-" + techSlug(selectedTech));
+  else if (openProjectId || /^#t-/.test(location.hash)) setHash("proyectos");
+  withViewTransition(() => {
+    currentView = b.dataset.v;
+    previousView = currentView;
+    openProjectId = null;
     render();
   });
 });
 render();
-addEventListener("hashchange", () => routeP(false));
-if (location.hash) requestAnimationFrame(() => routeP(true));
+addEventListener("hashchange", () => routeFromHash(false));
+if (location.hash) requestAnimationFrame(() => routeFromHash(true));
 
 // The hero opens projects and goes back to the map.
-export const isMapView = () => view === "map";
+export const isMapView = () => currentView === "map";
 export function showMap() {
-  if (view !== "map") {
-    view = "map";
-    prev = "map";
-    open = null;
+  if (currentView !== "map") {
+    currentView = "map";
+    previousView = "map";
+    openProjectId = null;
     render();
   }
 }
-export { openP, pview };
+export { openProject, projectsView };

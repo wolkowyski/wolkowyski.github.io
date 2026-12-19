@@ -1233,10 +1233,6 @@ button {
   background-image: url("/img/competitor-watch.webp");
 }
 
-.pv.shot-cal {
-  background-image: url("/img/cursada.webp");
-}
-
 .det .pv.shot-pv {
   height: 230px;
 }
@@ -1300,12 +1296,6 @@ button {
   border: 1px solid color-mix(in srgb, var(--c) 30%, var(--c-rule2));
   border-radius: 2px;
   padding: 0 5px;
-}
-
-.tag.fr {
-  color: var(--c-on);
-  background: var(--green);
-  border-color: var(--green);
 }
 
 @media (width <= 700px) {

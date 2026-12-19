@@ -2,14 +2,14 @@ import { pageData } from "./page-data.js";
 
 /* The portfolio's four areas and their 16 projects (src/data/areas.json and projects.json), in the page's language.
    Each area lists its projects and each project knows its area. */
-export const NODES = (pageData.areas ?? []).map((area) => ({ ...area, projects: [] }));
-export const ALL = (pageData.projects ?? []).map((project) => {
-  const node = NODES.find((n) => n.id === project.area);
-  const p = { ...project, node };
-  node.projects.push(p);
-  return p;
+export const AREAS = (pageData.areas ?? []).map((area) => ({ ...area, projects: [] }));
+export const PROJECTS = (pageData.projects ?? []).map((data) => {
+  const area = AREAS.find((a) => a.id === data.area);
+  const project = { ...data, area };
+  area.projects.push(project);
+  return project;
 });
-export const ICO = {
+export const PROJECT_ICONS = {
   competitor:
     '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.4"/><path d="M9.5 15.5l2-2 1.8 1.4 2.4-2.6"/>',
   squatgym:
@@ -37,7 +37,9 @@ export const ICO = {
   conquista: '<path d="M5.5 21V3.5"/><path d="M5.5 4h12l-2.6 4 2.6 4h-12"/><path d="M3 21h9"/>',
   aed: '<rect x="8" y="2" width="8" height="4.5" rx="1"/><path d="M12 6.5V9"/><path d="M12 9l5 4-5 4-5-4z"/><path d="M12 17v4.5"/>',
 };
-export const ico = (id) =>
-  ICO[id] ? '<span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24">' + ICO[id] + "</svg></span>" : "";
-export const byId = (id) => ALL.find((p) => p.id === id);
-export const LINKS = { be: ["l1", "v1"], sy: ["l1", "v2"], fe: ["v1", "l2"], un: ["v2", "l2"] };
+export const projectIcon = (id) =>
+  PROJECT_ICONS[id]
+    ? '<span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24">' + PROJECT_ICONS[id] + "</svg></span>"
+    : "";
+export const projectById = (id) => PROJECTS.find((p) => p.id === id);
+export const AREA_LINKS = { be: ["l1", "v1"], sy: ["l1", "v2"], fe: ["v1", "l2"], un: ["v2", "l2"] };

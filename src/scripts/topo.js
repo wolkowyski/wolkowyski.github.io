@@ -1,14 +1,14 @@
-import { RM } from "./core.js";
+import { prefersReducedMotion } from "./core.js";
 
 /* Topographic lines in the colours given, slowly moving (used on FlyRank, Facultad, the lab page and 404). */
-export function TOPO(cv, hex, amp) {
-  if (!cv) return;
+export function drawTopography(canvas, colors, amplitude) {
+  if (!canvas) return;
   let gl = null,
-    U = {},
+    uniforms = {},
     raf = 0,
-    vis = true,
+    visible = true,
     drawn = false;
-  const FST = `#version 300 es
+  const FRAGMENT_SOURCE = `#version 300 es
 precision highp float;
 uniform vec2 res;uniform float t,dp,amp;uniform vec3 K[3];out vec4 o;
 float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -25,37 +25,40 @@ void main(){
  float a=(iso*.14+gr*.03)*amp;
  o=vec4(c*a,a);}`;
   try {
-    gl = cv.getContext("webgl2", { premultipliedAlpha: true, antialias: false });
+    gl = canvas.getContext("webgl2", { premultipliedAlpha: true, antialias: false });
   } catch (e) {
     gl = null;
   }
   if (!gl) return;
   try {
-    const mk = (ty, src) => {
+    const compile = (ty, src) => {
       const sh = gl.createShader(ty);
       gl.shaderSource(sh, src);
       gl.compileShader(sh);
       if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(sh);
       return sh;
     };
-    const pg = gl.createProgram();
-    gl.attachShader(pg, mk(gl.VERTEX_SHADER, "#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));
-    gl.attachShader(pg, mk(gl.FRAGMENT_SHADER, FST));
-    gl.linkProgram(pg);
-    if (!gl.getProgramParameter(pg, gl.LINK_STATUS)) throw "link";
-    gl.useProgram(pg);
+    const program = gl.createProgram();
+    gl.attachShader(
+      program,
+      compile(gl.VERTEX_SHADER, "#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"),
+    );
+    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT_SOURCE));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw "link";
+    gl.useProgram(program);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const a = gl.getAttribLocation(pg, "a");
+    const a = gl.getAttribLocation(program, "a");
     gl.enableVertexAttribArray(a);
     gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    for (const n of ["res", "t", "dp", "amp", "K"]) U[n] = gl.getUniformLocation(pg, n);
-    const setK = () => {
+    for (const n of ["res", "t", "dp", "amp", "K"]) uniforms[n] = gl.getUniformLocation(program, n);
+    const setColors = () => {
       const dk = document.documentElement.dataset.theme === "dark";
       gl.uniform3fv(
-        U.K,
+        uniforms.K,
         new Float32Array(
-          hex.flatMap((h) =>
+          colors.flatMap((h) =>
             [1, 3, 5].map((i) => {
               const v = parseInt(h.slice(i, i + 2), 16) / 255;
               return dk ? 0.45 + v * 0.55 : v;
@@ -65,49 +68,49 @@ void main(){
       );
       drawn = false;
     };
-    setK();
-    addEventListener("themechange", setK);
-    gl.uniform1f(U.amp, amp);
+    setColors();
+    addEventListener("themechange", setColors);
+    gl.uniform1f(uniforms.amp, amplitude);
   } catch (e) {
     gl = null;
     return;
   }
-  function size() {
-    const r = cv.getBoundingClientRect(),
+  function resize() {
+    const r = canvas.getBoundingClientRect(),
       d = Math.min(2, window.devicePixelRatio || 1);
-    cv.width = Math.max(1, Math.round(r.width * d));
-    cv.height = Math.max(1, Math.round(r.height * d));
-    gl.uniform1f(U.dp, d);
+    canvas.width = Math.max(1, Math.round(r.width * d));
+    canvas.height = Math.max(1, Math.round(r.height * d));
+    gl.uniform1f(uniforms.dp, d);
     drawn = false;
   }
   function loop(now) {
     raf = 0;
-    const rm = RM();
-    if (!rm || !drawn) {
-      gl.viewport(0, 0, cv.width, cv.height);
+    const reduced = prefersReducedMotion();
+    if (!reduced || !drawn) {
+      gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform2f(U.res, cv.width, cv.height);
-      gl.uniform1f(U.t, rm ? 40 : now / 1000);
+      gl.uniform2f(uniforms.res, canvas.width, canvas.height);
+      gl.uniform1f(uniforms.t, reduced ? 40 : now / 1000);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      drawn = rm;
+      drawn = reduced;
     }
-    if (vis && !document.hidden) raf = requestAnimationFrame(loop);
+    if (visible && !document.hidden) raf = requestAnimationFrame(loop);
   }
   const kick = () => {
-    if (!raf && vis && !document.hidden) raf = requestAnimationFrame(loop);
+    if (!raf && visible && !document.hidden) raf = requestAnimationFrame(loop);
   };
-  size();
+  resize();
   if (window.ResizeObserver)
     new ResizeObserver(() => {
-      size();
+      resize();
       kick();
-    }).observe(cv);
+    }).observe(canvas);
   if (window.IntersectionObserver)
     new IntersectionObserver((es) => {
-      vis = es.some((x) => x.isIntersecting);
+      visible = es.some((x) => x.isIntersecting);
       kick();
-    }).observe(cv);
+    }).observe(canvas);
   document.addEventListener("visibilitychange", kick);
   kick();
 }

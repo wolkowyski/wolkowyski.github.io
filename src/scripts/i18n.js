@@ -22,7 +22,7 @@ export function t(text) {
 /* t() with {name} placeholders: tf("Ver los {n} en el mapa", { n: 5 }) */
 export const tf = (s, v) => t(s).replace(/\{(\w+)\}/g, (_, k) => v[k]);
 
-export const fmtDate = (d, long) => {
+export const formatDate = (d, long) => {
   const [y, m, dd] = d.split("-").map(Number);
   return new Intl.DateTimeFormat(lang === "es" ? "es-AR" : "en-US", {
     day: "numeric",

@@ -1,30 +1,30 @@
-import { $, esc, RM } from "./core.js";
+import { $, escapeHtml, prefersReducedMotion } from "./core.js";
 import { t, tf } from "./i18n.js";
-import { TOPO } from "./topo.js";
+import { drawTopography } from "./topo.js";
 import { pageData } from "./page-data.js";
 
 // Facultad: the 36 subjects of the 2023 plan, their prerequisites and areas, year by year (src/data/subjects.json).
 (function () {
-  const { areas: AREAS, subjects: S } = pageData.university,
+  const { areas: AREAS, subjects: SUBJECTS } = pageData.university,
     YEARS = [2023, 2024, 2025, 2026, 2027];
-  const map = $("#umap"),
-    svg = $("#ulines"),
-    det = $("#udet"),
-    yrs = $("#uyears"),
-    cap = $("#ucap"),
-    pbtn = $("#uplay");
-  const by = {};
-  S.forEach((s) => (by[s.number] = s));
-  const areaOf = {};
-  S.forEach((s) => (areaOf[s.number] = AREAS.find((a) => a.id === s.area)));
-  const down = {};
-  S.forEach((s) =>
-    [...s.requires.taken, ...s.requires.passed].forEach((p) => (down[p] = down[p] || []).push(s.number)),
+  const planEl = $("#umap"),
+    linesSvg = $("#ulines"),
+    detailEl = $("#udet"),
+    yearButtons = $("#uyears"),
+    yearCaption = $("#ucap"),
+    playButton = $("#uplay");
+  const subjectByNumber = {};
+  SUBJECTS.forEach((s) => (subjectByNumber[s.number] = s));
+  const areaOfSubject = {};
+  SUBJECTS.forEach((s) => (areaOfSubject[s.number] = AREAS.find((a) => a.id === s.area)));
+  const unlocks = {};
+  SUBJECTS.forEach((s) =>
+    [...s.requires.taken, ...s.requires.passed].forEach((p) => (unlocks[p] = unlocks[p] || []).push(s.number)),
   );
-  let yr = 2026,
-    sel = 0,
+  let selectedYear = 2026,
+    selectedSubject = 0,
     timer = 0;
-  map.insertAdjacentHTML(
+  planEl.insertAdjacentHTML(
     "beforeend",
     [1, 2, 3, 4, 5]
       .map(
@@ -32,7 +32,7 @@ import { pageData } from "./page-data.js";
           '<div class="ucol"><h3>' +
           tf("{n}.º año", { n: y }) +
           "</h3><ol>" +
-          S.filter((s) => s.year === y)
+          SUBJECTS.filter((s) => s.year === y)
             .map(
               (s) =>
                 '<li><button type="button" class="ucell' +
@@ -41,9 +41,9 @@ import { pageData } from "./page-data.js";
                 '" data-n="' +
                 s.number +
                 '" style="--a:' +
-                areaOf[s.number].color +
+                areaOfSubject[s.number].color +
                 '">' +
-                esc(s.name) +
+                escapeHtml(s.name) +
                 (s.projects ? '<span class="gh" aria-label="' + t(", con proyecto") + '">GH</span>' : "") +
                 "</button></li>",
             )
@@ -52,7 +52,7 @@ import { pageData } from "./page-data.js";
       )
       .join(""),
   );
-  yrs.innerHTML = YEARS.map(
+  yearButtons.innerHTML = YEARS.map(
     (y) =>
       '<button type="button" data-y="' +
       y +
@@ -62,11 +62,11 @@ import { pageData } from "./page-data.js";
       y +
       "</small></button>",
   ).join("");
-  const uarea = $("#uarea"),
-    uview = $("#uview"),
-    u3 = map.closest(".u3");
-  let afoc = "";
-  uarea.innerHTML =
+  const areaPanel = $("#uarea"),
+    viewSwitch = $("#uview"),
+    planSection = planEl.closest(".u3");
+  let focusedArea = "";
+  areaPanel.innerHTML =
     '<div class="uabar" aria-hidden="true">' +
     AREAS.map((a) => '<i style="--a:' + a.color + ";flex:" + a.hours + ' 1 0"></i>').join("") +
     '</div><div class="uachips" role="group" aria-label="' +
@@ -79,7 +79,7 @@ import { pageData } from "./page-data.js";
         '" aria-pressed="false" style="--a:' +
         a.color +
         '">' +
-        esc(a.name) +
+        escapeHtml(a.name) +
         "<small>" +
         a.hours +
         " h</small></button>",
@@ -90,44 +90,44 @@ import { pageData } from "./page-data.js";
     ) +
     "</p>";
   function setArea(k) {
-    afoc = afoc === k ? "" : k;
-    map.classList.toggle("afoc", !!afoc);
-    uarea.querySelectorAll("[data-a]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.a === afoc));
-    map
+    focusedArea = focusedArea === k ? "" : k;
+    planEl.classList.toggle("afoc", !!focusedArea);
+    areaPanel.querySelectorAll("[data-a]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.a === focusedArea));
+    planEl
       .querySelectorAll(".ucell")
-      .forEach((c) => c.classList.toggle("ain", !!afoc && areaOf[+c.dataset.n].id === afoc));
+      .forEach((c) => c.classList.toggle("ain", !!focusedArea && areaOfSubject[+c.dataset.n].id === focusedArea));
   }
-  uarea.addEventListener("click", (e) => {
+  areaPanel.addEventListener("click", (e) => {
     const b = e.target.closest("[data-a]");
     if (b) setArea(b.dataset.a);
   });
   function setView(v) {
-    const ar = v === "area";
+    const byArea = v === "area";
     stop();
-    map.classList.toggle("byarea", ar);
-    uarea.classList.toggle("on", ar);
-    u3.classList.toggle("areas", ar);
-    uview.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.uv === v));
-    yrs.hidden = ar;
-    pbtn.hidden = ar;
-    cap.hidden = ar;
-    if (!ar && afoc) setArea(afoc);
+    planEl.classList.toggle("byarea", byArea);
+    areaPanel.classList.toggle("on", byArea);
+    planSection.classList.toggle("areas", byArea);
+    viewSwitch.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.uv === v));
+    yearButtons.hidden = byArea;
+    playButton.hidden = byArea;
+    yearCaption.hidden = byArea;
+    if (!byArea && focusedArea) setArea(focusedArea);
   }
-  uview.addEventListener("click", (e) => {
+  viewSwitch.addEventListener("click", (e) => {
     const b = e.target.closest("[data-uv]");
     if (b) setView(b.dataset.uv);
   });
-  const cell = (n) => map.querySelector('[data-n="' + n + '"]');
+  const cell = (n) => planEl.querySelector('[data-n="' + n + '"]');
   /* año a año según el plan: lo anterior al año elegido ya pasó, el elegido es el que toca */
   function stateAt(n, y) {
-    const l = by[n].year,
+    const l = subjectByNumber[n].year,
       cy = y - 2022;
     return l < cy ? "c" : l === cy ? "p" : "0";
   }
   function lines() {
-    const R = map.getBoundingClientRect();
-    let h = "";
-    for (const s of S)
+    const planRect = planEl.getBoundingClientRect();
+    let paths = "";
+    for (const s of SUBJECTS)
       for (const [kind, arr] of [
         ["c", s.requires.taken],
         ["r", s.requires.passed],
@@ -135,12 +135,12 @@ import { pageData } from "./page-data.js";
         for (const p of arr) {
           const a = cell(p).getBoundingClientRect(),
             b = cell(s.number).getBoundingClientRect();
-          const x1 = a.right - R.left,
-            y1 = a.top + a.height / 2 - R.top,
-            x2 = b.left - R.left,
-            y2 = b.top + b.height / 2 - R.top,
+          const x1 = a.right - planRect.left,
+            y1 = a.top + a.height / 2 - planRect.top,
+            x2 = b.left - planRect.left,
+            y2 = b.top + b.height / 2 - planRect.top,
             dx = Math.max(16, (x2 - x1) * 0.45);
-          h +=
+          paths +=
             '<path class="' +
             kind +
             '" data-f="' +
@@ -165,50 +165,50 @@ import { pageData } from "./page-data.js";
             y2.toFixed(1) +
             '"/>';
         }
-    svg.innerHTML = h;
-    if (sel) mark(sel);
+    linesSvg.innerHTML = paths;
+    if (selectedSubject) highlightChain(selectedSubject);
   }
-  function anc(n, acc) {
-    for (const p of [...by[n].requires.taken, ...by[n].requires.passed])
+  function prerequisitesOf(n, acc) {
+    for (const p of [...subjectByNumber[n].requires.taken, ...subjectByNumber[n].requires.passed])
       if (!acc.has(p)) {
         acc.add(p);
-        anc(p, acc);
+        prerequisitesOf(p, acc);
       }
     return acc;
   }
-  function des(n, acc) {
-    for (const d of down[n] || [])
+  function unlockedBy(n, acc) {
+    for (const d of unlocks[n] || [])
       if (!acc.has(d)) {
         acc.add(d);
-        des(d, acc);
+        unlockedBy(d, acc);
       }
     return acc;
   }
-  function mark(n) {
-    const up = n ? anc(n, new Set()) : new Set(),
-      dn = n ? des(n, new Set()) : new Set(),
-      rm = RM();
-    map.classList.toggle("sel", !!n);
-    map.querySelectorAll(".ucell").forEach((c) => {
+  function highlightChain(n) {
+    const before = n ? prerequisitesOf(n, new Set()) : new Set(),
+      after = n ? unlockedBy(n, new Set()) : new Set(),
+      reduced = prefersReducedMotion();
+    planEl.classList.toggle("sel", !!n);
+    planEl.querySelectorAll(".ucell").forEach((c) => {
       const k = +c.dataset.n;
       c.classList.toggle("me", k === n);
-      c.classList.toggle("up", up.has(k));
-      c.classList.toggle("dn", dn.has(k));
+      c.classList.toggle("up", before.has(k));
+      c.classList.toggle("dn", after.has(k));
     });
-    svg.querySelectorAll("path").forEach((p) => {
-      const f = +p.dataset.f,
-        t = +p.dataset.t;
-      const u = t === n || (up.has(t) && up.has(f)),
-        d = f === n || (dn.has(f) && dn.has(t));
-      p.classList.toggle("hu", !!n && u);
-      p.classList.toggle("hd", !!n && d && !u);
-      p.classList.toggle("flow", !!n && (u || d) && !rm);
+    linesSvg.querySelectorAll("path").forEach((p) => {
+      const from = +p.dataset.f,
+        to = +p.dataset.t;
+      const isBefore = to === n || (before.has(to) && before.has(from)),
+        isAfter = from === n || (after.has(from) && after.has(to));
+      p.classList.toggle("hu", !!n && isBefore);
+      p.classList.toggle("hd", !!n && isAfter && !isBefore);
+      p.classList.toggle("flow", !!n && (isBefore || isAfter) && !reduced);
     });
   }
-  const names = (a) => (a.length ? a.map((n) => by[n].name).join(", ") : t("Ninguna"));
+  const names = (a) => (a.length ? a.map((n) => subjectByNumber[n].name).join(", ") : t("Ninguna"));
   function detail(n) {
     if (!n) {
-      det.innerHTML =
+      detailEl.innerHTML =
         "<h3>" +
         t("Elegí una materia") +
         '</h3><p class="hint" style="margin-top:8px">' +
@@ -216,47 +216,49 @@ import { pageData } from "./page-data.js";
         "</p>";
       return;
     }
-    const s = by[n],
-      st = stateAt(n, yr),
-      a = areaOf[n];
-    const txt = t({ c: "Anterior al año elegido.", p: "Es del año elegido.", 0: "Viene más adelante en el plan." }[st]);
-    const pr = s.projects || [];
-    det.innerHTML =
+    const s = subjectByNumber[n],
+      st = stateAt(n, selectedYear),
+      a = areaOfSubject[n];
+    const stateText = t(
+      { c: "Anterior al año elegido.", p: "Es del año elegido.", 0: "Viene más adelante en el plan." }[st],
+    );
+    const projects = s.projects || [];
+    detailEl.innerHTML =
       "<h3>" +
-      esc(s.name) +
+      escapeHtml(s.name) +
       '</h3><p class="uy">' +
       tf("{n}.º año del plan, {y}", { n: s.year, y: 2022 + s.year }) +
       (s.integrator ? t(", integradora") : "") +
       '</p><p class="ust"><i class="sw st-' +
       st +
       '"></i><span>' +
-      txt +
+      stateText +
       '</span></p><p class="ust"><i style="background:' +
       a.color +
       '"></i><span>' +
-      esc(a.name) +
+      escapeHtml(a.name) +
       "</span></p><dl><dt>" +
       t("Para cursarla, cursadas") +
       "</dt><dd>" +
-      esc(names(s.requires.taken)) +
+      escapeHtml(names(s.requires.taken)) +
       "</dd><dt>" +
       t("Y con el final aprobado") +
       "</dt><dd>" +
-      esc(names(s.requires.passed)) +
+      escapeHtml(names(s.requires.passed)) +
       "</dd><dt>" +
       t("Habilita") +
       "</dt><dd>" +
-      esc(names(down[n] || [])) +
+      escapeHtml(names(unlocks[n] || [])) +
       "</dd></dl>" +
-      (pr.length
+      (projects.length
         ? '<ul class="uproj">' +
-          pr
+          projects
             .map(
               (p) =>
                 '<li><a href="' +
                 p.url +
                 '">' +
-                esc(p.title) +
+                escapeHtml(p.title) +
                 '</a> <span style="color:var(--gr)">' +
                 p.year +
                 "</span></li>",
@@ -266,19 +268,19 @@ import { pageData } from "./page-data.js";
         : "");
   }
   function setYear(y, anim) {
-    const prev = yr;
-    yr = y;
+    const prev = selectedYear;
+    selectedYear = y;
     let k = 0,
       c = 0;
-    yrs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.y === y));
-    for (const s of S) {
+    yearButtons.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.y === y));
+    for (const s of SUBJECTS) {
       const el = cell(s.number),
         st = stateAt(s.number, y),
         was = stateAt(s.number, prev);
       el.classList.remove("st-0", "st-c", "st-p", "st-x");
       el.classList.add("st-" + st);
       if (st !== "0") c++;
-      if (anim && st !== was && !RM()) {
+      if (anim && st !== was && !prefersReducedMotion()) {
         el.classList.remove("pop");
         void el.offsetWidth;
         el.style.setProperty("--k", k++);
@@ -287,24 +289,25 @@ import { pageData } from "./page-data.js";
     }
     $("#uCount").textContent = c;
     $("#uCountL").textContent = y < 2023 ? t("materias del plan") : tf("materias hasta {n}.º año", { n: y - 2022 });
-    cap.textContent = y === 2026 ? t("Acá estoy ahora: 4.º año.") : y === 2027 ? t("5.º año, el último del plan.") : "";
-    if (sel) detail(sel);
+    yearCaption.textContent =
+      y === 2026 ? t("Acá estoy ahora: 4.º año.") : y === 2027 ? t("5.º año, el último del plan.") : "";
+    if (selectedSubject) detail(selectedSubject);
   }
   function stop() {
     clearTimeout(timer);
     timer = 0;
-    pbtn.setAttribute("aria-pressed", "false");
-    pbtn.querySelector("span").textContent = t("Reproducir");
+    playButton.setAttribute("aria-pressed", "false");
+    playButton.querySelector("span").textContent = t("Reproducir");
   }
   function play() {
-    if (map.classList.contains("byarea")) setView("year");
+    if (planEl.classList.contains("byarea")) setView("year");
     stop();
-    if (RM()) {
+    if (prefersReducedMotion()) {
       setYear(2026, false);
       return;
     }
-    pbtn.setAttribute("aria-pressed", "true");
-    pbtn.querySelector("span").textContent = t("Reproduciendo");
+    playButton.setAttribute("aria-pressed", "true");
+    playButton.querySelector("span").textContent = t("Reproduciendo");
     let i = 0;
     setYear(2022, false);
     const step = () => {
@@ -319,32 +322,37 @@ import { pageData } from "./page-data.js";
     };
     timer = setTimeout(step, 250);
   }
-  yrs.addEventListener("click", (e) => {
+  yearButtons.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (b) {
       stop();
       setYear(+b.dataset.y, true);
     }
   });
-  pbtn.addEventListener("click", () => (timer ? stop() : play()));
+  playButton.addEventListener("click", () => (timer ? stop() : play()));
   /* en el celular el detalle se abre debajo de la materia tocada, no arriba de la lista */
-  const home = det.parentNode,
-    one = matchMedia("(max-width:640px)"),
-    slot = document.createElement("li");
-  slot.className = "uslot";
-  function place() {
-    if (one.matches && sel) {
-      cell(sel).closest("li").after(slot);
-      slot.appendChild(det);
-    } else if (det.parentNode !== home) {
-      home.appendChild(det);
-      slot.remove();
+  const detailHome = detailEl.parentNode,
+    narrowScreen = matchMedia("(max-width:640px)"),
+    detailSlot = document.createElement("li");
+  detailSlot.className = "uslot";
+  function placeDetail() {
+    if (narrowScreen.matches && selectedSubject) {
+      cell(selectedSubject).closest("li").after(detailSlot);
+      detailSlot.appendChild(detailEl);
+    } else if (detailEl.parentNode !== detailHome) {
+      detailHome.appendChild(detailEl);
+      detailSlot.remove();
     }
-    if (sel && !one.matches && matchMedia("(max-width:860px)").matches && det.getBoundingClientRect().top < 0)
-      det.scrollIntoView({ block: "start", behavior: RM() ? "auto" : "smooth" });
+    if (
+      selectedSubject &&
+      !narrowScreen.matches &&
+      matchMedia("(max-width:860px)").matches &&
+      detailEl.getBoundingClientRect().top < 0
+    )
+      detailEl.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }
-  one.addEventListener("change", place);
-  map.addEventListener("click", (e) => {
+  narrowScreen.addEventListener("change", placeDetail);
+  planEl.addEventListener("click", (e) => {
     const b = e.target.closest(".ucell");
     if (!b) return;
     if (timer) {
@@ -352,33 +360,33 @@ import { pageData } from "./page-data.js";
       setYear(2026, false);
     }
     const n = +b.dataset.n;
-    sel = sel === n ? 0 : n;
-    mark(sel);
-    detail(sel);
-    place();
+    selectedSubject = selectedSubject === n ? 0 : n;
+    highlightChain(selectedSubject);
+    detail(selectedSubject);
+    placeDetail();
   });
-  map.addEventListener("pointerover", (e) => {
+  planEl.addEventListener("pointerover", (e) => {
     const b = e.target.closest(".ucell");
-    if (b && !sel && e.pointerType === "mouse") {
-      mark(+b.dataset.n);
+    if (b && !selectedSubject && e.pointerType === "mouse") {
+      highlightChain(+b.dataset.n);
       detail(+b.dataset.n);
     }
   });
-  map.addEventListener("pointerout", (e) => {
+  planEl.addEventListener("pointerout", (e) => {
     const b = e.target.closest(".ucell");
-    if (b && !sel && e.pointerType === "mouse" && !b.contains(e.relatedTarget)) {
-      mark(0);
+    if (b && !selectedSubject && e.pointerType === "mouse" && !b.contains(e.relatedTarget)) {
+      highlightChain(0);
       detail(0);
     }
   });
-  map.addEventListener("focusin", (e) => {
+  planEl.addEventListener("focusin", (e) => {
     const b = e.target.closest(".ucell");
-    if (b && !sel) {
-      mark(+b.dataset.n);
+    if (b && !selectedSubject) {
+      highlightChain(+b.dataset.n);
       detail(+b.dataset.n);
     }
   });
-  new ResizeObserver(() => requestAnimationFrame(lines)).observe(map);
+  new ResizeObserver(() => requestAnimationFrame(lines)).observe(planEl);
   setYear(2026, false);
   detail(0);
   requestAnimationFrame(lines);
@@ -392,7 +400,7 @@ import { pageData } from "./page-data.js";
         }
     },
     { threshold: 0.35 },
-  ).observe(map);
-  return { play, setYear, year: () => yr };
+  ).observe(planEl);
+  return { play, setYear, year: () => selectedYear };
 })();
-TOPO($("#utopo"), ["#1f6b4c", "#2f7a57", "#5d6b22"], 0.8);
+drawTopography($("#utopo"), ["#1f6b4c", "#2f7a57", "#5d6b22"], 0.8);

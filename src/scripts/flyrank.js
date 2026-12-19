@@ -1,109 +1,115 @@
-import { $, esc, RM, goTo } from "./core.js";
-import { t, t as translate, tf, fmtDate, lang, href } from "./i18n.js";
-import { TOPO } from "./topo.js";
+import { $, escapeHtml, prefersReducedMotion, goTo } from "./core.js";
+import { t, tf, formatDate, lang, href } from "./i18n.js";
+import { drawTopography } from "./topo.js";
 import { pageData } from "./page-data.js";
 
 // FlyRank AI internship: the three tracks, their assignments and the three cases (src/data/flyrank.json).
-const { tracks: T, cases: CASES } = pageData.flyrank;
-const TIC = [
+const { tracks: TRACKS, cases: CASES } = pageData.flyrank;
+const TRACK_ICONS = [
   '<path d="M4 12h3l2-6 3 12 2-6h6"/>',
   '<path d="M12 3l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/>',
   '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M9 8.5l-2 2 2 2M15 8.5l2 2-2 2"/>',
 ];
-const tic = (i, c) =>
-  '<svg class="tic' + (c ? " " + c : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + TIC[i] + "</svg>";
+const trackIcon = (i, extraClass) =>
+  '<svg class="tic' +
+  (extraClass ? " " + extraClass : "") +
+  '" viewBox="0 0 24 24" aria-hidden="true">' +
+  TRACK_ICONS[i] +
+  "</svg>";
 const tabs = $("#tabs"),
-  viz = $("#viz"),
-  fdet = $("#fdet"),
+  trackView = $("#viz"),
+  taskDetail = $("#fdet"),
   panel = $("#panel");
-let cur = 2,
-  sel = null,
+let currentTrack = 2,
+  selectedTask = null,
   timers = [],
   seen = false;
 $("#arch").innerHTML +=
-  T.map(
-    (t, i) =>
+  TRACKS.map(
+    (track, i) =>
       '<button type="button" class="arow" data-t="' +
       i +
       '" style="--d:' +
-      t.darkColor +
+      track.darkColor +
       '"><b>' +
-      tic(i) +
-      esc(t.name) +
+      trackIcon(i) +
+      escapeHtml(track.name) +
       '</b><span class="mstrip">' +
-      t.tasks.map((k, n) => '<i class="' + (k.final ? "cap" : "") + '" style="--n:' + n + '"></i>').join("") +
+      track.tasks.map((task, n) => '<i class="' + (task.final ? "cap" : "") + '" style="--n:' + n + '"></i>').join("") +
       "</span><small>" +
-      tf("{n} entregas, certificado el {d}", { n: t.tasks.length, d: fmtDate(t.certifiedOn, 1) }) +
+      tf("{n} entregas, certificado el {d}", { n: track.tasks.length, d: formatDate(track.certifiedOn, 1) }) +
       "</small></button>",
   ).join("") +
   '<p class="next">' +
-  translate(
+  t(
     "Después vienen Machine Learning, UX/UI y Marketing. Cada uno se suma acá como un trayecto más cuando empiece, y no toca los nodos del portfolio.",
   ) +
   "</p>";
-tabs.innerHTML = T.map(
-  (t, i) =>
+tabs.innerHTML = TRACKS.map(
+  (track, i) =>
     '<button type="button" class="tab" role="tab" id="tab-' +
-    t.id +
+    track.id +
     '" aria-controls="panel" style="--d:' +
-    t.darkColor +
+    track.darkColor +
     '"><b>' +
-    tic(i) +
-    esc(t.name) +
+    trackIcon(i) +
+    escapeHtml(track.name) +
     "</b><small>" +
-    tf("{n} entregas", { n: t.tasks.length }) +
+    tf("{n} entregas", { n: track.tasks.length }) +
     "</small></button>",
 ).join("");
-$("#certs").innerHTML = T.map(
-  (t) =>
+$("#certs").innerHTML = TRACKS.map(
+  (track) =>
     '<div style="--d:' +
-    t.darkColor +
+    track.darkColor +
     '"><span class="seal" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="ring" cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="11.5"/><path d="M15 20.5l3.4 3.4L25.5 17"/></svg></span><b>' +
-    esc(t.name) +
+    escapeHtml(track.name) +
     "</b>" +
-    tf("Requisitos cumplidos el {d}.", { d: fmtDate(t.certifiedOn, 1) }) +
+    tf("Requisitos cumplidos el {d}.", { d: formatDate(track.certifiedOn, 1) }) +
     ' <a href="' +
-    esc(t.certificateUrl) +
+    escapeHtml(track.certificateUrl) +
     '">' +
-    translate("Verificar") +
+    t("Verificar") +
     "</a></div>",
 ).join("");
-function goF(id, block) {
+function scrollToSection(id, block) {
   goTo($("#" + id), block || 64);
 }
-const lab = (k) =>
-  esc(tf("Semana {n}", { n: k.week })) + ": " + esc(k.title) + (k.final ? esc(t(", proyecto final")) : "");
-let mode = "viz";
+const taskLabel = (task) =>
+  escapeHtml(tf("Semana {n}", { n: task.week })) +
+  ": " +
+  escapeHtml(task.title) +
+  (task.final ? escapeHtml(t(", proyecto final")) : "");
+let trackMode = "viz";
 /* la lista muestra todas las entregas con su título y qué se puede abrir de cada una */
-function tagsOf(t, k) {
+function taskTags(track, task) {
   const g = [];
-  if (k.final) g.push(translate("Proyecto final"));
-  if (k.links.some((l) => l.label === translate("Probarlo") || l.label === translate("Verlo")))
-    g.push(translate("Demo"));
-  if (k.links.some((l) => l.label === translate("Repositorio"))) g.push(translate("Repositorio"));
-  if (k.caseId || (t.finalProject && t.finalProject.taskIds.includes(k.id) && !k.final))
-    g.push(translate("En un caso"));
+  if (task.final) g.push(t("Proyecto final"));
+  if (task.links.some((l) => l.label === t("Probarlo") || l.label === t("Verlo"))) g.push(t("Demo"));
+  if (task.links.some((l) => l.label === t("Repositorio"))) g.push(t("Repositorio"));
+  if (task.caseId || (track.finalProject && track.finalProject.taskIds.includes(task.id) && !task.final))
+    g.push(t("En un caso"));
   return g;
 }
-function listHTML(t) {
+function listHTML(track) {
   return (
     '<ol class="flist" role="group" aria-label="' +
-    esc(tf("Entregas de {t}", { t: t.name })) +
+    escapeHtml(tf("Entregas de {t}", { t: track.name })) +
     '">' +
-    t.tasks
+    track.tasks
       .map(
-        (k, i) =>
+        (task, i) =>
           '<li><button type="button" class="frow tk' +
-          (k.final ? " cap" : "") +
+          (task.final ? " cap" : "") +
           '" data-i="' +
           i +
           '" aria-pressed="false" tabindex="-1"><span class="w">' +
-          esc(tf("Semana {n}", { n: k.week })) +
+          escapeHtml(tf("Semana {n}", { n: task.week })) +
           "</span><b>" +
-          esc(k.title) +
+          escapeHtml(task.title) +
           '</b><span class="ft">' +
-          tagsOf(t, k)
-            .map((x) => "<i>" + esc(x) + "</i>")
+          taskTags(track, task)
+            .map((x) => "<i>" + escapeHtml(x) + "</i>")
             .join("") +
           "</span></button></li>",
       )
@@ -111,69 +117,69 @@ function listHTML(t) {
     "</ol>"
   );
 }
-function vizHTML(t) {
-  if (mode === "list") return listHTML(t);
-  const g = ' role="group" aria-label="' + esc(tf("Entregas de {t}", { t: t.name })) + '"';
-  if (t.layout === "leds")
+function trackHTML(track) {
+  if (trackMode === "list") return listHTML(track);
+  const g = ' role="group" aria-label="' + escapeHtml(tf("Entregas de {t}", { t: track.name })) + '"';
+  if (track.layout === "leds")
     return (
       '<div class="pcb"><div class="leds"' +
       g +
       ">" +
-      t.tasks
+      track.tasks
         .map(
-          (k, i) =>
+          (task, i) =>
             '<button type="button" class="led tk' +
-            (k.final ? " cap" : "") +
+            (task.final ? " cap" : "") +
             '" style="--l:' +
-            t.color +
+            track.color +
             ";--i:" +
             i +
             '" data-i="' +
             i +
             '" aria-pressed="false" aria-label="' +
-            lab(k) +
+            taskLabel(task) +
             '" tabindex="-1"><i></i><span class="w">' +
-            k.week +
+            task.week +
             "</span></button>",
         )
         .join("") +
       '</div><svg class="busv" id="bus" aria-hidden="true"></svg></div>'
     );
-  if (t.layout === "stack") {
-    const ci = t.tasks.findIndex((k) => k.final),
-      c = t.tasks[ci];
+  if (track.layout === "stack") {
+    const finalIndex = track.tasks.findIndex((task) => task.final),
+      finalTask = track.tasks[finalIndex];
     return (
       '<div class="stack"' +
       g +
       '><div class="layers">' +
-      t.tasks
-        .map((k, i) =>
-          k.final
+      track.tasks
+        .map((task, i) =>
+          task.final
             ? ""
             : '<button type="button" class="layer tk" data-i="' +
               i +
               '" aria-pressed="false" aria-label="' +
-              lab(k) +
+              taskLabel(task) +
               '" tabindex="-1"><span class="w">' +
-              tf("Semana {n}", { n: k.week }) +
+              tf("Semana {n}", { n: task.week }) +
               "</span><b>" +
-              esc(k.title) +
+              escapeHtml(task.title) +
               '</b><span class="add">' +
-              esc(k.outcome) +
+              escapeHtml(task.outcome) +
               "</span></button>",
         )
         .join("") +
       "</div>" +
       '<button type="button" class="capbox tk" data-i="' +
-      ci +
+      finalIndex +
       '" aria-pressed="false" aria-label="' +
-      lab(c) +
+      taskLabel(finalTask) +
       '" tabindex="-1"><span class="w">' +
-      tf("Semana {n}, proyecto final", { n: c.week }) +
+      tf("Semana {n}, proyecto final", { n: finalTask.week }) +
       "</span><b>" +
-      esc(t.finalProject.title) +
+      escapeHtml(track.finalProject.title) +
       "</b><small>" +
-      translate("Las cinco capas juntas") +
+      t("Las cinco capas juntas") +
       "</small></button></div>"
     );
   }
@@ -181,71 +187,71 @@ function vizHTML(t) {
     '<div class="chain"' +
     g +
     ">" +
-    t.tasks
+    track.tasks
       .map(
-        (k, i) =>
+        (task, i) =>
           '<button type="button" class="step tk' +
-          (k.final ? " cap" : "") +
+          (task.final ? " cap" : "") +
           '" data-i="' +
           i +
           '" aria-pressed="false" aria-label="' +
-          lab(k) +
+          taskLabel(task) +
           '" tabindex="-1"><span class="w">' +
-          tf("Semana {n}", { n: k.week }) +
+          tf("Semana {n}", { n: task.week }) +
           '</span><span class="o">' +
-          esc(k.outcome) +
+          escapeHtml(task.outcome) +
           "</span><b>" +
-          esc(k.title) +
+          escapeHtml(task.title) +
           "</b></button>",
       )
       .join("") +
     "</div>"
   );
 }
-const tks = () => [...viz.querySelectorAll(".tk")].sort((a, b) => a.dataset.i - b.dataset.i);
+const taskButtons = () => [...trackView.querySelectorAll(".tk")].sort((a, b) => a.dataset.i - b.dataset.i);
 function renderTrack(anim) {
-  const t = T[cur];
-  panel.style.setProperty("--l", t.color);
-  panel.style.setProperty("--d", t.darkColor);
-  panel.setAttribute("aria-labelledby", "tab-" + t.id);
+  const track = TRACKS[currentTrack];
+  panel.style.setProperty("--l", track.color);
+  panel.style.setProperty("--d", track.darkColor);
+  panel.setAttribute("aria-labelledby", "tab-" + track.id);
   [...tabs.children].forEach((b, i) => {
-    b.setAttribute("aria-selected", i === cur);
-    b.tabIndex = i === cur ? 0 : -1;
+    b.setAttribute("aria-selected", i === currentTrack);
+    b.tabIndex = i === currentTrack ? 0 : -1;
   });
-  $("#cap1").textContent = t.caption;
+  $("#cap1").textContent = track.caption;
   $("#legend").textContent =
-    mode === "list" ? translate("En orden de semana. Tocá una para ver su detalle.") : t.legend;
-  viz.innerHTML = vizHTML(t);
-  select(t.tasks.length - 1, false);
-  drawBus();
-  power(anim);
+    trackMode === "list" ? t("En orden de semana. Tocá una para ver su detalle.") : track.legend;
+  trackView.innerHTML = trackHTML(track);
+  selectTask(track.tasks.length - 1, false);
+  drawFinalProjectLine();
+  lightUp(anim);
 }
-function select(i, focus) {
-  const t = T[cur],
-    k = t.tasks[i];
-  sel = i;
-  tks().forEach((b) => {
+function selectTask(i, focus) {
+  const track = TRACKS[currentTrack],
+    task = track.tasks[i];
+  selectedTask = i;
+  taskButtons().forEach((b) => {
     const j = +b.dataset.i;
     b.setAttribute("aria-pressed", j === i);
     b.tabIndex = j === i ? 0 : -1;
   });
-  if (focus) tks()[i].focus();
-  const badge = k.final ? '<span class="badge">' + translate("Proyecto final aprobado") + "</span>" : "";
-  const inBus = t.finalProject && t.finalProject.taskIds.includes(k.id) && !k.final;
-  const caseId = k.caseId || (inBus ? t.finalProject.caseId : null);
-  fdet.innerHTML =
+  if (focus) taskButtons()[i].focus();
+  const badge = task.final ? '<span class="badge">' + t("Proyecto final aprobado") + "</span>" : "";
+  const inBus = track.finalProject && track.finalProject.taskIds.includes(task.id) && !task.final;
+  const caseId = task.caseId || (inBus ? track.finalProject.caseId : null);
+  taskDetail.innerHTML =
     badge +
     '<div class="k">' +
-    tf("Semana {n}", { n: k.week }) +
-    (inBus ? esc(tf(", parte de {t}", { t: t.finalProject.title })) : "") +
+    tf("Semana {n}", { n: task.week }) +
+    (inBus ? escapeHtml(tf(", parte de {t}", { t: track.finalProject.title })) : "") +
     "</div><h3>" +
-    esc(k.title) +
+    escapeHtml(task.title) +
     "</h3><p>" +
-    esc(k.summary) +
+    escapeHtml(task.summary) +
     "</p>" +
-    (k.links.length
+    (task.links.length
       ? '<div class="links">' +
-        k.links.map((l) => '<a href="' + esc(l.url) + '">' + esc(l.label) + "</a>").join("") +
+        task.links.map((l) => '<a href="' + escapeHtml(l.url) + '">' + escapeHtml(l.label) + "</a>").join("") +
         "</div>"
       : "") +
     (caseId
@@ -254,15 +260,15 @@ function select(i, focus) {
         '" class="tocase" data-case="' +
         caseId +
         '">' +
-        esc(tf("Ver el caso de {t}", { t: CASES.find((c) => c.id === caseId).title })) +
+        escapeHtml(tf("Ver el caso de {t}", { t: CASES.find((c) => c.id === caseId).title })) +
         "</a>"
       : "");
 }
-function power(anim) {
+function lightUp(anim) {
   timers.forEach(clearTimeout);
   timers = [];
-  const els = tks();
-  if (!anim || RM()) {
+  const els = taskButtons();
+  if (!anim || prefersReducedMotion()) {
     els.forEach((e) => e.classList.add("on"));
     return;
   }
@@ -277,21 +283,21 @@ function power(anim) {
     ),
   );
 }
-function drawBus() {
-  const t = T[cur],
-    bus = $("#bus");
-  if (!bus) return;
-  bus.innerHTML = "";
-  if (!t.finalProject) {
-    bus.style.height = "8px";
+function drawFinalProjectLine() {
+  const track = TRACKS[currentTrack],
+    line = $("#bus");
+  if (!line) return;
+  line.innerHTML = "";
+  if (!track.finalProject) {
+    line.style.height = "8px";
     return;
   }
-  bus.style.height = "46px";
-  const br = bus.getBoundingClientRect();
+  line.style.height = "46px";
+  const br = line.getBoundingClientRect();
   if (!br.width) return;
   const xs = [];
-  tks().forEach((b, i) => {
-    if (t.finalProject.taskIds.includes(t.tasks[i].id)) {
+  taskButtons().forEach((b, i) => {
+    if (track.finalProject.taskIds.includes(track.tasks[i].id)) {
       const r = b.querySelector("i").getBoundingClientRect();
       xs.push(r.left + r.width / 2 - br.left);
     }
@@ -300,7 +306,7 @@ function drawBus() {
   let d = "M" + xs[0] + " " + y + "H" + xs[xs.length - 1];
   for (const x of xs) d += "M" + x + " 0V" + y;
   const lx = Math.min(xs[0], br.width - 140);
-  bus.innerHTML =
+  line.innerHTML =
     '<path d="' +
     d +
     '"/>' +
@@ -310,35 +316,35 @@ function drawBus() {
     '" y="' +
     (y + 17) +
     '">' +
-    esc(t.finalProject.title) +
+    escapeHtml(track.finalProject.title) +
     "</text>";
 }
 $("#cases").innerHTML = CASES.map((c, i) => {
-  const t = T.find((x) => x.id === c.track);
+  const track = TRACKS.find((x) => x.id === c.track);
   const media =
     '<figure class="shot" style="margin:0"><img src="' +
     href("/img/" + c.image.file) +
     '" alt="' +
-    esc(c.image.alt) +
+    escapeHtml(c.image.alt) +
     '" width="' +
     (c.image.width || 960) +
     '" height="' +
     (c.image.height || 840) +
     '" loading="lazy"></figure><p class="cap2">' +
-    esc(c.caption || translate("Captura real de la pantalla principal.")) +
+    escapeHtml(c.caption || t("Captura real de la pantalla principal.")) +
     "</p>";
   const made =
     '<div class="made" style="--d:' +
-    t.darkColor +
+    track.darkColor +
     '">' +
-    esc(tf("Entregas de {t} que lo forman", { t: t.name })) +
+    escapeHtml(tf("Entregas de {t} que lo forman", { t: track.name })) +
     '<div class="mstrip">' +
-    t.tasks
+    track.tasks
       .map(
-        (k, n) =>
+        (task, n) =>
           '<i class="' +
-          (k.final ? "cap " : "") +
-          (c.taskIds.includes(k.id) ? "hit" : "") +
+          (task.final ? "cap " : "") +
+          (c.taskIds.includes(task.id) ? "hit" : "") +
           '" style="--n:' +
           n +
           '"></i>',
@@ -351,19 +357,21 @@ $("#cases").innerHTML = CASES.map((c, i) => {
     '" id="' +
     c.id +
     '" style="--c:' +
-    t.darkColor +
+    track.darkColor +
     '"><div><div class="k">' +
-    esc(c.kicker) +
+    escapeHtml(c.kicker) +
     "</div><h3>" +
-    esc(c.title) +
+    escapeHtml(c.title) +
     "</h3><p>" +
-    esc(c.lede) +
+    escapeHtml(c.lede) +
     '</p><div class="facts">' +
-    c.facts.map((f) => "<div><b>" + esc(f.value) + "</b><span>" + esc(f.label) + "</span></div>").join("") +
+    c.facts
+      .map((f) => "<div><b>" + escapeHtml(f.value) + "</b><span>" + escapeHtml(f.label) + "</span></div>")
+      .join("") +
     "</div><ul>" +
-    c.highlights.map((d) => "<li>" + esc(d) + "</li>").join("") +
+    c.highlights.map((d) => "<li>" + escapeHtml(d) + "</li>").join("") +
     '</ul><div class="links" style="color:var(--c-acc)">' +
-    c.links.map((l) => '<a href="' + esc(l.url) + '">' + esc(l.label) + "</a>").join("") +
+    c.links.map((l) => '<a href="' + escapeHtml(l.url) + '">' + escapeHtml(l.label) + "</a>").join("") +
     '</div></div><div class="cmedia">' +
     media +
     made +
@@ -371,28 +379,28 @@ $("#cases").innerHTML = CASES.map((c, i) => {
   );
 }).join("");
 {
-  const rd = $(".f .read"),
-    dsep = lang === "es" ? "," : ".",
-    nums = [...rd.querySelectorAll("b[data-n]")];
+  const readBox = $(".f .read"),
+    decimalMark = lang === "es" ? "," : ".",
+    numbers = [...readBox.querySelectorAll("b[data-n]")];
   let done = false;
-  nums.forEach((b) => (b.textContent = b.dataset.n.replace(",", dsep)));
+  numbers.forEach((b) => (b.textContent = b.dataset.n.replace(",", decimalMark)));
   const run = () => {
     if (done) return;
     done = true;
-    if (RM()) return;
+    if (prefersReducedMotion()) return;
     const t0 = performance.now(),
       D = 1400;
     const f = (now) => {
-      const k = Math.min(1, (now - t0) / D),
-        e = 1 - Math.pow(1 - k, 3);
-      for (const b of nums) {
+      const progress = Math.min(1, (now - t0) / D),
+        e = 1 - Math.pow(1 - progress, 3);
+      for (const b of numbers) {
         const tx = b.dataset.n,
           dec = tx.includes(","),
           v = parseFloat(tx.replace(",", "."));
-        b.textContent = dec ? (v * e).toFixed(1).replace(".", dsep) : String(Math.round(v * e));
+        b.textContent = dec ? (v * e).toFixed(1).replace(".", decimalMark) : String(Math.round(v * e));
       }
-      if (k < 1) requestAnimationFrame(f);
-      else nums.forEach((b) => (b.textContent = b.dataset.n.replace(",", dsep)));
+      if (progress < 1) requestAnimationFrame(f);
+      else numbers.forEach((b) => (b.textContent = b.dataset.n.replace(",", decimalMark)));
     };
     requestAnimationFrame(f);
   };
@@ -406,74 +414,74 @@ $("#cases").innerHTML = CASES.map((c, i) => {
       },
       { threshold: 0.4 },
     );
-    io.observe(rd);
+    io.observe(readBox);
   } else run();
 }
 $("#arch").addEventListener("click", (e) => {
   const b = e.target.closest(".arow");
   if (!b) return;
-  cur = +b.dataset.t;
+  currentTrack = +b.dataset.t;
   renderTrack(true);
-  goF("f-tray");
+  scrollToSection("f-tray");
 });
 tabs.addEventListener("click", (e) => {
   const b = e.target.closest(".tab");
   if (!b) return;
-  cur = [...tabs.children].indexOf(b);
+  currentTrack = [...tabs.children].indexOf(b);
   renderTrack(true);
 });
 tabs.addEventListener("keydown", (e) => {
   if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
   e.preventDefault();
-  cur = (cur + (e.key === "ArrowRight" ? 1 : 2)) % 3;
+  currentTrack = (currentTrack + (e.key === "ArrowRight" ? 1 : 2)) % 3;
   renderTrack(true);
-  tabs.children[cur].focus();
+  tabs.children[currentTrack].focus();
 });
-viz.addEventListener("click", (e) => {
+trackView.addEventListener("click", (e) => {
   const b = e.target.closest(".tk");
-  if (b) select(+b.dataset.i, false);
+  if (b) selectTask(+b.dataset.i, false);
 });
-viz.addEventListener("keydown", (e) => {
-  const n = T[cur].tasks.length;
+trackView.addEventListener("keydown", (e) => {
+  const n = TRACKS[currentTrack].tasks.length;
   let i;
-  if (e.key === "ArrowRight" || e.key === "ArrowUp") i = (sel + 1) % n;
-  else if (e.key === "ArrowLeft" || e.key === "ArrowDown") i = (sel - 1 + n) % n;
+  if (e.key === "ArrowRight" || e.key === "ArrowUp") i = (selectedTask + 1) % n;
+  else if (e.key === "ArrowLeft" || e.key === "ArrowDown") i = (selectedTask - 1 + n) % n;
   else if (e.key === "Home") i = 0;
   else if (e.key === "End") i = n - 1;
   else return;
   e.preventDefault();
-  select(i, true);
+  selectTask(i, true);
 });
 $("#fmode").addEventListener("click", (e) => {
   const b = e.target.closest("[data-m]");
-  if (!b || b.dataset.m === mode) return;
-  mode = b.dataset.m;
+  if (!b || b.dataset.m === trackMode) return;
+  trackMode = b.dataset.m;
   $("#fmode")
     .querySelectorAll("[data-m]")
-    .forEach((x) => x.setAttribute("aria-pressed", x.dataset.m === mode));
-  const keep = sel;
+    .forEach((x) => x.setAttribute("aria-pressed", x.dataset.m === trackMode));
+  const keep = selectedTask;
   renderTrack(false);
-  select(keep, false);
+  selectTask(keep, false);
 });
-fdet.addEventListener("click", (e) => {
+taskDetail.addEventListener("click", (e) => {
   const a = e.target.closest("[data-case]");
   if (!a) return;
   e.preventDefault();
   history.pushState(null, "", "#" + a.dataset.case);
-  goF(a.dataset.case, 72);
+  scrollToSection(a.dataset.case, 72);
 });
 renderTrack(false);
-tks().forEach((e) => e.classList.remove("on"));
+taskButtons().forEach((e) => e.classList.remove("on"));
 new IntersectionObserver(
   ([en]) => {
     if (en.isIntersecting && !seen) {
       seen = true;
-      power(true);
+      lightUp(true);
     }
   },
   { threshold: 0.5 },
-).observe(viz);
-new ResizeObserver(() => drawBus()).observe(viz);
+).observe(trackView);
+new ResizeObserver(() => drawFinalProjectLine()).observe(trackView);
 
 /* portfolio a FlyRank: el caso vive en un solo lugar */
 
@@ -482,26 +490,26 @@ new ResizeObserver(() => drawBus()).observe(viz);
 function route() {
   const id = decodeURIComponent(location.hash.slice(1));
   if (!id) return;
-  const ti = T.findIndex((x) => "tr-" + x.id === id);
-  if (ti >= 0) {
-    cur = ti;
+  const trackIndex = TRACKS.findIndex((x) => "tr-" + x.id === id);
+  if (trackIndex >= 0) {
+    currentTrack = trackIndex;
     renderTrack(false);
-    goF("f-tray");
+    scrollToSection("f-tray");
     return;
   }
-  const tj = T.findIndex((x) => x.tasks.some((k) => k.id === id));
-  if (tj >= 0) {
-    cur = tj;
+  const taskTrackIndex = TRACKS.findIndex((x) => x.tasks.some((task) => task.id === id));
+  if (taskTrackIndex >= 0) {
+    currentTrack = taskTrackIndex;
     renderTrack(false);
-    select(
-      T[cur].tasks.findIndex((k) => k.id === id),
+    selectTask(
+      TRACKS[currentTrack].tasks.findIndex((task) => task.id === id),
       false,
     );
-    goF("f-tray");
+    scrollToSection("f-tray");
     return;
   }
-  if (CASES.some((c) => c.id === id)) goF(id, 72);
+  if (CASES.some((c) => c.id === id)) scrollToSection(id, 72);
 }
 addEventListener("hashchange", route);
 if (location.hash) requestAnimationFrame(route);
-TOPO($("#ftopo"), ["#80550c", "#2f4fa8", "#6b3a8a"], 0.85);
+drawTopography($("#ftopo"), ["#80550c", "#2f4fa8", "#6b3a8a"], 0.85);

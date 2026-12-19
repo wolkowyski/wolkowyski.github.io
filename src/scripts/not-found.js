@@ -1,6 +1,6 @@
 // The 404 page: picks its language and draws four nodes around the hole of the missing one.
-import { $, RM, RMQ } from "./core.js";
-import { TOPO } from "./topo.js";
+import { $, prefersReducedMotion, reducedMotionQuery } from "./core.js";
+import { drawTopography } from "./topo.js";
 import "./theme.js";
 
 // The language: an address under /en/, else the saved choice, else the browser's first language.
@@ -11,11 +11,11 @@ try {
 } catch (e) {
   /* storage blocked */
 }
-const en =
+const isEnglish =
   location.pathname.startsWith(BASE + "en/") ||
   saved === "en" ||
   (saved !== "es" && !/^es\b/i.test((navigator.languages || [navigator.language])[0] || ""));
-if (en) {
+if (isEnglish) {
   document.documentElement.lang = "en";
   // theme.js drew its button before the language was known.
   for (const b of document.querySelectorAll(".thb")) b.setAttribute("aria-label", "Dark mode");
@@ -27,31 +27,31 @@ if (en) {
     if (h.startsWith(BASE) && !h.startsWith(BASE + "en/")) a.setAttribute("href", BASE + "en/" + h.slice(BASE.length));
   }
 }
-const sw = $("[data-lang-switch]");
-sw.textContent = en ? "ES" : "EN";
-sw.lang = en ? "es" : "en";
-sw.setAttribute("aria-label", en ? "ES, ver esta página en español" : "EN, read this page in English");
-sw.addEventListener("click", () => {
+const langSwitch = $("[data-lang-switch]");
+langSwitch.textContent = isEnglish ? "ES" : "EN";
+langSwitch.lang = isEnglish ? "es" : "en";
+langSwitch.setAttribute("aria-label", isEnglish ? "ES, ver esta página en español" : "EN, read this page in English");
+langSwitch.addEventListener("click", () => {
   try {
-    localStorage.setItem("lang", en ? "es" : "en");
+    localStorage.setItem("lang", isEnglish ? "es" : "en");
   } catch (e) {
     /* the choice lasts for this visit only */
   }
   location.reload();
 });
 
-TOPO($("#nftopo"), ["#6b8fff", "#db6659", "#c285eb"], 2.2);
-const N = [
+drawTopography($("#nftopo"), ["#6b8fff", "#db6659", "#c285eb"], 2.2);
+const NODE_POINTS = [
   [110, 90, "#6b8fff"],
   [330, 70, "#db6659"],
   [90, 300, "#c285eb"],
   [230, 210, "#a3c75c"],
 ];
-const H = [380, 300];
+const HOLE = [380, 300];
 const links = $("#nflinks"),
   nodes = $("#nfnodes"),
   hole = $("#nfhole"),
-  txt = $("#nftext");
+  caption = $("#nftext");
 const PAIRS = [
   [0, 1],
   [0, 3],
@@ -59,7 +59,7 @@ const PAIRS = [
   [2, 3],
   [0, 2],
 ];
-nodes.innerHTML = N.map(
+nodes.innerHTML = NODE_POINTS.map(
   (n, i) =>
     '<circle class="nd" r="13" fill="' +
     n[2] +
@@ -69,21 +69,25 @@ nodes.innerHTML = N.map(
     n[2] +
     ')"/>',
 ).join("");
-links.innerHTML = PAIRS.map(() => '<path class="lk"/>').join("") + N.map(() => '<path class="lost"/>').join("");
-const cs = nodes.querySelectorAll("circle"),
-  ps = links.querySelectorAll("path");
+links.innerHTML =
+  PAIRS.map(() => '<path class="lk"/>').join("") + NODE_POINTS.map(() => '<path class="lost"/>').join("");
+const circles = nodes.querySelectorAll("circle"),
+  paths = links.querySelectorAll("path");
 let raf = 0,
-  on = true;
-function draw(t) {
+  running = true;
+function draw(time) {
   raf = 0;
-  const s = RM() ? 0 : t / 1000;
-  const P = N.map((n, i) => [n[0] + 14 * Math.sin(s * 0.5 + i * 1.7), n[1] + 11 * Math.cos(s * 0.42 + i * 2.3)]);
-  const h = [H[0] + 9 * Math.sin(s * 0.33), H[1] + 9 * Math.cos(s * 0.29)];
+  const s = prefersReducedMotion() ? 0 : time / 1000;
+  const P = NODE_POINTS.map((n, i) => [
+    n[0] + 14 * Math.sin(s * 0.5 + i * 1.7),
+    n[1] + 11 * Math.cos(s * 0.42 + i * 2.3),
+  ]);
+  const h = [HOLE[0] + 9 * Math.sin(s * 0.33), HOLE[1] + 9 * Math.cos(s * 0.29)];
   P.forEach((p, i) => {
-    cs[i].setAttribute("cx", p[0].toFixed(1));
-    cs[i].setAttribute("cy", p[1].toFixed(1));
+    circles[i].setAttribute("cx", p[0].toFixed(1));
+    circles[i].setAttribute("cy", p[1].toFixed(1));
   });
-  const q = (a, b, k) => {
+  const curve = (a, b, k) => {
     const mx = (a[0] + b[0]) / 2 + 18 * Math.sin(s * 0.6 + k),
       my = (a[1] + b[1]) / 2 + 18 * Math.cos(s * 0.5 + k);
     return (
@@ -101,17 +105,17 @@ function draw(t) {
       b[1].toFixed(1)
     );
   };
-  PAIRS.forEach((pr, k) => ps[k].setAttribute("d", q(P[pr[0]], P[pr[1]], k)));
-  P.forEach((p, i) => ps[PAIRS.length + i].setAttribute("d", q(p, h, i + 7)));
+  PAIRS.forEach((pr, k) => paths[k].setAttribute("d", curve(P[pr[0]], P[pr[1]], k)));
+  P.forEach((p, i) => paths[PAIRS.length + i].setAttribute("d", curve(p, h, i + 7)));
   hole.setAttribute("cx", h[0].toFixed(1));
   hole.setAttribute("cy", h[1].toFixed(1));
-  txt.setAttribute("x", h[0].toFixed(1));
-  txt.setAttribute("y", (h[1] + 12).toFixed(1));
-  if (on && !RM() && !document.hidden) raf = requestAnimationFrame(draw);
+  caption.setAttribute("x", h[0].toFixed(1));
+  caption.setAttribute("y", (h[1] + 12).toFixed(1));
+  if (running && !prefersReducedMotion() && !document.hidden) raf = requestAnimationFrame(draw);
 }
 const kick = () => {
   if (!raf) raf = requestAnimationFrame(draw);
 };
 document.addEventListener("visibilitychange", kick);
-RMQ.addEventListener("change", kick);
+reducedMotionQuery.addEventListener("change", kick);
 kick();
