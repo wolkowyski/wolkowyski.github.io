@@ -183,7 +183,7 @@ document.addEventListener("DOMContentLoaded", REVEAL);
    B siempre fija, C idioma y tema dentro de la píldora) y data-idx (A al costado, B en la píldora, C rótulo al cambiar). */
 (function () {
   const B = document.body;
-  const MONO = '<svg class="mono" viewBox="0 0 120 120" aria-hidden="true"><circle class="r0" cx="60" cy="60" r="56"/><text x="60" y="74" text-anchor="middle">BW</text><circle class="d" cx="60" cy="4" r="5" style="--c:#6b8fff"/><circle class="d" cx="116" cy="60" r="5" style="--c:#db6659"/><circle class="d" cx="60" cy="116" r="5" style="--c:#a3c75c"/><circle class="d" cx="4" cy="60" r="5" style="--c:#c285eb"/></svg>';
+  const MONO = '<svg class="mono" viewBox="0 0 120 120" aria-hidden="true"><circle class="r0" cx="60" cy="60" r="56"/><text x="60" y="74" text-anchor="middle">BW</text><g class="dots"><circle class="d" cx="60" cy="4" r="5" style="--c:#6b8fff"/><circle class="d" cx="116" cy="60" r="5" style="--c:#db6659"/><circle class="d" cx="60" cy="116" r="5" style="--c:#a3c75c"/><circle class="d" cx="4" cy="60" r="5" style="--c:#c285eb"/></g></svg>';
   document.querySelectorAll(".hnav .me,.ftop .me,.u3top .me,.lqtop .me").forEach((me) => {
     me.innerHTML = MONO + '<span class="met">' + esc(me.textContent.trim()) + "</span>";
   });
@@ -230,7 +230,7 @@ document.addEventListener("DOMContentLoaded", REVEAL);
   const chip = document.createElement("p"); chip.className = "secchip"; chip.setAttribute("aria-hidden", "true");
   const nsec = document.createElement("span"); nsec.className = "nsec"; nsec.setAttribute("aria-hidden", "true");
   B.append(toc, chip);
-  if (dock) dock.querySelector(".nmain").append(nsec);
+  if (dock) { const nm = dock.querySelector(".nmain"), nx = nm.querySelector(".nx"); nm.insertBefore(nsec, nx); }
   toc.addEventListener("click", (e) => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); goTo(secs[+a.dataset.i].s, 70); history.replaceState(null, "", a.getAttribute("href")); });
   let cur = -2, hideT = 0, raf = 0;
   function update() {
@@ -244,7 +244,7 @@ document.addEventListener("DOMContentLoaded", REVEAL);
     toc.querySelectorAll("a").forEach((a, k) => { if (k === i) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
     if (i < 0) return;
     const name = lab(secs[i]);
-    nsec.textContent = name;
+    nsec.innerHTML = "<span>" + esc(name) + "</span>";
     chip.innerHTML = "<b>" + esc(name) + "</b><span>" + (i + 1) + " / " + secs.length + "</span>";
     toc.classList.add("flash"); chip.classList.add("show");
     clearTimeout(hideT); hideT = setTimeout(() => { toc.classList.remove("flash"); chip.classList.remove("show"); }, 1800);
