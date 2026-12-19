@@ -98,7 +98,7 @@ function select(i,focus){
  const badge=k[5]==="cap"?'<span class="badge">'+I18N.t('Proyecto final aprobado')+'</span>':"";
  const inBus=t.bus&&t.bus.ids.includes(k[0])&&k[5]!=="cap";
  const caseId=k[6]||(inBus?t.bus.c:null);
- fdet.innerHTML=badge+'<div class="k">'+tf('Semana {n}',{n:k[1]})+(inBus?esc(tf(', parte de {t}',{t:t.bus.name})):'')+'</div><h4>'+esc(k[2])+'</h4><p>'+esc(k[3])+'</p>'+(k[4].length?'<div class="links">'+k[4].map(l=>'<a href="'+esc(l[1])+'">'+esc(l[0])+'</a>').join("")+'</div>':"")+(caseId?'<a href="#'+caseId+'" class="tocase" data-case="'+caseId+'">'+esc(tf('Ver el caso de {t}',{t:CASES.find(c=>c.id===caseId).t}))+'</a>':"");
+ fdet.innerHTML=badge+'<div class="k">'+tf('Semana {n}',{n:k[1]})+(inBus?esc(tf(', parte de {t}',{t:t.bus.name})):'')+'</div><h3>'+esc(k[2])+'</h3><p>'+esc(k[3])+'</p>'+(k[4].length?'<div class="links">'+k[4].map(l=>'<a href="'+esc(l[1])+'">'+esc(l[0])+'</a>').join("")+'</div>':"")+(caseId?'<a href="#'+caseId+'" class="tocase" data-case="'+caseId+'">'+esc(tf('Ver el caso de {t}',{t:CASES.find(c=>c.id===caseId).t}))+'</a>':"");
 }
 function power(anim){
  timers.forEach(clearTimeout);timers=[];
@@ -121,7 +121,7 @@ function drawBus(){
 $("#cases").innerHTML=CASES.map((c,i)=>{const t=T[c.tr];
  const media=c.img?'<figure class="shot" style="margin:0"><img src="'+c.img+'" alt="'+esc(c.alt)+'" width="'+(c.w||960)+'" height="'+(c.h||840)+'" loading="lazy"></figure><p class="cap2">'+esc(c.cap||I18N.t('Captura real de la pantalla principal.'))+'</p>':'<div class="shot ph">'+pv[c.pv]+'</div>';
  const made='<div class="made" style="--d:'+t.d+'">'+esc(tf('Entregas de {t} que lo forman',{t:t.name}))+'<div class="mstrip">'+t.tasks.map((k,n)=>'<i class="'+(k[5]==="cap"?"cap ":"")+(c.hit.includes(k[0])?"hit":"")+'" style="--n:'+n+'"></i>').join("")+'</div></div>';
- return '<article class="case'+(i%2?" flip":"")+'" id="'+c.id+'" style="--c:'+t.d+'"><div><div class="k">'+esc(c.k)+'</div><h4>'+esc(c.t)+'</h4><p>'+esc(c.lede)+'</p><div class="facts">'+c.facts.map(f=>'<div><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>').join("")+'</div><ul>'+c.did.map(d=>'<li>'+esc(d)+'</li>').join("")+'</ul><div class="links" style="color:var(--c-acc)">'+c.l.map(l=>'<a href="'+esc(l[1])+'">'+esc(l[0])+'</a>').join("")+'</div></div><div class="cmedia">'+media+made+'</div></article>';}).join("");
+ return '<article class="case'+(i%2?" flip":"")+'" id="'+c.id+'" style="--c:'+t.d+'"><div><div class="k">'+esc(c.k)+'</div><h3>'+esc(c.t)+'</h3><p>'+esc(c.lede)+'</p><div class="facts">'+c.facts.map(f=>'<div><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>').join("")+'</div><ul>'+c.did.map(d=>'<li>'+esc(d)+'</li>').join("")+'</ul><div class="links" style="color:var(--c-acc)">'+c.l.map(l=>'<a href="'+esc(l[1])+'">'+esc(l[0])+'</a>').join("")+'</div></div><div class="cmedia">'+media+made+'</div></article>';}).join("");
 {const rd=$(".f .read"),dsep=window.I18N.lang==="es"?",":".",nums=[...rd.querySelectorAll("b[data-n]")];let done=false;
  nums.forEach(b=>b.textContent=b.dataset.n.replace(",",dsep));
  const run=()=>{if(done)return;done=true;if(RM())return;const t0=performance.now(),D=1400;

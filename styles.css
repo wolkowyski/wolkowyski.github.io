@@ -798,7 +798,7 @@ background:radial-gradient(circle,var(--g) 0 4px,color-mix(in srgb,var(--g) 30%,
 .certs .seal svg{width:40px;height:40px;fill:none;stroke:var(--d);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .certs .seal .ring{stroke-dasharray:3 4;transform-origin:20px 20px;animation:hsspin 14s linear infinite}
 .ftitle{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.ftitle h3{font-size:clamp(26px,4vw,38px);font-weight:820;letter-spacing:-.035em}
+.ftitle h2{font-size:clamp(26px,4vw,38px);font-weight:820;letter-spacing:-.035em}
 .ftitle p{margin:0;color:var(--gr);font-size:15px;max-width:46ch}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .tab{text-align:left;background:transparent;border:1px solid var(--rule);border-bottom:0;border-radius:6px 6px 0 0;padding:10px 12px 12px;cursor:pointer;min-height:48px;color:var(--gr)}
@@ -876,7 +876,7 @@ background:radial-gradient(circle,var(--g) 0 4px,color-mix(in srgb,var(--g) 30%,
 }
 .fdet{background:var(--c-surf);color:var(--c-ink);border:1px solid var(--rule);border-top:3px solid var(--d);border-radius:5px;padding:16px 18px}
 .fdet .k{font-size:13px;color:var(--gr)}
-.fdet h4{font-size:20px;font-weight:780;margin:6px 0 8px;letter-spacing:-.02em}
+.fdet h3{font-size:20px;font-weight:780;margin:6px 0 8px;letter-spacing:-.02em}
 .fdet p{font-size:15px}
 .badge{display:inline-block;font-size:12.5px;font-weight:650;background:var(--green);color:var(--c-on);border-radius:2px;padding:1px 7px;margin:0 0 8px}
 
@@ -887,7 +887,7 @@ background:radial-gradient(circle,var(--g) 0 4px,color-mix(in srgb,var(--g) 30%,
 .case.flip .cmedia{order:-1}
 @media (max-width:760px){.case{grid-template-columns:minmax(0,1fr)}.case.flip .cmedia{order:0}}
 .case .k{font-size:13.5px;color:var(--gr)}
-.case h4{font-size:clamp(28px,4.4vw,44px);font-weight:840;letter-spacing:-.04em;margin:6px 0 10px;line-height:1}
+.case h3{font-size:clamp(28px,4.4vw,44px);font-weight:840;letter-spacing:-.04em;margin:6px 0 10px;line-height:1}
 .case p{font-size:15.5px}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin:14px 0}
 .facts div{border-top:1px solid var(--rule);padding:8px 0}
@@ -948,10 +948,15 @@ background:radial-gradient(circle,var(--g) 0 4px,color-mix(in srgb,var(--g) 30%,
 .nscroll{display:flex;min-width:0;overflow-x:auto;scrollbar-width:none;padding:4px 2px;margin:-4px -2px}
 .nscroll::-webkit-scrollbar{display:none}
 .nscroll a{flex:none;white-space:nowrap}
+/* el idioma y el tema no se achican cuando el menú no entra: el que se desliza es el menú */
+.hnav nav .langb,.ftop nav .langb,.u3top nav .langb,.lqtop nav .langb,.thb{flex:none}
 @media (max-width:700px){
  .nscroll{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);padding-right:22px}
  .hnav .nscroll a,.ftop .nscroll a,.u3top .nscroll a,.lqtop .nscroll a{margin:0 16px 0 0}
  .hnav nav .langb,.ftop nav .langb,.u3top nav .langb,.lqtop nav .langb{margin-left:4px}
+ .ftop nav .langb,.u3top nav .langb,.lqtop nav .langb{margin-left:12px}
+ .ftop .thb,.u3top .thb,.lqtop .thb{margin-left:4px}
+ .ftop .nscroll,.u3top .nscroll,.lqtop .nscroll{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
 }
 /* Facultad en celular: el detalle queda pegado a la materia tocada */
 .uslot{margin:2px 0 6px}

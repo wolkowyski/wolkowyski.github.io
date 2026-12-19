@@ -25,7 +25,8 @@ const goTo = (el, offset = 0) => { if (el) scrollTo({ top: docTop(el) - offset, 
     R.dataset.theme = t;
     if (save) try { localStorage.setItem("theme", t); } catch (e) {}
     btns.forEach((b) => { b.setAttribute("aria-pressed", t === "dark"); b.setAttribute("aria-label", en() ? "Dark mode" : "Modo oscuro"); });
-    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "dark" ? "#121715" : "#ecebe4";
+    // The color of the browser bar follows the chosen theme, except where the top of the page is always dark.
+    document.querySelectorAll('meta[name="theme-color"]:not([data-fixed])').forEach((m) => { m.content = t === "dark" ? "#121715" : "#ecebe4"; });
     dispatchEvent(new Event("themechange"));
   }
   document.querySelectorAll('[data-lang-switch]:not([data-lang-switch="long"])').forEach((l) => {

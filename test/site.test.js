@@ -41,7 +41,14 @@ const EXERCISE = {
   },
   laboratorio: () => { for (const b of document.querySelectorAll(".lqroom")) b.click(); },
   "sobre-mi": () => { for (const b of document.querySelectorAll("#folds [data-pile]")) b.click(); },
-  proyectos: () => { for (const b of document.querySelectorAll("#wf button, #wo button")) b.click(); },
+  proyectos: () => {
+    for (const b of document.querySelectorAll("#wf button, #wo button")) b.click();
+    for (const c of document.querySelectorAll("#wall .wc")) {
+      c.click();
+      document.querySelectorAll(".gbox .gthumbs button").forEach((b) => b.click());
+      document.querySelector(".gbox").close();
+    }
+  },
   contacto: () => { document.querySelector("#copyM").click(); },
 };
 
