@@ -36,6 +36,8 @@
 
 html {
   font-size: 11pt;
+  /* Same line breaks on Linux (CI, which publishes the PDFs) as on Windows: unhinted, fractional glyph widths. */
+  text-rendering: geometricPrecision;
 }
 
 body {
