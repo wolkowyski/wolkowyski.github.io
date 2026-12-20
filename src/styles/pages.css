@@ -688,6 +688,12 @@
   align-items: start;
 }
 
+/* project-wall.js draws the cards after the first paint (later in English, which waits for its texts):
+   until then the wall keeps the footer out of the screen, so it does not jump down when they arrive */
+.wall:empty {
+  min-height: 100svh;
+}
+
 .wc {
   display: flex;
   flex-direction: column;

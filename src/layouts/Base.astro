@@ -4,6 +4,8 @@
 import "../styles/fonts.css";
 import "../styles/styles.css";
 import latinSans from "../../node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url";
+// The mono font is in the first screen of most pages: loaded late, its swap moved Facultad's map (layout shift).
+import latinMono from "../../node_modules/@fontsource/fragment-mono/files/fragment-mono-latin-400-normal.woff2?url";
 import type { Lang } from "../i18n";
 
 interface Props {
@@ -98,6 +100,7 @@ const es = abs(page),
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={latinSans} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={latinMono} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
   </head>
   <body>
