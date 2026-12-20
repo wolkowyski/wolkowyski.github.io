@@ -58,7 +58,7 @@ export function finishPage(html: string, lang: Lang, base: string, page: string,
   const dual = htmlEl?.hasAttribute("data-dual");
   if (dual) {
     // One file for both languages: the English text goes beside the Spanish one, in data-en.
-    htmlEl.removeAttribute("data-dual");
+    htmlEl?.removeAttribute("data-dual");
     for (const el of root.querySelectorAll("[data-t]")) el.setAttribute("data-en", escAttr(t(el.text, "en", missing)));
     for (const el of root.querySelectorAll("[data-ta]"))
       for (const name of el.getAttribute("data-ta")!.split(",")) {

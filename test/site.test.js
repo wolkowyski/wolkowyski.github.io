@@ -153,7 +153,7 @@ async function sameMenu(page) {
     /^cv\/braian-wolkowyski-cv-(es|en)\.pdf$/.test(menu.bar[0]) &&
     menu.pill.join() === "sobre-mi/,proyectos/,contacto/" &&
     menu.toMap.length === 0;
-  return { ok, detail: JSON.stringify(menu) };
+  return { ...menu, ok, detail: JSON.stringify(menu) };
 }
 
 const browser = await chromium.launch(process.env.CHANNEL ? { channel: process.env.CHANNEL } : {});
