@@ -19,7 +19,9 @@ concurrency: cv-pdf
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    # Windows, like the machine the CV is designed on: Linux Chromium sets CMU Serif a little wider and the
+    # Spanish CV spills onto a third page.
+    runs-on: windows-2025
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7.0.1
@@ -32,6 +34,7 @@ jobs:
       # Fails, and saves nothing, if a CV no longer fits on two pages, misses its font or shows a phone number.
       - run: npm run cv
       - name: Save the PDFs
+        shell: bash
         run: |
           if git diff --quiet -- cv/*.pdf; then
             echo "The PDFs did not change."
