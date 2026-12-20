@@ -22,14 +22,26 @@ function applyTheme(t, save) {
   dispatchEvent(new Event("themechange"));
 }
 const toggleTheme = () => applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
-let switchTheme = toggleTheme;
-// Only with `npm run dev`: ?tema=a, b or c tries a transition for the change (theme-transitions.dev.js).
-if (import.meta.env.DEV) {
-  const variant = new URLSearchParams(location.search).get("tema");
-  if (variant)
-    import("./theme-transitions.dev.js").then(
-      (m) => (switchTheme = (button) => m.withThemeTransition(variant, button, toggleTheme)),
-    );
+let pointer = null;
+addEventListener("pointerdown", (e) => (pointer = { x: e.clientX, y: e.clientY }), true);
+// The new colors grow as a circle from where the button was pressed (from its center with the keyboard).
+function switchTheme(button) {
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return toggleTheme();
+  const box = button.getBoundingClientRect();
+  const { x, y } = pointer || { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+  pointer = null;
+  root.classList.add("vt-theme");
+  const transition = document.startViewTransition(toggleTheme);
+  transition.ready
+    .then(() => {
+      const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+      );
+    })
+    .catch(() => {});
+  transition.finished.catch(() => {}).finally(() => root.classList.remove("vt-theme"));
 }
 document.querySelectorAll('[data-lang-switch]:not([data-lang-switch="long"])').forEach((l) => {
   const b = document.createElement("button");

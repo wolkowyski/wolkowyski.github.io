@@ -508,8 +508,14 @@ for (const [name, page0] of PAGES) {
     `${name}: follows the system's dark mode`,
   );
   await page.click(".thb >> nth=0");
+  // The new colors arrive in a view transition (theme.js), once the old page has been captured.
   check(
-    (await page.evaluate(() => document.documentElement.dataset.theme)) === "light",
+    await page
+      .waitForFunction(() => document.documentElement.dataset.theme === "light", null, { timeout: 2000 })
+      .then(
+        () => true,
+        () => false,
+      ),
     `${name}: the sun and moon button switches to light`,
   );
   check(errors.length === 0, `${name}: no JavaScript errors in dark mode`, errors.join(" | "));

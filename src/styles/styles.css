@@ -6501,10 +6501,14 @@ button {
   animation: vtin 0.45s ease 0.1s both;
 }
 
-/* Choosing a project or a filter changes one panel: the rest of the page stays as it is. */
+/* Choosing a project or a filter changes one panel: the rest of the page stays as it is.
+   Changing the theme: theme.js grows the new colors as a circle from the button. */
 .vt-in-page::view-transition-old(root),
-.vt-in-page::view-transition-new(root) {
+.vt-in-page::view-transition-new(root),
+.vt-theme::view-transition-old(root),
+.vt-theme::view-transition-new(root) {
   animation: none;
+  mix-blend-mode: normal;
 }
 
 @keyframes vtout {
