@@ -8,8 +8,19 @@ import { pageData } from "./page-data.js";
 function initProjectWall() {
   const wall = $("#wall");
   if (!wall) return;
+  // The filter bar is stuck once its top reaches the 70 px it keeps under the pill (pages.css).
+  const filterBar = $(".wbar");
+  new IntersectionObserver(([e]) => filterBar.classList.toggle("stuck", e.intersectionRatio < 1), {
+    rootMargin: "-71px 0px 0px 0px",
+    threshold: 1,
+  }).observe(filterBar);
   /* each screenshot comes in several widths (src/lib/page-data.ts); Inventario's also has a light version */
-  const screenshotsOf = (p) => pageData.screenshots[p.id].map((s) => ({ ...s, alt: s.alt || p.title }));
+  const screenshotsOf = (p) =>
+    pageData.screenshots[p.id].map((s) => ({
+      ...s,
+      alt: s.alt || p.title,
+      light: s.light && { ...s.light, alt: s.light.alt || s.alt || p.title },
+    }));
   const byYear = (a, b) => b.year - a.year;
   const byYearList = PROJECTS.slice().sort(byYear);
   /* filtros con su conteo adentro: una sola fila por criterio */
@@ -71,7 +82,9 @@ function initProjectWall() {
       ";--g:" +
       p.area.glowColor +
       '">' +
-      '<div class="wv num" aria-hidden="true"><b>' +
+      '<div class="wv num" aria-hidden="true" style="--len:' +
+      p.stat.length +
+      '"><b>' +
       escapeHtml(p.stat) +
       "</b><span>" +
       escapeHtml(p.statLabel) +
@@ -245,14 +258,14 @@ function initProjectWall() {
   function showScreenshot(i) {
     const screenshots = screenshotsOf(viewedProject);
     screenshotIndex = (i + screenshots.length) % screenshots.length;
-    const s = screenshots[screenshotIndex];
+    // The light version of a screenshot brings its own alt text, and the caption follows it.
+    const s = forTheme(screenshots[screenshotIndex]);
     const img = viewer.querySelector(".gfig img");
     img.classList.remove("in");
     void img.offsetWidth;
-    const shown = forTheme(s);
     img.sizes = "(width <= 820px) 100vw, 60vw";
-    img.srcset = shown.srcset;
-    img.src = shown.src;
+    img.srcset = s.srcset;
+    img.src = s.src;
     img.alt = s.alt;
     img.classList.add("in");
     viewer.querySelector(".gfig figcaption").textContent =

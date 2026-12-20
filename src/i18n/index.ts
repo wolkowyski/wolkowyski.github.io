@@ -33,7 +33,8 @@ const escAttr = (s: string) => s.replace(/&/g, "&amp;");
  * English, its /en/ copy. Files (anything with an extension) exist once, for both languages.
  */
 export function resolvePath(path: string, lang: Lang, base: string): string {
-  if (!path.startsWith("/") || path.startsWith("//") || (base !== "/" && path.startsWith(base))) return path;
+  // "/@vite/client" and the like: the dev server's own files.
+  if (!path.startsWith("/") || /^\/[/@]/.test(path) || (base !== "/" && path.startsWith(base))) return path;
   const rest = path.slice(1);
   const isFile = /\.[a-z0-9]+$/i.test(rest.split(/[?#]/)[0]);
   return base + (isFile || lang === "es" ? "" : "en/") + rest;
@@ -48,8 +49,14 @@ export const otherLangPath = (page: string, lang: Lang, base: string) => base + 
  */
 export function finishPage(html: string, lang: Lang, base: string, page: string, missing: Set<string>): string {
   const root = parse(html, { comment: true, blockTextElements: { script: true, style: true, noscript: true } });
+  // `astro dev` marks every element with where it was written; those marks are not part of the texts.
+  for (const el of root.querySelectorAll("[data-astro-source-file]")) {
+    el.removeAttribute("data-astro-source-file");
+    el.removeAttribute("data-astro-source-loc");
+  }
   const htmlEl = root.querySelector("html");
-  if (htmlEl?.hasAttribute("data-dual")) {
+  const dual = htmlEl?.hasAttribute("data-dual");
+  if (dual) {
     // One file for both languages: the English text goes beside the Spanish one, in data-en.
     htmlEl.removeAttribute("data-dual");
     for (const el of root.querySelectorAll("[data-t]")) el.setAttribute("data-en", escAttr(t(el.text, "en", missing)));
@@ -82,7 +89,10 @@ export function finishPage(html: string, lang: Lang, base: string, page: string,
     el.removeAttribute("data-ta");
   }
   for (const el of root.querySelectorAll("[data-href-en]")) {
-    if (lang === "en") el.setAttribute("href", el.getAttribute("data-href-en")!);
+    const href = el.getAttribute("data-href-en")!;
+    if (lang === "en") el.setAttribute("href", href);
+    // The 404 page swaps it in itself (not-found.js), as it does with the texts.
+    else if (dual) el.setAttribute("data-en-href", resolvePath(href, "en", base));
     el.removeAttribute("data-href-en");
   }
   for (const el of root.querySelectorAll("[href], [src]")) {

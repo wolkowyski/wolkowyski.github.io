@@ -353,8 +353,9 @@ button {
   border-radius: 3px;
 }
 
+/* The hero is dark in both themes, so the button keeps light colors of its own instead of the theme's surface. */
 .hcta .pri:hover {
-  background: var(--c-surf);
+  background: #fff;
 }
 
 .nlab {
@@ -1821,28 +1822,6 @@ button {
   color: var(--c-ink);
 }
 
-.lqtop {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px var(--gut);
-  font-size: 14.5px;
-  border-bottom: 1px solid var(--rule);
-}
-
-.lqtop .me {
-  font-weight: 760;
-  text-decoration: none;
-  color: var(--ink);
-}
-
-.lqtop nav a {
-  margin-left: 18px;
-  color: var(--ink);
-  text-decoration: none;
-  opacity: 0.85;
-}
-
 .lqcover {
   position: relative;
   margin: 0;
@@ -2349,7 +2328,8 @@ button {
 }
 
 .lqnote {
-  padding: 18px var(--gut) 0;
+  /* margin, not padding: the paragraph's max-width is for the text, and a wide screen's gutter would eat it */
+  margin: 18px var(--gut) 0;
   color: var(--gr);
   font-size: 13px;
 }
@@ -4354,28 +4334,6 @@ button {
   animation: tint 20s ease-in-out infinite alternate;
 }
 
-.u3top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px var(--gut);
-  font-size: 14.5px;
-  border-bottom: 1px solid var(--rule);
-}
-
-.u3top .me {
-  font-weight: 760;
-  text-decoration: none;
-  color: var(--ink);
-}
-
-.u3top nav a {
-  margin-left: 18px;
-  color: var(--ink);
-  text-decoration: none;
-  opacity: 0.85;
-}
-
 .uhead {
   padding: 34px var(--gut) 10px;
   display: grid;
@@ -5416,35 +5374,6 @@ button {
 }
 
 /* ========= FLYRANK ========= */
-.ftop {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 12px var(--gut);
-  border-bottom: 1px solid var(--rule);
-  font-size: 14.5px;
-  position: sticky;
-  top: 0;
-  background: var(--paper);
-  z-index: 3;
-}
-
-.ftop .me {
-  font-weight: 760;
-  text-decoration: none;
-}
-
-.ftop nav a {
-  margin-left: 18px;
-  text-decoration: none;
-  opacity: 0.8;
-}
-
-.ftop nav a:hover {
-  opacity: 1;
-  text-decoration: underline;
-}
 
 .fsec {
   padding: clamp(24px, 5vw, 52px) var(--gut);
@@ -6572,6 +6501,12 @@ button {
   animation: vtin 0.45s ease 0.1s both;
 }
 
+/* Choosing a project or a filter changes one panel: the rest of the page stays as it is. */
+.vt-in-page::view-transition-old(root),
+.vt-in-page::view-transition-new(root) {
+  animation: none;
+}
+
 @keyframes vtout {
   to {
     opacity: 0;
@@ -6610,10 +6545,7 @@ button {
 }
 
 /* language switch and footers of the three inner pages */
-.hnav nav .langb,
-.ftop nav .langb,
-.u3top nav .langb,
-.lqtop nav .langb {
+.hnav nav .langb {
   margin-left: 18px;
   color: inherit;
 }
@@ -6637,6 +6569,32 @@ button {
   color: var(--ink);
 }
 
+/* the top bar of every page but the home one, and the page the pill marks */
+.pgtop {
+  border-bottom: 1px solid var(--c-rule);
+}
+
+.pgtop .me {
+  text-decoration: none;
+  color: inherit;
+}
+
+.dock .ni[aria-current="page"] {
+  background: var(--c-ink);
+  color: var(--c-bg);
+}
+
+.ffoot .fmore {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 18px;
+}
+
+.ffoot .fmore span {
+  color: var(--gr);
+}
+
 .ffoot a,
 .ffoot .langb {
   color: inherit;
@@ -6648,92 +6606,42 @@ button {
 }
 
 /* ========= menú de cabecera: en celular se desliza de costado ========= */
-.hnav,
-.ftop,
-.u3top,
-.lqtop {
+.hnav {
   gap: 14px;
 }
 
-.hnav .me,
-.ftop .me,
-.u3top .me,
-.lqtop .me {
+.hnav .me {
   flex: none;
 }
 
-.hnav nav,
-.ftop nav,
-.u3top nav,
-.lqtop nav {
+.hnav nav {
   display: flex;
   align-items: center;
   min-width: 0;
 }
 
-.nscroll {
-  display: flex;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding: 4px 2px;
-  margin: -4px -2px;
-}
-
-.nscroll::-webkit-scrollbar {
-  display: none;
-}
-
-.nscroll a {
-  flex: none;
-  white-space: nowrap;
-}
-
 /* el idioma y el tema no se achican cuando el menú no entra: el que se desliza es el menú */
 .hnav nav .langb,
-.ftop nav .langb,
-.u3top nav .langb,
-.lqtop nav .langb,
 .thb {
   flex: none;
 }
 
 @media (width <= 700px) {
-  .nscroll {
-    mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
-    padding-right: 22px;
-  }
-
-  .hnav .nscroll a,
-  .ftop .nscroll a,
-  .u3top .nscroll a,
-  .lqtop .nscroll a {
-    margin: 0 16px 0 0;
-  }
-
-  .hnav nav .langb,
-  .ftop nav .langb,
-  .u3top nav .langb,
-  .lqtop nav .langb {
+  .hnav nav .langb {
     margin-left: 4px;
   }
 
-  .ftop nav .langb,
-  .u3top nav .langb,
-  .lqtop nav .langb {
-    margin-left: 12px;
+  /* every link of the bar is at least 44 px tall, to tap it with a thumb */
+  .hnav .me,
+  .hnav nav .langb {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  .ftop .thb,
-  .u3top .thb,
-  .lqtop .thb {
-    margin-left: 4px;
-  }
-
-  .ftop .nscroll,
-  .u3top .nscroll,
-  .lqtop .nscroll {
-    mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+  .hnav .me {
+    min-width: 44px;
   }
 }
 
@@ -7421,6 +7329,7 @@ button {
 
   .hnav nav .ni,
   .hnav nav .ns {
+    min-height: 44px;
     padding: 0 9px;
   }
 

@@ -8,11 +8,22 @@ export const smoothstep = (a, b, x) => {
   x = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return x * x * (3 - 2 * x);
 };
-// A transition started while another runs skips the first one, which rejects its promises.
+// A transition inside the page: only the parts with a view-transition-name move; the class keeps the
+// page-to-page fade of the root (styles.css) out of it. A transition started while another runs skips
+// the first one, which rejects its promises.
+let runningTransitions = 0;
 export const withViewTransition = (fn) => {
   if (!document.startViewTransition || prefersReducedMotion()) return fn();
+  const root = document.documentElement;
+  runningTransitions++;
+  root.classList.add("vt-in-page");
   const transition = document.startViewTransition(fn);
-  for (const p of [transition.ready, transition.finished, transition.updateCallbackDone]) p.catch(() => {});
+  for (const p of [transition.ready, transition.updateCallbackDone]) p.catch(() => {});
+  transition.finished
+    .catch(() => {})
+    .finally(() => {
+      if (--runningTransitions === 0) root.classList.remove("vt-in-page");
+    });
 };
 export const docTop = (el) => el.getBoundingClientRect().top + scrollY;
 export const goTo = (el, offset = 0) => {

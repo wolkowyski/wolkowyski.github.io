@@ -9,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
+import { dev } from "astro";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
@@ -133,6 +134,28 @@ const EXERCISE = {
   contacto: (page) => tap(page, "#copyM"),
 };
 
+// One menu on every page: the monogram, the CV and the language in the bar (no internship link: FlyRank is
+// linked from the content), the pill with About, Projects and Contact, and no menu link to the home page's map.
+async function sameMenu(page) {
+  const menu = await page.evaluate(() => ({
+    monogram: document.querySelectorAll(".hnav .me").length,
+    bar: [...document.querySelectorAll(".hnav nav a")].map((a) => new URL(a.href).pathname.replace(/^\/(en\/)?/, "")),
+    pill: [...document.querySelectorAll("#dock .nmain > a")].map((a) =>
+      new URL(a.href).pathname.replace(/^\/(en\/)?/, ""),
+    ),
+    toMap: [...document.querySelectorAll(".hnav a, #dock a, .ffoot a, .nfl a")]
+      .map((a) => a.getAttribute("href"))
+      .filter((h) => /#proyectos$/.test(h)),
+  }));
+  const ok =
+    menu.monogram === 1 &&
+    menu.bar.length === 1 &&
+    /^cv\/braian-wolkowyski-cv-(es|en)\.pdf$/.test(menu.bar[0]) &&
+    menu.pill.join() === "sobre-mi/,proyectos/,contacto/" &&
+    menu.toMap.length === 0;
+  return { ok, detail: JSON.stringify(menu) };
+}
+
 const browser = await chromium.launch(process.env.CHANNEL ? { channel: process.env.CHANNEL } : {});
 const missingText = (errors) => errors.filter((e) => e.startsWith("Missing English text"));
 
@@ -171,6 +194,8 @@ for (const lang of ["en", "es"]) {
       `${name}: canonical and hreflang point to both copies`,
       JSON.stringify(head),
     );
+    const menu = await sameMenu(page);
+    check(menu.ok, `${name}: the same bar and pill as every page, and "Proyectos" leads to /proyectos/`, menu.detail);
     check(errors.length === 0, `${name}: no JavaScript errors`, errors.join(" | "));
     await context.close();
   }
@@ -327,6 +352,30 @@ console.log("Projects page");
     "projects: Monitor NUMA shows the 5 screenshots of its README",
   );
   await page.keyboard.press("Escape");
+  // Inventario's screenshot follows the theme, and its alt text and caption follow the screenshot.
+  const inventario = () =>
+    page.evaluate(() => ({
+      alt: document.querySelector(".gbox .gfig img").alt,
+      caption: document.querySelector(".gbox .gfig figcaption").textContent,
+    }));
+  await page.evaluate(() => {
+    if (document.documentElement.dataset.theme === "dark") document.querySelector(".hnav .thb").click();
+    document.querySelector('[data-p="inventario"]').click();
+  });
+  await page.waitForTimeout(300);
+  const light = await inventario();
+  await page.evaluate(() => document.querySelector(".hnav .thb").click());
+  await page.waitForTimeout(300);
+  const dark = await inventario();
+  check(
+    light.alt === "Interfaz en tema claro" &&
+      light.caption === light.alt &&
+      dark.alt === "Interfaz en tema oscuro" &&
+      dark.caption === dark.alt,
+    "projects: Inventario's alt text and caption follow the theme, also with the viewer open",
+    JSON.stringify({ light, dark }),
+  );
+  await page.keyboard.press("Escape");
   await page.click('[data-so="area"]');
   await page.waitForTimeout(400);
   check((await page.locator("#wall .wgh").count()) === 4, "projects: sorting by area adds one heading per area");
@@ -407,6 +456,8 @@ console.log("Not found");
   );
   await page.goto(urlOf("no-existe/", "en"));
   check((await page.textContent("h1")).trim() === "Node not found", "under /en/ the 404 page is in English");
+  const menu = await sameMenu(page);
+  check(menu.ok && menu.bar[0].endsWith("-en.pdf"), "the 404 page has the same menu, with the English CV", menu.detail);
   await context.close();
 }
 
@@ -421,7 +472,7 @@ for (const [name, page0] of PAGES) {
   const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   check(over <= 0, `${name}: no sideways scroll at 375 px`, `${over}px wider`);
   const nav = await page.$$eval(
-    "[data-area-head] .nscroll a, .dock a, .hnav .ns",
+    ".dock a, .hnav .ns",
     (as) => as.filter((a) => a.getBoundingClientRect().width > 0).length,
   );
   check(nav >= 3, `${name}: the menu links are there on a phone`, `${nav} shown`);
@@ -478,6 +529,21 @@ for (const [name, page0, scheme] of PAGES.flatMap((p) => [
     );
   check(bad.length === 0, `${name}: axe finds no serious accessibility problem`, bad.map((v) => v.id).join(", "));
   await context.close();
+}
+
+// `npm run dev` marks every element with its source file; the translation has to look past those marks.
+console.log("Dev server");
+{
+  const devServer = await dev({ root: ROOT, server: { port: 0, host: "127.0.0.1" }, logLevel: "silent" });
+  const { context, page, errors } = await open(browser, `http://127.0.0.1:${devServer.address.port}/en/`);
+  check(
+    (await page.evaluate(() => document.documentElement.lang)) === "en" &&
+      /Handmade with Astro/.test(await page.textContent(".sfoot")),
+    "npm run dev serves /en/ in English",
+  );
+  check(errors.length === 0, "dev: no missing English text or other errors", errors.join(" | "));
+  await context.close();
+  await devServer.stop();
 }
 
 await browser.close();

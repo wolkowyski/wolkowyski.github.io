@@ -180,7 +180,8 @@
       {
         "file": "g/inventario-1.webp",
         "lightFile": "g/inventario-1-claro.webp",
-        "alt": "Interfaz en tema oscuro"
+        "alt": "Interfaz en tema oscuro",
+        "lightAlt": "Interfaz en tema claro"
       }
     ]
   },

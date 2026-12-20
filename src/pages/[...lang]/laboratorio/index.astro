@@ -1,7 +1,8 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import AreaFooter from "../../../components/AreaFooter.astro";
-import Monogram from "../../../components/Monogram.astro";
+import TopBar from "../../../components/TopBar.astro";
+import Dock from "../../../components/Dock.astro";
 import PageData from "../../../components/PageData.astro";
 import { labsData } from "../../../lib/page-data";
 import { getLangPaths } from "../../../i18n";
@@ -26,25 +27,8 @@ const { lang } = Astro.props;
   ogImageAlt={"Computer lab page: the network map of 7 rooms and 110 computers at UTN Resistencia."}
 >
   <div class="lq">
-    <header class="lqtop" data-area-head>
-      <Monogram href="/" />
-      <nav aria-label="Principal" data-ta="aria-label">
-        <span class="nscroll">
-          <a href="/#proyectos" data-t>
-            Proyectos
-          </a>
-          <a href="/facultad/" data-t>
-            Facultad
-          </a>
-          <a href="/flyrank/" data-t>
-            FlyRank
-          </a>
-        </span>
-        <button type="button" class="langb" data-lang-switch="">
-          EN
-        </button>
-      </nav>
-    </header>
+    <TopBar area />
+    <Dock />
     <main id="main">
       <noscript>
         <p class="nojs">
@@ -210,19 +194,19 @@ const { lang } = Astro.props;
             data-ta="aria-label"
             aria-label="Dibujo de un aula de informática vacía con las computadoras encendiéndose, y una figura que saluda"
           ></canvas>
-          <div class="lqsay" id="lqsay" aria-live="polite" data-t>
+          <div class="lqsay" id="lqsay" data-t>
             ¡Gracias por pasar!
           </div>
         </div>
         <div class="lqbyef">
           <p data-t>Si una PC no arranca, ya sabés a quién buscar.</p>
-          <a href="/#proyectos" data-t>
+          <a href="/proyectos/" data-t>
             Volver a los proyectos
           </a>
         </div>
       </section>
     </main>
-    <AreaFooter />
+    <AreaFooter current="laboratorio" />
   </div>
   <PageData data={{ labs: labsData(lang) }} />
   <script is:inline set:html={transitions} />

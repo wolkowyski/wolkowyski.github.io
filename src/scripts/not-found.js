@@ -22,9 +22,11 @@ if (isEnglish) {
   for (const el of document.querySelectorAll("[data-en]")) el.textContent = el.dataset.en;
   for (const el of document.querySelectorAll("*"))
     for (const a of [...el.attributes]) if (a.name.startsWith("data-en-")) el.setAttribute(a.name.slice(8), a.value);
+  // Pages have an English copy under /en/; files such as the CV exist once.
   for (const a of document.querySelectorAll("a[href]")) {
     const h = a.getAttribute("href");
-    if (h.startsWith(BASE) && !h.startsWith(BASE + "en/")) a.setAttribute("href", BASE + "en/" + h.slice(BASE.length));
+    if (h.startsWith(BASE) && !h.startsWith(BASE + "en/") && !/\.[a-z0-9]+$/i.test(h.split(/[?#]/)[0]))
+      a.setAttribute("href", BASE + "en/" + h.slice(BASE.length));
   }
 }
 const langSwitch = $("[data-lang-switch]");

@@ -1,24 +1,20 @@
 ---
-// The top bar of the home page and of About, Projects and Contact: monogram, internship, CV and language.
+// The top bar of every page: monogram, CV and language (theme.js adds the theme button). The pill in its
+// middle is Dock.astro.
 import Monogram from "./Monogram.astro";
 interface Props {
   home?: boolean;
+  /** The university, lab and internship pages: the area link of the home page grows into this bar (transitions.js). */
+  area?: boolean;
 }
-const { home = false } = Astro.props;
+const { home = false, area = false } = Astro.props;
 ---
 
-<div class:list={["hnav", { pgtop: !home }]}>
+<div class:list={["hnav", { pgtop: !home }]} data-area-head={area || undefined}>
   <Monogram href={home ? undefined : "/"} />
   <nav aria-label="Páginas y CV" data-ta="aria-label" id={home ? "nv" : undefined}>
     <div class="nvp" id={home ? "nvp" : undefined}>
       <span class="nside">
-        <a class="ns" href="/flyrank/">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3.5" y="7.5" width="17" height="12" rx="2" />
-            <path d="M9 7.5V5.8c0-.7.6-1.3 1.3-1.3h3.4c.7 0 1.3.6 1.3 1.3v1.7M3.5 12.5h17" />
-          </svg>
-          <span data-t>Pasantía</span>
-        </a>
         <a class="ns" href="/cv/braian-wolkowyski-cv-es.pdf" data-href-en="/cv/braian-wolkowyski-cv-en.pdf">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M7 3.5h7l4.5 4.5v12.5H7z" />

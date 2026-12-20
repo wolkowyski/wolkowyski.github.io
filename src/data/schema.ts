@@ -48,12 +48,17 @@ export const projects = z.array(
     related: z.array(z.strictObject({ id: slug, note: text })).optional(),
     screenshots: z
       .array(
-        z.strictObject({
-          file,
-          // Inventario has a light version of its screenshot that follows the site's theme.
-          lightFile: file.optional(),
-          alt: text.optional(),
-        }),
+        z
+          .strictObject({
+            file,
+            // Inventario has a light version of its screenshot that follows the site's theme, with its own alt text.
+            lightFile: file.optional(),
+            alt: text.optional(),
+            lightAlt: text.optional(),
+          })
+          .refine((s) => !s.lightFile || !s.alt || s.lightAlt, {
+            message: "a light version needs its own lightAlt when the screenshot has an alt",
+          }),
       )
       .min(1),
   }),

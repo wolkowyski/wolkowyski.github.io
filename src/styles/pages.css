@@ -47,23 +47,9 @@
   flex-direction: column;
 }
 
-.pgtop {
-  border-bottom: 1px solid var(--c-rule);
-}
-
-.pgtop .me {
-  text-decoration: none;
-  color: inherit;
-}
-
 .pg main {
   flex: 1;
   padding: clamp(36px, 6vw, 72px) var(--gut) 96px;
-}
-
-.dock .ni[aria-current="page"] {
-  background: var(--c-ink);
-  color: var(--c-bg);
 }
 
 .abh {
@@ -623,6 +609,8 @@
   color: var(--c-gr);
 }
 
+/* The filters stay under the pill while the wall scrolls, on a solid band from edge to edge. Once stuck
+   (project-wall.js), the band also fills the strip behind the pill, so no card shows through either. */
 .wbar {
   position: sticky;
   top: 70px;
@@ -631,10 +619,29 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 10px 20px;
-  padding: 12px 0;
-  margin-top: 36px;
-  background: color-mix(in srgb, var(--c-bg) 90%, transparent);
-  backdrop-filter: blur(10px);
+  padding: 12px var(--gut);
+  margin: 36px calc(var(--gut) * -1) 0;
+  background: var(--c-bg);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.wbar::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: 70px;
+  background: var(--c-bg);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.wbar.stuck {
+  border-bottom-color: var(--c-rule);
+}
+
+.wbar.stuck::before {
+  visibility: visible;
 }
 
 .wf,
@@ -1198,10 +1205,9 @@
     position: static;
     flex-flow: column nowrap;
     gap: 8px;
-    margin-top: 28px;
+    margin: 28px 0 0;
     padding: 0;
     background: none;
-    backdrop-filter: none;
   }
 
   .wf,
@@ -1547,10 +1553,19 @@
   cursor: pointer;
 }
 
+/* Every card head has the same height, so the big figure stays on one line and shrinks to fit the card,
+   and if the label still runs long, the figure is the part that stays in view. */
 .wc .wv.num {
   flex: none;
   min-height: 0;
   height: 132px;
+  container-type: inline-size;
+  justify-content: safe flex-end;
+}
+
+.wc .wv.num b {
+  white-space: nowrap;
+  font-size: min(clamp(30px, 3.2vw, 42px), 100cqi / (var(--len) * 0.56));
 }
 
 .wc h3 {

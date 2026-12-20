@@ -28,27 +28,10 @@ body {
   pointer-events: none;
 }
 
-.nftop {
+/* the shared top bar, on this page's own dark background in both themes */
+.nf .pgtop {
   position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 22px clamp(20px, 5vw, 56px);
-}
-
-.nftop a,
-.nftop .langb {
-  color: #eef2ef;
-  font-weight: 700;
-  text-decoration: none;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-}
-
-.nftop .langb {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+  border-bottom-color: rgb(238 242 239 / 14%);
 }
 
 .nfm {

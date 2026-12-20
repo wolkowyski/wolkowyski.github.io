@@ -2,6 +2,8 @@
 // GitHub Pages serves this one file for every address that does not exist, in both languages:
 // it is built in Spanish with the English text beside it (data-en), and the script below picks one.
 import Base from "../layouts/Base.astro";
+import TopBar from "../components/TopBar.astro";
+import Dock from "../components/Dock.astro";
 import "../styles/not-found.css";
 ---
 
@@ -18,14 +20,8 @@ import "../styles/not-found.css";
 >
   <div class="nf">
     <canvas id="nftopo" aria-hidden="true"></canvas>
-    <header class="nftop">
-      <a href="/" data-t>
-        Braian Wolkowyski
-      </a>
-      <button type="button" class="langb" data-lang-switch="">
-        EN
-      </button>
-    </header>
+    <TopBar />
+    <Dock />
     <main id="main" class="nfm">
       <div>
         <h1 data-t>Nodo no encontrado</h1>
@@ -40,13 +36,13 @@ import "../styles/not-found.css";
             </a>
           </li>
           <li>
-            <a href="/#proyectos" style="--c:#6b8fff" data-t>
+            <a href="/proyectos/" style="--c:#6b8fff" data-t>
               Proyectos
             </a>
           </li>
           <li>
             <a href="/flyrank/" style="--c:#c285eb" data-t>
-              Pasantía en FlyRank AI
+              FlyRank
             </a>
           </li>
           <li>
@@ -80,5 +76,6 @@ import "../styles/not-found.css";
   </div>
   <script>
     import "../scripts/not-found.js";
+    import "../scripts/pill.js";
   </script>
 </Base>

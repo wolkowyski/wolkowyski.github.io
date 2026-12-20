@@ -72,7 +72,7 @@ export async function screenshotsData(lang: Lang) {
         p.screenshots.map(async (s) => ({
           alt: s.alt && tr(s.alt),
           ...(await screenshot(s.file)),
-          light: s.lightFile && (await screenshot(s.lightFile)),
+          light: s.lightFile && { alt: s.lightAlt && tr(s.lightAlt), ...(await screenshot(s.lightFile)) },
         })),
       ),
     ]),
