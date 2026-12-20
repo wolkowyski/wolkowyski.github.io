@@ -39,7 +39,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      # Builds both PDFs and checks each still fits on one page, with the real font, and shows no phone number.
+      # Builds both PDFs and checks each still fits on two pages, with the real font, and shows no phone number.
       - run: npm run cv
       - uses: actions/upload-artifact@v7.0.2
         if: always()

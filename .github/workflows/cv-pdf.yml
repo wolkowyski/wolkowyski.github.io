@@ -29,7 +29,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      # Fails, and saves nothing, if a CV no longer fits on one page, misses its font or shows a phone number.
+      # Fails, and saves nothing, if a CV no longer fits on two pages, misses its font or shows a phone number.
       - run: npm run cv
       - name: Save the PDFs
         run: |
