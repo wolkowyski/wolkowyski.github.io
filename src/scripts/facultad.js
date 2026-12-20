@@ -29,9 +29,9 @@ import { pageData } from "./page-data.js";
     [1, 2, 3, 4, 5]
       .map(
         (y) =>
-          '<div class="ucol"><h3>' +
+          '<div class="ucol"><h2>' +
           tf("{n}.º año", { n: y }) +
-          "</h3><ol>" +
+          "</h2><ol>" +
           SUBJECTS.filter((s) => s.year === y)
             .map(
               (s) =>

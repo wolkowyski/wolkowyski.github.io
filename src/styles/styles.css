@@ -4025,7 +4025,7 @@ button {
   font:
     500 18px/1 "Fragment Mono",
     monospace;
-  color: #ffffffd9;
+  color: var(--on, #ffffffd9);
   box-shadow: inset 0 1px #ffffff40;
 }
 
@@ -4513,7 +4513,7 @@ button {
   }
 }
 
-.ucol h3 {
+.ucol h2 {
   font-size: 13.5px;
   font-weight: 700;
   color: var(--gr);

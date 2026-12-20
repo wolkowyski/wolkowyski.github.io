@@ -32,6 +32,13 @@ import { pageData } from "./page-data.js";
     inf: '<span class="em mono">INF</span>',
     ja: '<span class="em mono">JA</span>',
   };
+  // The count on the folder is light on dark folders and dark on light ones, so it keeps a 4.5:1 contrast.
+  const luminance = (hex) =>
+    [1, 3, 5]
+      .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+      .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const countColor = (hex) => (luminance(hex) > 0.18 ? "#0e1311" : "#ffffffd9");
   folds.innerHTML = ISSUERS.map((p) => {
     const img = p.image ? 'style="background-image:url(' + href("/academy/" + p.image) + ')"' : "";
     return (
@@ -39,6 +46,8 @@ import { pageData } from "./page-data.js";
       p.id +
       '" aria-expanded="false" aria-controls="cpanel" style="--c:' +
       p.color +
+      ";--on:" +
+      countColor(p.color) +
       '"><span class="art"><span class="bk"></span>' +
       (certificateCount(p) > 1 ? '<span class="pp"></span>' : "") +
       '<span class="pp" ' +
