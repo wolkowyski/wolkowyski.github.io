@@ -41,7 +41,14 @@ const EXERCISE = {
   },
   laboratorio: () => { for (const b of document.querySelectorAll(".lqroom")) b.click(); },
   "sobre-mi": () => { for (const b of document.querySelectorAll("#folds [data-pile]")) b.click(); },
-  proyectos: () => { for (const b of document.querySelectorAll("#wf button, #wo button")) b.click(); },
+  proyectos: () => {
+    for (const b of document.querySelectorAll("#wf button, #wo button")) b.click();
+    for (const c of document.querySelectorAll("#wall .wc")) {
+      c.click();
+      document.querySelectorAll(".gbox .gthumbs button").forEach((b) => b.click());
+      document.querySelector(".gbox").close();
+    }
+  },
   contacto: () => { document.querySelector("#copyM").click(); },
 };
 
@@ -123,11 +130,17 @@ async function open(browser, url, lang, options = {}) {
     check(academy.filter((h) => h.startsWith("academy/")).every((h) => resolves(h, PAGES[0][1])), "the highlighted courses open their PDF in academy/");
     await page.click('#folds [data-pile="fr"]');
     check((await page.locator('#clist a[href="flyrank/#f-cert"]').count()) === 3, "the FlyRank folder leads to the internship certificates");
+    const updated = (await page.textContent("#updated")).trim();
+    check(/^Updated on [A-Z][a-z]+ \d{1,2}, \d{4}\.$/.test(updated), "the footer date is written from the last publication", updated);
     const cv = await page.getAttribute(".hcta a[data-href-en]", "href");
     check(/cv-en\.pdf$/.test(cv) && resolves(cv, PAGES[0][1]), "the CV button opens the English CV in English", cv);
     const ld = await page.$eval('script[type="application/ld+json"]', (s) => s.textContent);
     let person = null; try { person = JSON.parse(ld); } catch (e) { /* checked below */ }
     check(person && person["@type"] === "Person" && !/@/.test(JSON.stringify(person.email || "")), "the search engine card is valid JSON and has no email");
+    await page.goto(PAGES[0][1] + "#academy");
+    await page.waitForTimeout(1500);
+    const academyLink = await page.evaluate(() => ({ open: document.querySelector('#folds [data-pile="an"]').getAttribute("aria-expanded"), top: Math.round(document.getElementById("certificados").getBoundingClientRect().top) }));
+    check(academyLink.open === "true" && Math.abs(academyLink.top) < 200, "#academy (the link in the CV and the GitHub profile) opens the Anthropic Academy folder", JSON.stringify(academyLink));
     await page.goto(PAGES[0][1] + "#p-vitales");
     await page.waitForTimeout(700);
     check(/EcoSys Vitales/.test(await page.textContent("#pview")) && (await page.locator('#pview .row[aria-pressed="true"]').count()) === 1, "#p-vitales opens that project");
@@ -250,7 +263,7 @@ async function open(browser, url, lang, options = {}) {
   for (const [name, url, scheme] of PAGES.flatMap((p) => [[...p, "light"], [p[0] + " dark", p[1], "dark"]])) {
     const { context, page } = await open(browser, url, "es", { reducedMotion: "reduce", colorScheme: scheme });
     // The number on each certificate folder repeats the count written under it and is hidden from screen readers: decoration.
-    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).exclude(".fold .fr").analyze();
+    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).exclude(".fold .fr").analyze();
     const bad = violations.filter((v) => v.impact === "serious" || v.impact === "critical");
     for (const v of violations) console.log(`        ${v.impact} ${v.id} (${v.nodes.length}): ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`);
     check(bad.length === 0, `${name}: axe finds no serious accessibility problem`, bad.map((v) => v.id).join(", "));
