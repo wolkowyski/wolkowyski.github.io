@@ -1,0 +1,63 @@
+---
+import Base from "../../../layouts/Base.astro";
+import TopBar from "../../../components/TopBar.astro";
+import Dock from "../../../components/Dock.astro";
+import SiteFooter from "../../../components/SiteFooter.astro";
+import "../../../styles/pages.css";
+import PageData from "../../../components/PageData.astro";
+import { projectsData, screenshotsData } from "../../../lib/page-data";
+import { getLangPaths } from "../../../i18n";
+import transitions from "../../../scripts/transitions.js?raw";
+
+export const getStaticPaths = getLangPaths;
+const { lang } = Astro.props;
+const pageData = { ...(await projectsData(lang)), screenshots: await screenshotsData(lang) };
+---
+
+<Base
+  lang={lang}
+  page="proyectos/"
+  title={"Proyectos, Braian Wolkowyski"}
+  description={
+    "Los 16 proyectos de Braian Wolkowyski en cuatro áreas: backend y datos, sistemas y hardware, frontend y facultad, con su código y capturas."
+  }
+  ogTitle={"Projects, Braian Wolkowyski"}
+  ogDescription={
+    "16 projects in four areas: backend and data, systems and hardware, frontend and university work, with code and screenshots."
+  }
+>
+  <div class="pg">
+    <TopBar />
+    <Dock current="proyectos" />
+    <main id="main" class="pj">
+      <span id="top"></span>
+      <header class="pjhead">
+        <h1 data-t>Proyectos</h1>
+        <p class="pjlede" data-t>
+          16 proyectos en cuatro áreas: de la facultad, de la pasantía y propios. Cada uno con su código, lo que hice yo
+          y lo que demuestra.
+        </p>
+      </header>
+      <section class="pjB" id="muro" aria-labelledby="pj-w">
+        <h2 id="pj-w" class="vh" data-t>
+          Todos los proyectos
+        </h2>
+        <div class="wbar">
+          <div class="wf" id="wf" role="group" aria-label="Filtrar por área" data-ta="aria-label"></div>
+          <div class="wo" id="wo" role="group" aria-label="Filtrar por origen" data-ta="aria-label"></div>
+        </div>
+        <p class="wcount" id="wcount" role="status" aria-live="polite"></p>
+        <div class="wall" id="wall"></div>
+      </section>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+  <PageData data={pageData} />
+  <script is:inline set:html={transitions} />
+  <script>
+    import "../../../scripts/theme.js";
+    import "../../../scripts/pill.js";
+    import "../../../scripts/reveal.js";
+    import "../../../scripts/project-wall.js";
+  </script>
+</Base>

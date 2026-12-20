@@ -1,19 +1,21 @@
 // Prints cv/en.html and cv/es.html to PDF with Chromium (Playwright) and checks them:
 // each CV fits on at most two A4 pages, the real font loaded, every link is https or mailto,
 // and the public PDFs carry no phone number.
-//   npm run cv            writes cv/braian-wolkowyski-cv-en.pdf and -es.pdf
+//   npm run cv            writes public/cv/braian-wolkowyski-cv-en.pdf and -es.pdf, served at /cv/
 //   npm run cv -- --check only checks, writes nothing (CI)
 // CV_PHONE="+54 9 ..." also writes a private copy with the phone to cv/private/,
 // which git ignores: the phone never goes into the repository.
-const fs = require("fs");
-const path = require("path");
-const { pathToFileURL } = require("url");
-const { chromium } = require("playwright");
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { chromium } from "playwright";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 const CHECK_ONLY = process.argv.includes("--check");
 const PHONE = (process.env.CV_PHONE || "").trim();
-const OUT = __dirname;
-const PRIVATE = path.join(__dirname, "private");
+const OUT = path.join(HERE, "..", "public", "cv");
+const PRIVATE = path.join(HERE, "private");
 // Eight or more digits in a row, allowing spaces, dots, dashes and brackets between them.
 const PHONE_LIKE = /(?:\d[\s.()-]?){8,}/;
 
@@ -30,9 +32,11 @@ const fits = (pdf) => pageCount(pdf) >= 1 && pageCount(pdf) <= MAX_PAGES;
 
 async function render(browser, lang, phone) {
   const page = await browser.newPage();
-  await page.goto(pathToFileURL(path.join(__dirname, `${lang}.html`)).href, { waitUntil: "networkidle" });
+  await page.goto(pathToFileURL(path.join(HERE, `${lang}.html`)).href, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
-  const font = await page.evaluate(() => [...document.fonts].some((f) => f.family.replace(/"/g, "") === "CMU Serif" && f.status === "loaded"));
+  const font = await page.evaluate(() =>
+    [...document.fonts].some((f) => f.family.replace(/"/g, "") === "CMU Serif" && f.status === "loaded"),
+  );
   if (phone) {
     await page.evaluate((p) => {
       const li = document.querySelector("[data-phone]");
@@ -57,7 +61,11 @@ async function render(browser, lang, phone) {
     check(fits(cv.pdf), `fits on ${MAX_PAGES} A4 pages`, `${pageCount(cv.pdf)} pages`);
     const bad = cv.links.filter((h) => !/^(https:\/\/|mailto:)/.test(h));
     check(bad.length === 0, `${cv.links.length} links are https or mailto`, bad.join(", "));
-    check(!PHONE_LIKE.test(cv.text), "the public version shows no phone number", (cv.text.match(PHONE_LIKE) || [""])[0]);
+    check(
+      !PHONE_LIKE.test(cv.text),
+      "the public version shows no phone number",
+      (cv.text.match(PHONE_LIKE) || [""])[0],
+    );
     if (!CHECK_ONLY) {
       const file = path.join(OUT, `braian-wolkowyski-cv-${lang}.pdf`);
       fs.writeFileSync(file, cv.pdf);
@@ -76,4 +84,7 @@ async function render(browser, lang, phone) {
   await browser.close();
   console.log(failures ? `\n${failures} failures` : "\nAll checks passed");
   process.exit(failures ? 1 : 0);
-})().catch((e) => { console.error(e); process.exit(1); });
+})().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

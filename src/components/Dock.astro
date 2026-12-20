@@ -1,0 +1,44 @@
+---
+// The pill in the middle of the bar: About, Projects and Contact. Scrolling down, the script in
+// src/scripts/pill.js adds the language, the theme and the section being read.
+interface Props {
+  current?: "sobre-mi" | "proyectos" | "contacto";
+}
+const { current } = Astro.props;
+const at = (page: string) => (current === page ? "page" : undefined);
+---
+
+<nav class="dock" id="dock" aria-label="Principal" data-ta="aria-label">
+  <span class="nmain">
+    <a class="ni" href="/sobre-mi/" aria-current={at("sobre-mi")}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="8.2" r="3.6" />
+        <path d="M4.8 20c.9-3.9 3.7-6 7.2-6s6.3 2.1 7.2 6" />
+      </svg>
+      <span class="nt">
+        <b data-t>Sobre mí</b>
+      </span>
+    </a>
+    <a class="ni" href="/proyectos/" aria-current={at("proyectos")}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 6.5h12M6 17.5h12M5.5 7v10M18.5 7v10" />
+        <circle cx="5.5" cy="6.5" r="2.2" />
+        <circle cx="18.5" cy="6.5" r="2.2" />
+        <circle cx="5.5" cy="17.5" r="2.2" />
+        <circle cx="18.5" cy="17.5" r="2.2" />
+      </svg>
+      <span class="nt">
+        <b data-t>Proyectos</b>
+      </span>
+    </a>
+    <a class="ni" href="/contacto/" aria-current={at("contacto")}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+        <path d="M4 7l8 6.2L20 7" />
+      </svg>
+      <span class="nt">
+        <b data-t>Contacto</b>
+      </span>
+    </a>
+  </span>
+</nav>

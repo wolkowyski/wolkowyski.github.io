@@ -10,8 +10,12 @@ on:
 permissions:
   contents: read
 
+env:
+  ASTRO_TELEMETRY_DISABLED: "1"
+
 jobs:
-  page:
+  # Types, lint and format: astro check, ESLint, Stylelint and Prettier.
+  check:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -23,8 +27,53 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
+      - run: npm run check
+      - run: npm run lint
+
+  # Builds the site and opens every page in Chromium: texts in both languages, links, views, phone, dark mode and axe.
+  site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - run: npm run build
       - run: npm test
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: site
+          path: dist/
+
+  # Lighthouse on the built pages: accessibility, best practices and SEO must stay high; performance is reported.
+  lighthouse:
+    needs: site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: site
+          path: dist/
+      # Chrome on Linux takes its language from LANGUAGE and ignores --lang (lighthouserc.json): both say
+      # es-AR, so the Spanish pages are measured in Spanish instead of moving to their /en/ copy.
+      - uses: treosh/lighthouse-ci-action@13.9.0
+        env:
+          LANGUAGE: es_AR
+          LANG: es_AR.UTF-8
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
 
   cv:
     # Windows, like the machine the CV is designed on: Linux Chromium sets CMU Serif a little wider and the
@@ -47,35 +96,28 @@ jobs:
         if: always()
         with:
           name: cv-pdf
-          path: cv/*.pdf
+          path: public/cv/*.pdf
 
+  # Every external link of the built site: repositories, releases and certificate pages. Checked by hand instead:
+  # LinkedIn answers 999 to any client that is not a logged-in browser, the Informatorio campus does not answer
+  # GitHub's runners (it does from Argentina), and the UTN FRRe site sends an incomplete certificate chain.
+  # Links inside the site are resolved against the build.
   links:
+    needs: site
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      # Every link of every page: the repositories, releases and certificate pages in
-      # the HTML and in the scripts that render them, and the ones in the README. Checked by hand instead:
-      # LinkedIn answers 999 to any client that is not a logged-in browser, and the
-      # Informatorio campus does not answer GitHub's runners (it does from Argentina).
-      # The UTN FRRe site sends an incomplete certificate chain: browsers complete it, lychee does not.
-      # Links to the pages of this site (sobre-mi/, proyectos/, contacto/, flyrank/, facultad/, laboratorio/) are checked against
-      # this checkout: a pull request that adds a page runs before it is published.
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: site
+          path: dist/
       - uses: lycheeverse/lychee-action@v2.9.0
         with:
           args: >-
-            --no-progress --max-retries 3 --timeout 30
-            --exclude "linkedin\.com" --exclude "campus-informatorio\.chaco\.gob\.ar" --exclude "frre\.utn\.edu\.ar" --exclude "^mailto:" --exclude "localhost"
-            --remap "^https://wolkowyski\.github\.io/sobre-mi/$ file://${{ github.workspace }}/sobre-mi/index.html"
-            --remap "^https://wolkowyski\.github\.io/proyectos/$ file://${{ github.workspace }}/proyectos/index.html"
-            --remap "^https://wolkowyski\.github\.io/contacto/$ file://${{ github.workspace }}/contacto/index.html"
-            --remap "^https://wolkowyski\.github\.io/flyrank/$ file://${{ github.workspace }}/flyrank/index.html"
-            --remap "^https://wolkowyski\.github\.io/facultad/$ file://${{ github.workspace }}/facultad/index.html"
-            --remap "^https://wolkowyski\.github\.io/laboratorio/$ file://${{ github.workspace }}/laboratorio/index.html"
-            index.html sobre-mi/index.html proyectos/index.html contacto/index.html
-            flyrank/index.html facultad/index.html laboratorio/index.html
-            site.js home.js pages.js flyrank/flyrank.js facultad/facultad.js laboratorio/laboratorio.js
-            README.md cv/en.html cv/es.html
+            --no-progress --max-retries 3 --timeout 30 --root-dir ${{ github.workspace }}/dist
+            --exclude "linkedin\.com" --exclude "campus-informatorio\.chaco\.gob\.ar" --exclude "frre\.utn\.edu\.ar" --exclude "wolkowyski\.github\.io"
+            "dist/**/*.html" "src/scripts/*.js" "src/data/*.json" README.md cv/en.html cv/es.html
           fail: true

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "be",
+    "name": "Backend y datos",
+    "shortName": "Backend",
+    "number": 0,
+    "heroSlot": 1,
+    "color": "#2f4fa8",
+    "glowColor": "#6b8fff",
+    "description": "APIs, bases de datos y concurrencia, probadas contra bases reales."
+  },
+  {
+    "id": "sy",
+    "name": "Sistemas y hardware",
+    "shortName": "Sistemas",
+    "number": 1,
+    "heroSlot": 0,
+    "color": "#8c3a2e",
+    "glowColor": "#db6659",
+    "description": "Herramientas que hablan con el hardware: memoria NUMA y Bluetooth."
+  },
+  {
+    "id": "fe",
+    "name": "Frontend",
+    "shortName": "Frontend",
+    "number": 3,
+    "heroSlot": 3,
+    "color": "#6b3a8a",
+    "glowColor": "#c285eb",
+    "description": "Interfaces con IA, medidas con pruebas y con Lighthouse."
+  },
+  {
+    "id": "un",
+    "name": "Facultad",
+    "shortName": "Facultad",
+    "number": 2,
+    "heroSlot": 2,
+    "color": "#5d6b22",
+    "glowColor": "#a3c75c",
+    "description": "Trabajos que salieron de materias, casi todos en equipo."
+  }
+]

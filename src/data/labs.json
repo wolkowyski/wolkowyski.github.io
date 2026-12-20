@@ -1,0 +1,58 @@
+[
+  {
+    "id": "12",
+    "name": "Lab 1-2",
+    "bounds": {
+      "x": 641,
+      "y": 394,
+      "width": 584,
+      "height": 423
+    },
+    "rows": ["XX XXX XXX XX", "XX XXX XXX XX", "XX XXX XXX XX", "   XXXmXXX   "]
+  },
+  {
+    "id": "3",
+    "name": "Lab 3",
+    "bounds": {
+      "x": 941,
+      "y": 0,
+      "width": 284,
+      "height": 299
+    },
+    "rows": ["XX", "XX", " ", "XX", "XX", "XX"]
+  },
+  {
+    "id": "4",
+    "name": "Lab 4",
+    "bounds": {
+      "x": 1230,
+      "y": 0,
+      "width": 276,
+      "height": 388
+    },
+    "rows": ["XX XXX", "XX XXX", "XX XXX", "XX XXX", "   X  "]
+  },
+  {
+    "id": "56",
+    "name": "Lab 5-6",
+    "bounds": {
+      "x": 0,
+      "y": 192,
+      "width": 417,
+      "height": 461
+    },
+    "numberedInOrder": true,
+    "rows": ["XXXX XXX", "XXXXX XX", "=", "XXXX XXX", "XXXX XXX"]
+  },
+  {
+    "id": "vc",
+    "name": "Aula VC",
+    "bounds": {
+      "x": 1230,
+      "y": 394,
+      "width": 276,
+      "height": 423
+    },
+    "rows": ["X    ", "XX XX", "XX XX", "XX XX", "XX   "]
+  }
+]

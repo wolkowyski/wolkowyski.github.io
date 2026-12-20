@@ -1,0 +1,505 @@
+{
+  "areas": [
+    {
+      "id": "mat",
+      "name": "Matemática",
+      "hours": 432,
+      "color": "#2f4fa8"
+    },
+    {
+      "id": "fis",
+      "name": "Física",
+      "hours": 240,
+      "color": "#3f8a9a"
+    },
+    {
+      "id": "soc",
+      "name": "Ciencias Sociales",
+      "hours": 168,
+      "color": "#9a7b2c"
+    },
+    {
+      "id": "idi",
+      "name": "Idiomas",
+      "hours": 96,
+      "color": "#b0603a"
+    },
+    {
+      "id": "dev",
+      "name": "Desarrollo de Software",
+      "hours": 648,
+      "color": "#6b3a8a"
+    },
+    {
+      "id": "ccd",
+      "name": "Computación y Comunicación de Datos",
+      "hours": 384,
+      "color": "#8c3a2e"
+    },
+    {
+      "id": "gin",
+      "name": "Gestión Ingenieril",
+      "hours": 240,
+      "color": "#5d6b22"
+    },
+    {
+      "id": "sin",
+      "name": "Sistemas Inteligentes",
+      "hours": 456,
+      "color": "#b04a78"
+    },
+    {
+      "id": "sis",
+      "name": "Sistemas de Información",
+      "hours": 648,
+      "color": "#1f6b4c"
+    }
+  ],
+  "subjects": [
+    {
+      "number": 1,
+      "name": "Análisis Matemático I",
+      "year": 1,
+      "area": "mat",
+      "requires": {
+        "taken": [],
+        "passed": []
+      }
+    },
+    {
+      "number": 2,
+      "name": "Álgebra y Geometría Analítica",
+      "year": 1,
+      "area": "mat",
+      "requires": {
+        "taken": [],
+        "passed": []
+      }
+    },
+    {
+      "number": 3,
+      "name": "Física I",
+      "year": 1,
+      "area": "fis",
+      "requires": {
+        "taken": [],
+        "passed": []
+      }
+    },
+    {
+      "number": 4,
+      "name": "Inglés I",
+      "year": 1,
+      "area": "idi",
+      "requires": {
+        "taken": [],
+        "passed": []
+      }
+    },
+    {
+      "number": 5,
+      "name": "Lógica y Estructuras Discretas",
+      "year": 1,
+      "area": "dev",
+      "requires": {
+        "taken": [],
+        "passed": []
+      }
+    },
+    {
+      "number": 6,
+      "name": "Algoritmos y Estructuras de Datos",
+      "year": 1,
+      "area": "dev",
+      "requires": {
+        "taken": [],
+        "passed": []
+      },
+      "projects": [
+        {
+          "title": "Archivo de la materia y un visualizador de listas",
+          "year": 2023,
+          "url": "https://github.com/wolkowyski/algoritmos-y-estructuras-de-datos"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Arquitectura de Computadoras",
+      "year": 1,
+      "area": "ccd",
+      "requires": {
+        "taken": [],
+        "passed": []
+      }
+    },
+    {
+      "number": 8,
+      "name": "Sistemas y Procesos de Negocio",
+      "year": 1,
+      "area": "sis",
+      "requires": {
+        "taken": [],
+        "passed": []
+      }
+    },
+    {
+      "number": 9,
+      "name": "Análisis Matemático II",
+      "year": 2,
+      "area": "mat",
+      "requires": {
+        "taken": [1, 2],
+        "passed": []
+      }
+    },
+    {
+      "number": 10,
+      "name": "Física II",
+      "year": 2,
+      "area": "fis",
+      "requires": {
+        "taken": [1, 3],
+        "passed": []
+      }
+    },
+    {
+      "number": 11,
+      "name": "Ingeniería y Sociedad",
+      "year": 2,
+      "area": "soc",
+      "requires": {
+        "taken": [],
+        "passed": []
+      }
+    },
+    {
+      "number": 12,
+      "name": "Inglés II",
+      "year": 2,
+      "area": "idi",
+      "requires": {
+        "taken": [4],
+        "passed": []
+      }
+    },
+    {
+      "number": 13,
+      "name": "Sintaxis y Semántica de los Lenguajes",
+      "year": 2,
+      "area": "dev",
+      "requires": {
+        "taken": [5, 6],
+        "passed": []
+      },
+      "projects": [
+        {
+          "title": "Intérprete JSON con PLY que traduce a HTML",
+          "year": 2024,
+          "url": "https://github.com/wolkowyski/TPI-SSL-2024"
+        },
+        {
+          "title": "Lexer, parser LALR y traductor a HTML para JSON",
+          "year": 2025,
+          "url": "https://github.com/wolkowyski/TPI-SSL-2025"
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "name": "Paradigmas de Programación",
+      "year": 2,
+      "area": "dev",
+      "requires": {
+        "taken": [5, 6],
+        "passed": []
+      },
+      "projects": [
+        {
+          "title": "La Conquista, juego de trivia en Pharo",
+          "year": 2024,
+          "url": "https://github.com/wolkowyski/la-conquista-pharo"
+        },
+        {
+          "title": "Ejercicios de programación funcional y lógica en Haskell y Prolog",
+          "year": 2024,
+          "url": "https://github.com/wolkowyski/paradigmas-haskell-prolog"
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "name": "Sistemas Operativos",
+      "year": 2,
+      "area": "ccd",
+      "requires": {
+        "taken": [7],
+        "passed": []
+      },
+      "projects": [
+        {
+          "title": "KernelFlow, simulador de memoria y planificación de CPU",
+          "year": 2026,
+          "url": "https://github.com/wolkowyski/KernelFlow-SO-Grupo15"
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "name": "Análisis de Sistemas de Información",
+      "year": 2,
+      "area": "sis",
+      "integrator": true,
+      "requires": {
+        "taken": [6, 8],
+        "passed": []
+      },
+      "projects": [
+        {
+          "title": "EcoSys Vitales, requisitos de una residencia geriátrica",
+          "year": 2024,
+          "url": "https://github.com/wolkowyski/ecosys-vitales"
+        },
+        {
+          "title": "SquatGym, requisitos de un gimnasio",
+          "year": 2025,
+          "url": "https://github.com/wolkowyski/squatgym-manager"
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "name": "Probabilidad y Estadística",
+      "year": 3,
+      "area": "mat",
+      "requires": {
+        "taken": [1, 2],
+        "passed": []
+      }
+    },
+    {
+      "number": 18,
+      "name": "Economía",
+      "year": 3,
+      "area": "soc",
+      "requires": {
+        "taken": [],
+        "passed": [1, 2]
+      }
+    },
+    {
+      "number": 19,
+      "name": "Bases de Datos",
+      "year": 3,
+      "area": "dev",
+      "requires": {
+        "taken": [13, 16],
+        "passed": [5, 6]
+      },
+      "projects": [
+        {
+          "title": "Ejercicios de SQL y álgebra relacional, en SQLite y PostgreSQL",
+          "year": 2026,
+          "url": "https://github.com/wolkowyski/bases-de-datos-sql"
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "name": "Desarrollo de Software",
+      "year": 3,
+      "area": "dev",
+      "requires": {
+        "taken": [14, 16],
+        "passed": [5, 6]
+      },
+      "projects": [
+        {
+          "title": "Demo de idempotencia y concurrencia, y el TPI de la materia",
+          "year": 2026,
+          "url": "https://github.com/wolkowyski/demo-idempotencia-concurrencia"
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "name": "Comunicación de Datos",
+      "year": 3,
+      "area": "ccd",
+      "requires": {
+        "taken": [],
+        "passed": [3, 7]
+      }
+    },
+    {
+      "number": 22,
+      "name": "Análisis Numérico",
+      "year": 3,
+      "area": "sin",
+      "requires": {
+        "taken": [9],
+        "passed": [1, 2]
+      }
+    },
+    {
+      "number": 23,
+      "name": "Diseño de Sistemas de Información",
+      "year": 3,
+      "area": "sis",
+      "integrator": true,
+      "requires": {
+        "taken": [14, 16],
+        "passed": [4, 6, 8]
+      },
+      "projects": [
+        {
+          "title": "Diseño de SquatGym: casos de uso, arquitectura y patrón State",
+          "year": 2026,
+          "url": "https://github.com/wolkowyski/squatgym-manager/tree/main/docs/diseno-2026"
+        },
+        {
+          "title": "Diagramas de las prácticas",
+          "year": 2026,
+          "url": "https://github.com/wolkowyski/diseno-de-sistemas-2026"
+        },
+        {
+          "title": "Prototipo navegable de SquatGym",
+          "year": 2026,
+          "url": "https://github.com/wolkowyski/SquatGym"
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "name": "Legislación",
+      "year": 4,
+      "area": "soc",
+      "requires": {
+        "taken": [11],
+        "passed": []
+      }
+    },
+    {
+      "number": 25,
+      "name": "Ingeniería y Calidad de Software",
+      "year": 4,
+      "area": "dev",
+      "requires": {
+        "taken": [19, 20, 23],
+        "passed": [13, 14]
+      }
+    },
+    {
+      "number": 26,
+      "name": "Redes de Datos",
+      "year": 4,
+      "area": "ccd",
+      "requires": {
+        "taken": [15, 21],
+        "passed": []
+      }
+    },
+    {
+      "number": 27,
+      "name": "Investigación Operativa",
+      "year": 4,
+      "area": "sin",
+      "requires": {
+        "taken": [17, 22],
+        "passed": []
+      }
+    },
+    {
+      "number": 28,
+      "name": "Simulación",
+      "year": 4,
+      "area": "sin",
+      "requires": {
+        "taken": [17],
+        "passed": [9]
+      }
+    },
+    {
+      "number": 29,
+      "name": "Tecnologías para la automatización",
+      "year": 4,
+      "area": "sin",
+      "requires": {
+        "taken": [10, 22],
+        "passed": [9]
+      }
+    },
+    {
+      "number": 30,
+      "name": "Administración de Sistemas de Información",
+      "year": 4,
+      "area": "sis",
+      "integrator": true,
+      "requires": {
+        "taken": [18, 23],
+        "passed": [16]
+      }
+    },
+    {
+      "number": 31,
+      "name": "Inteligencia Artificial",
+      "year": 5,
+      "area": "sin",
+      "requires": {
+        "taken": [28],
+        "passed": [17, 22]
+      }
+    },
+    {
+      "number": 32,
+      "name": "Ciencia de Datos",
+      "year": 5,
+      "area": "sin",
+      "requires": {
+        "taken": [28],
+        "passed": [17, 19]
+      }
+    },
+    {
+      "number": 33,
+      "name": "Sistemas de Gestión",
+      "year": 5,
+      "area": "gin",
+      "requires": {
+        "taken": [18, 27],
+        "passed": [23]
+      }
+    },
+    {
+      "number": 34,
+      "name": "Gestión Gerencial",
+      "year": 5,
+      "area": "gin",
+      "requires": {
+        "taken": [24, 30],
+        "passed": [18]
+      }
+    },
+    {
+      "number": 35,
+      "name": "Seguridad en los Sistemas de Información",
+      "year": 5,
+      "area": "gin",
+      "requires": {
+        "taken": [26, 30],
+        "passed": [20, 21]
+      }
+    },
+    {
+      "number": 36,
+      "name": "Proyecto Final",
+      "year": 5,
+      "area": "sis",
+      "integrator": true,
+      "requires": {
+        "taken": [25, 26, 30],
+        "passed": [12, 20, 23]
+      }
+    }
+  ]
+}

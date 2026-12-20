@@ -1,0 +1,31 @@
+---
+// The top bar of every page: monogram, CV and language (theme.js adds the theme button). The pill in its
+// middle is Dock.astro.
+import Monogram from "./Monogram.astro";
+interface Props {
+  home?: boolean;
+  /** The university, lab and internship pages: the area link of the home page grows into this bar (transitions.js). */
+  area?: boolean;
+}
+const { home = false, area = false } = Astro.props;
+---
+
+<div class:list={["hnav", { pgtop: !home }]} data-area-head={area || undefined}>
+  <Monogram href={home ? undefined : "/"} />
+  <nav aria-label="Páginas y CV" data-ta="aria-label" id={home ? "nv" : undefined}>
+    <div class="nvp" id={home ? "nvp" : undefined}>
+      <span class="nside">
+        <a class="ns" href="/cv/braian-wolkowyski-cv-es.pdf" data-href-en="/cv/braian-wolkowyski-cv-en.pdf">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 3.5h7l4.5 4.5v12.5H7z" />
+            <path d="M14 3.5V8h4.5M9.8 12.5h5.6M9.8 16h5.6" />
+          </svg>
+          <span data-t>CV</span>
+        </a>
+      </span>
+    </div>
+    <button type="button" class="langb" data-lang-switch="">
+      EN
+    </button>
+  </nav>
+</div>

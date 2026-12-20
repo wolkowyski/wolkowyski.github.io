@@ -1,0 +1,112 @@
+---
+// The one layout of every page: the head (metadata, theme, fonts, styles, alternate languages)
+// and the skip link. Pages are written in Spanish; src/middleware.ts builds their English copy.
+import "../styles/fonts.css";
+import "../styles/styles.css";
+import latinSans from "../../node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url";
+// The mono font is in the first screen of most pages: loaded late, its swap moved Facultad's map (layout shift).
+import latinMono from "../../node_modules/@fontsource/fragment-mono/files/fragment-mono-latin-400-normal.woff2?url";
+import type { Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+  /** The page's path without language or base, such as "flyrank/" ("" for the home page). */
+  page: string;
+  title: string;
+  description: string;
+  ogTitle: string;
+  ogDescription: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  /** Pages whose top is always dark keep a dark browser bar in both themes. */
+  darkTop?: boolean;
+  noindex?: boolean;
+  /** Built in Spanish with each English text beside it, for the one page that serves both (404). */
+  dual?: boolean;
+}
+const {
+  lang,
+  page,
+  title,
+  description,
+  ogTitle,
+  ogDescription,
+  ogImage = "og.png",
+  ogImageAlt = "Braian Wolkowyski, backend developer.",
+  darkTop = false,
+  noindex = false,
+  dual = false,
+} = Astro.props;
+const base = import.meta.env.BASE_URL;
+const site = Astro.site!;
+const abs = (path: string) => new URL(base + path, site).href;
+const es = abs(page),
+  en = abs("en/" + page);
+---
+
+<!doctype html>
+<html lang={lang} data-dual={dual || undefined}>
+  <head>
+    <meta charset="utf-8" />
+    {lang === "es" && !dual && <script is:inline define:vars={{ to: base + "en/" + page }}>
+      // The English copy for a reader who chose English, or who has not chosen and whose browser prefers
+      // another language. Crawlers stay on the page they asked for.
+      try {
+        const s = localStorage.getItem("lang"),
+          l = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+        if (
+          (s === "en" || (!s && !/^es\b/i.test(l))) &&
+          !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)
+        )
+          location.replace(to + location.hash);
+      } catch (e) {}
+    </script>}
+    <script is:inline>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      } catch (e) {}
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-t>{title}</title>
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <meta name="description" data-ta="content" content={description} />
+        <meta property="og:title" content={ogTitle} />
+        <meta property="og:description" content={ogDescription} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={lang === "es" ? es : en} />
+        <meta property="og:image" content={abs(ogImage)} />
+        <meta property="og:image:width" content="1280" />
+        <meta property="og:image:height" content="640" />
+        <meta property="og:image:alt" content={ogImageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="canonical" href={lang === "es" ? es : en} />
+        <link rel="alternate" hreflang="es" href={es} />
+        <link rel="alternate" hreflang="en" href={en} />
+        <link rel="alternate" hreflang="x-default" href={es} />
+      </>
+    )}
+    {darkTop ? (
+      <meta name="theme-color" content="#0e1311" data-fixed />
+    ) : (
+      <>
+        <meta name="theme-color" content="#ecebe4" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#121715" media="(prefers-color-scheme: dark)" />
+      </>
+    )}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={latinSans} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={latinMono} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main" data-t>
+      Saltar al contenido
+    </a>
+    <slot />
+  </body>
+</html>

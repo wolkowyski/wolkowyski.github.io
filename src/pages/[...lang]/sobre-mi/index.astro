@@ -1,0 +1,367 @@
+---
+import Base from "../../../layouts/Base.astro";
+import TopBar from "../../../components/TopBar.astro";
+import Dock from "../../../components/Dock.astro";
+import SiteFooter from "../../../components/SiteFooter.astro";
+import "../../../styles/pages.css";
+import PageData from "../../../components/PageData.astro";
+import { certificatesData } from "../../../lib/page-data";
+import { getLangPaths } from "../../../i18n";
+import transitions from "../../../scripts/transitions.js?raw";
+
+export const getStaticPaths = getLangPaths;
+const { lang } = Astro.props;
+---
+
+<Base
+  lang={lang}
+  page="sobre-mi/"
+  title={"Sobre mí, Braian Wolkowyski"}
+  description={
+    "Quién soy, mi recorrido en Ingeniería en Sistemas en la UTN FRRe, la Huawei ICT Competition y mis certificados."
+  }
+  ogTitle={"About me, Braian Wolkowyski"}
+  ogDescription={
+    "Who I am, my path through Systems Engineering at UTN FRRe, the Huawei ICT Competition and my certificates."
+  }
+>
+  <div class="pg">
+    <TopBar />
+    <Dock current="sobre-mi" />
+    <main id="main" class="ab">
+      <span id="top"></span>
+      <header class="abhead">
+        <figure class="abph">
+          <svg viewBox="0 0 120 120" role="img" aria-label="Monograma BW" data-ta="aria-label">
+            <circle class="r0" cx="60" cy="60" r="56" />
+            <circle class="r1" cx="60" cy="60" r="44" />
+            <text x="60" y="73" text-anchor="middle">
+              BW
+            </text>
+            <circle class="d" cx="60" cy="4" r="4" style="--c:#6b8fff" />
+            <circle class="d" cx="116" cy="60" r="4" style="--c:#db6659" />
+            <circle class="d" cx="60" cy="116" r="4" style="--c:#a3c75c" />
+            <circle class="d" cx="4" cy="60" r="4" style="--c:#c285eb" />
+          </svg>
+        </figure>
+        <div class="abid">
+          <h1 data-t>Hola, soy Braian</h1>
+          <p class="ablede" data-t>
+            Estudio Ingeniería en Sistemas de Información en la UTN Facultad Regional Resistencia, en Chaco. Curso 4.º
+            año y en paralelo hago proyectos propios: herramientas de sistemas, backend e interfaces.
+          </p>
+          <p data-t>
+            Este sitio es mi registro: lo que voy construyendo y aprendiendo, con su código y sus pruebas, para ver cómo
+            avanzo de un año al otro.
+          </p>
+          <dl class="abfacts">
+            <div>
+              <dt data-t>Carrera</dt>
+              <dd data-t>Ingeniería en Sistemas, plan 2023</dd>
+            </div>
+            <div>
+              <dt data-t>Año</dt>
+              <dd data-t>4.º de 5</dd>
+            </div>
+            <div>
+              <dt data-t>Desde</dt>
+              <dd data-t>Resistencia, Chaco</dd>
+            </div>
+            <div>
+              <dt data-t>Beca</dt>
+              <dd data-t>Manuel Belgrano, en el laboratorio</dd>
+            </div>
+          </dl>
+          <p class="ablinks">
+            <a href="https://github.com/wolkowyski" data-t>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/wolkowyski/" data-t>
+              LinkedIn
+            </a>
+            <a href="/cv/braian-wolkowyski-cv-es.pdf" data-href-en="/cv/braian-wolkowyski-cv-en.pdf" data-t>
+              CV en PDF
+            </a>
+            <a href="/facultad/" data-t>
+              La carrera, materia por materia
+            </a>
+          </p>
+        </div>
+      </header>
+      <section class="abtl" id="recorrido" aria-labelledby="ab-tl">
+        <div class="abh">
+          <h2 id="ab-tl" data-t>
+            Recorrido
+          </h2>
+          <p data-t>De 2023 a hoy, año por año: la facultad, la pasantía, la beca, los proyectos y los certificados.</p>
+          <ul class="tlkey" aria-label="Referencias" data-ta="aria-label">
+            <li class="k-fac" data-t>
+              Facultad
+            </li>
+            <li class="k-fly" data-t>
+              Pasantía
+            </li>
+            <li class="k-lab" data-t>
+              Laboratorio
+            </li>
+            <li class="k-pro" data-t>
+              Proyectos
+            </li>
+            <li class="k-par" data-t>
+              Participaciones
+            </li>
+            <li class="k-cer" data-t>
+              Certificados
+            </li>
+          </ul>
+        </div>
+        <ol class="tl">
+          <li class="tly">
+            <div class="tlh">
+              <b>2023</b>
+              <span data-t>1.º año</span>
+            </div>
+            <ol class="tlev">
+              <li class="tle k-fac">
+                <span class="tlw" data-t>
+                  al empezar
+                </span>
+                <p data-th>Entré a Ingeniería en Sistemas de Información en la UTN Facultad Regional Resistencia.</p>
+              </li>
+              <li class="tle k-pro">
+                <span class="tlw" data-t>
+                  en el año
+                </span>
+                <p data-th>
+                  Para estudiar, hice <a href="/proyectos/#p-listas">Listas enlazadas, paso a paso</a> y empecé el{" "}
+                  <a href="/proyectos/#p-aed">Archivo de Algoritmos</a>.
+                </p>
+              </li>
+              <li class="tle k-cer">
+                <span class="tlw" data-t>
+                  en el año
+                </span>
+                <p data-th>
+                  <b>Yo puedo programar</b>, de Junior Achievement con Microsoft, 16 h.
+                </p>
+              </li>
+            </ol>
+          </li>
+          <li class="tly">
+            <div class="tlh">
+              <b>2024</b>
+              <span data-t>2.º año</span>
+            </div>
+            <ol class="tlev">
+              <li class="tle k-pro">
+                <span class="tlw" data-t>
+                  en el año
+                </span>
+                <p data-th>
+                  <a href="/proyectos/#p-conquista">La Conquista</a>, un juego de preguntas en Pharo, en equipo de 4.
+                </p>
+              </li>
+            </ol>
+          </li>
+          <li class="tly">
+            <div class="tlh">
+              <b>2025</b>
+              <span data-t>3.º año</span>
+            </div>
+            <ol class="tlev">
+              <li class="tle k-pro">
+                <span class="tlw" data-t>
+                  en el año
+                </span>
+                <p data-th>
+                  <a href="/proyectos/#p-ssl">Lexer y parser de JSON</a>, en equipo de 4.
+                </p>
+              </li>
+              <li class="tle k-cer">
+                <span class="tlw" data-t>
+                  en el año
+                </span>
+                <p data-th>
+                  <b>Desarrollo Web</b> en el Informatorio de Chaco: Python, Django y SQL, 200 h.
+                </p>
+              </li>
+            </ol>
+          </li>
+          <li class="tly now">
+            <div class="tlh">
+              <b>2026</b>
+              <span data-t>4.º año, ahora</span>
+            </div>
+            <ol class="tlev">
+              <li class="tle k-fly">
+                <time datetime="2026-07" data-t>
+                  jul.
+                </time>
+                <p data-th>
+                  Empecé la pasantía de ingeniería con IA en <a href="/flyrank/">FlyRank AI</a>.
+                </p>
+              </li>
+              <li class="tle k-cer">
+                <time datetime="2026-07" data-t>
+                  jul.
+                </time>
+                <p data-th>
+                  <b>20 certificados</b> de Anthropic Academy, sobre la API de Claude, MCP y Claude Code.
+                </p>
+              </li>
+              <li class="tle k-lab">
+                <time datetime="2026-08" data-t>
+                  ago.
+                </time>
+                <p data-th>
+                  Becario del <a href="/laboratorio/">Laboratorio de Informática</a>, con la beca Manuel Belgrano.
+                </p>
+              </li>
+              <li class="tle k-fly">
+                <time datetime="2026-12" data-t>
+                  oct. a dic.
+                </time>
+                <p data-th>
+                  Completé los tres trayectos de FlyRank: AI Fluency, Backend AI Engineering y Front-end AI Engineering.
+                </p>
+              </li>
+              <li class="tle k-pro">
+                <span class="tlw" data-t>
+                  en el año
+                </span>
+                <p data-th>
+                  12 de los <a href="/proyectos/">16 proyectos</a> son de este año, entre ellos KernelFlow, SquatGym y
+                  Monitor NUMA.
+                </p>
+              </li>
+              <li class="tle k-par">
+                <time datetime="2026-12-06" data-t>
+                  dic.
+                </time>
+                <p data-th>
+                  Me inscribí en la <a href="#participaciones">Huawei ICT Competition</a> con el equipo larperOS.
+                </p>
+              </li>
+            </ol>
+          </li>
+          <li class="tly next">
+            <div class="tlh">
+              <b>2027</b>
+              <span data-t>lo que viene</span>
+            </div>
+            <ol class="tlev">
+              <li class="tle k-par">
+                <time datetime="2027" data-t>
+                  principios
+                </time>
+                <p data-th>Las competencias de la Huawei ICT Competition.</p>
+              </li>
+            </ol>
+          </li>
+        </ol>
+      </section>
+      <section class="abpa" id="participaciones" aria-labelledby="ab-pa">
+        <div class="abh">
+          <h2 id="ab-pa" data-t>
+            Participaciones
+          </h2>
+          <p data-t>Competencias y actividades fuera de la cursada.</p>
+        </div>
+        <article class="pacard">
+          <div class="pamain">
+            <p class="pastate">
+              <span class="live" aria-hidden="true"></span>
+              <span data-t>En curso</span>
+            </p>
+            <h3 data-t>Huawei ICT Competition 2026–2027</h3>
+            <p class="pasub" data-t>
+              Innovation Competition, con un proyecto de inteligencia artificial.
+            </p>
+            <dl class="pateam">
+              <div>
+                <dt data-t>Equipo</dt>
+                <dd>
+                  <b>larperOS</b>, <span data-t>UTN FRRe</span>
+                </dd>
+              </div>
+              <div>
+                <dt data-t>Integrantes</dt>
+                <dd>
+                  Juliana Agostina Bonguan, Gustavo Félix Fernandez Calvi <span data-t>y yo</span>
+                </dd>
+              </div>
+              <div>
+                <dt data-t>Tutor</dt>
+                <dd>Jorge Eduardo Villaverde</dd>
+              </div>
+            </dl>
+          </div>
+          <ol class="pasteps">
+            <li class="done">
+              <time datetime="2026-12-06" data-t>
+                6 dic. 2026
+              </time>
+              <span data-t>Inscripción confirmada</span>
+            </li>
+            <li>
+              <time datetime="2027" data-t>
+                Principios de 2027
+              </time>
+              <span data-t>Competencias</span>
+            </li>
+            <li>
+              <span class="tlw" data-t>
+                Después
+              </span>
+              <span data-t>El proyecto, acá</span>
+            </li>
+          </ol>
+        </article>
+      </section>
+      <section class="certbox" id="certificados" aria-labelledby="mc2-t">
+        <div class="chead">
+          <h2 id="mc2-t" data-t>
+            Certificados
+          </h2>
+          <p data-t>27 cursos y certificados, cada uno con su verificación, en una carpeta por quién los emite.</p>
+        </div>
+        <div class="folds" id="folds" role="group" aria-label="Carpetas de certificados" data-ta="aria-label"></div>
+        <div class="cpanel" id="cpanel">
+          <div>
+            <div class="cphead">
+              <b id="cpt"></b>
+              <span class="cnav">
+                <button type="button" id="cprev" aria-label="Ver los anteriores" data-ta="aria-label">
+                  ‹
+                </button>
+                <button type="button" id="cnext" aria-label="Ver los siguientes" data-ta="aria-label">
+                  ›
+                </button>
+                <button type="button" class="cpx" id="cpx" data-t>
+                  Cerrar carpeta
+                </button>
+              </span>
+            </div>
+            <div
+              class="cstrip"
+              id="clist"
+              tabindex="0"
+              role="region"
+              aria-label="Certificados de la carpeta abierta"
+              data-ta="aria-label"
+            ></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+  <PageData data={{ certificates: certificatesData(lang) }} />
+  <script is:inline set:html={transitions} />
+  <script>
+    import "../../../scripts/theme.js";
+    import "../../../scripts/pill.js";
+    import "../../../scripts/reveal.js";
+    import "../../../scripts/certificates.js";
+  </script>
+</Base>

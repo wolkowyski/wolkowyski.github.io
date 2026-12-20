@@ -1,0 +1,29 @@
+---
+// Footer of the internship, university and lab pages: the other two of them, and the way back.
+interface Props {
+  current: "facultad" | "laboratorio" | "flyrank";
+}
+const { current } = Astro.props;
+const PAGES = [
+  { id: "facultad", href: "/facultad/", name: "Facultad" },
+  { id: "laboratorio", href: "/laboratorio/", name: "Laboratorio" },
+  { id: "flyrank", href: "/flyrank/", name: "FlyRank" },
+];
+---
+
+<footer class="ffoot">
+  <nav class="fmore" aria-label="Seguí recorriendo" data-ta="aria-label">
+    <span data-t>Seguí recorriendo:</span>
+    {PAGES.filter((p) => p.id !== current).map((p) => (
+      <a href={p.href} data-t>
+        {p.name}
+      </a>
+    ))}
+  </nav>
+  <a href="/" data-t>
+    Volver al portfolio
+  </a>
+  <button type="button" class="langb" data-lang-switch="long">
+    English
+  </button>
+</footer>
