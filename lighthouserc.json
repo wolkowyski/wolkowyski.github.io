@@ -6,11 +6,13 @@
         "http://localhost/",
         "http://localhost/en/",
         "http://localhost/proyectos/",
+        "http://localhost/en/proyectos/",
         "http://localhost/flyrank/",
         "http://localhost/facultad/",
         "http://localhost/laboratorio/"
       ],
-      "numberOfRuns": 1
+      "numberOfRuns": 1,
+      "settings": { "chromeFlags": "--lang=es-AR" }
     },
     "assert": {
       "assertions": {
