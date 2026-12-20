@@ -21,12 +21,22 @@ function applyTheme(t, save) {
   });
   dispatchEvent(new Event("themechange"));
 }
+const toggleTheme = () => applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+let switchTheme = toggleTheme;
+// Only with `npm run dev`: ?tema=a, b or c tries a transition for the change (theme-transitions.dev.js).
+if (import.meta.env.DEV) {
+  const variant = new URLSearchParams(location.search).get("tema");
+  if (variant)
+    import("./theme-transitions.dev.js").then(
+      (m) => (switchTheme = (button) => m.withThemeTransition(variant, button, toggleTheme)),
+    );
+}
 document.querySelectorAll('[data-lang-switch]:not([data-lang-switch="long"])').forEach((l) => {
   const b = document.createElement("button");
   b.type = "button";
   b.className = "thb";
   b.innerHTML = ICON;
-  b.addEventListener("click", () => applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true));
+  b.addEventListener("click", () => switchTheme(b));
   l.after(b);
   buttons.push(b);
 });
