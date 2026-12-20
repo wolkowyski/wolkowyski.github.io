@@ -65,7 +65,12 @@ jobs:
         with:
           name: site
           path: dist/
+      # Chrome on Linux takes its language from LANGUAGE and ignores --lang (lighthouserc.json): both say
+      # es-AR, so the Spanish pages are measured in Spanish instead of moving to their /en/ copy.
       - uses: treosh/lighthouse-ci-action@13.9.0
+        env:
+          LANGUAGE: es_AR
+          LANG: es_AR.UTF-8
         with:
           configPath: ./lighthouserc.json
           uploadArtifacts: true
