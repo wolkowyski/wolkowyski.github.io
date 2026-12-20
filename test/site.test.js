@@ -255,6 +255,10 @@ console.log("Portfolio");
     updated,
   );
   const cv = await page.getAttribute(".hcta a[href*='/cv/']", "href");
+  check(
+    (await page.getAttribute(".hcta a[href*='/cv/']", "download")) === "Braian-Wolkowyski-CV-EN.pdf",
+    "the English CV downloads as Braian-Wolkowyski-CV-EN.pdf",
+  );
   // The GitHub profile links to this exact address, so the file must keep its name and folder.
   check(
     cv === "/cv/braian-wolkowyski-cv-en.pdf" && fileFor(cv),
@@ -457,7 +461,12 @@ console.log("Not found");
   await page.goto(urlOf("no-existe/", "en"));
   check((await page.textContent("h1")).trim() === "Node not found", "under /en/ the 404 page is in English");
   const menu = await sameMenu(page);
-  check(menu.ok && menu.bar[0].endsWith("-en.pdf"), "the 404 page has the same menu, with the English CV", menu.detail);
+  const cvDownload = await page.getAttribute(".hnav .ns", "download");
+  check(
+    menu.ok && menu.bar[0].endsWith("-en.pdf") && cvDownload === "Braian-Wolkowyski-CV-EN.pdf",
+    "the 404 page has the same menu, with the English CV",
+    menu.detail + " " + cvDownload,
+  );
   await context.close();
 }
 

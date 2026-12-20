@@ -101,6 +101,18 @@ export function finishPage(html: string, lang: Lang, base: string, page: string,
       if (value) el.setAttribute(name, resolvePath(value, lang, base));
     }
   }
+  // The CV downloads with a name that says whose it is and in which language; its address stays the one the
+  // GitHub profile links to. The 404 page swaps in the English one itself, as it does with the link.
+  const cvName = (href?: string) => {
+    const m = /braian-wolkowyski-cv-(es|en)\.pdf$/.exec(href || "");
+    return m && `Braian-Wolkowyski-CV-${m[1].toUpperCase()}.pdf`;
+  };
+  for (const el of root.querySelectorAll("a[href]")) {
+    const name = cvName(el.getAttribute("href"));
+    if (name) el.setAttribute("download", name);
+    const englishName = cvName(el.getAttribute("data-en-href"));
+    if (englishName) el.setAttribute("data-en-download", englishName);
+  }
   // Each language button offers the other language. Its accessible name starts with the visible
   // text, so voice control finds the button by what it shows.
   const other: Lang = lang === "es" ? "en" : "es";
