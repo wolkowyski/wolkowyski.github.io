@@ -2,20 +2,10 @@ import { $, escapeHtml, prefersReducedMotion, goTo } from "./core.js";
 import { t, tf, formatDate, lang } from "./i18n.js";
 import { drawTopography } from "./topo.js";
 import { pageData } from "./page-data.js";
+import { trackIcon } from "./track-icons.js";
 
 // FlyRank AI internship: the three tracks, their assignments and the three cases (src/data/flyrank.json).
 const { tracks: TRACKS, cases: CASES } = pageData.flyrank;
-const TRACK_ICONS = [
-  '<path d="M4 12h3l2-6 3 12 2-6h6"/>',
-  '<path d="M12 3l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/>',
-  '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M9 8.5l-2 2 2 2M15 8.5l2 2-2 2"/>',
-];
-const trackIcon = (i, extraClass) =>
-  '<svg class="tic' +
-  (extraClass ? " " + extraClass : "") +
-  '" viewBox="0 0 24 24" aria-hidden="true">' +
-  TRACK_ICONS[i] +
-  "</svg>";
 const tabs = $("#tabs"),
   trackView = $("#viz"),
   taskDetail = $("#fdet"),
@@ -24,27 +14,6 @@ let currentTrack = 2,
   selectedTask = null,
   timers = [],
   seen = false;
-$("#arch").innerHTML +=
-  TRACKS.map(
-    (track, i) =>
-      '<button type="button" class="arow" data-t="' +
-      i +
-      '" style="--d:' +
-      track.darkColor +
-      '"><b>' +
-      trackIcon(i) +
-      escapeHtml(track.name) +
-      '</b><span class="mstrip">' +
-      track.tasks.map((task, n) => '<i class="' + (task.final ? "cap" : "") + '" style="--n:' + n + '"></i>').join("") +
-      "</span><small>" +
-      tf("{n} entregas, certificado el {d}", { n: track.tasks.length, d: formatDate(track.certifiedOn, 1) }) +
-      "</small></button>",
-  ).join("") +
-  '<p class="next">' +
-  t(
-    "Después vienen Machine Learning, UX/UI y Marketing. Cada uno se suma acá como un trayecto más cuando empiece, y no toca los nodos del portfolio.",
-  ) +
-  "</p>";
 tabs.innerHTML = TRACKS.map(
   (track, i) =>
     '<button type="button" class="tab" role="tab" id="tab-' +
@@ -422,7 +391,7 @@ $("#cases").innerHTML = CASES.map((c, i) => {
 $("#arch").addEventListener("click", (e) => {
   const b = e.target.closest(".arow");
   if (!b) return;
-  currentTrack = +b.dataset.t;
+  currentTrack = +b.dataset.track;
   renderTrack(true);
   scrollToSection("f-tray");
 });

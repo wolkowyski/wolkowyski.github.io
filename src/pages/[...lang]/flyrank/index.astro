@@ -5,12 +5,25 @@ import TopBar from "../../../components/TopBar.astro";
 import Dock from "../../../components/Dock.astro";
 import PageData from "../../../components/PageData.astro";
 import { flyrankData } from "../../../lib/page-data";
-import { getLangPaths } from "../../../i18n";
+import { getLangPaths, t } from "../../../i18n";
 import transitions from "../../../scripts/transitions.js?raw";
+import { trackIcon } from "../../../scripts/track-icons.js";
+import { escapeHtml } from "../../../lib/html";
 
 export const getStaticPaths = getLangPaths;
 const { lang } = Astro.props;
 const pageData = { flyrank: await flyrankData(lang) };
+// The three tracks come in the page, so the first screen does not grow when flyrank.js starts.
+const certified = (track: { tasks: unknown[]; certifiedOn: string }) => {
+  const [y, m, d] = track.certifiedOn.split("-").map(Number);
+  const date = new Intl.DateTimeFormat(lang === "es" ? "es-AR" : "en-US", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(Date.UTC(y, m - 1, d));
+  return t("{n} entregas, certificado el {d}", lang).replace("{n}", String(track.tasks.length)).replace("{d}", date);
+};
 ---
 
 <Base
@@ -87,6 +100,21 @@ const pageData = { flyrank: await flyrankData(lang) };
           </div>
           <div class="arch" id="arch">
             <p data-t>Los tres trayectos, en el orden en que los hice. Tocá uno para abrirlo.</p>
+            {pageData.flyrank.tracks.map((track, i) => (
+              <button type="button" class="arow" data-track={i} style={`--d:${track.darkColor}`}>
+                <b set:html={trackIcon(i) + escapeHtml(track.name)} />
+                <span class="mstrip">
+                  {track.tasks.map((task, n) => (
+                    <i class={task.final ? "cap" : undefined} style={`--n:${n}`} />
+                  ))}
+                </span>
+                <small>{certified(track)}</small>
+              </button>
+            ))}
+            <p class="next" data-t>
+              Después vienen Machine Learning, UX/UI y Marketing. Cada uno se suma acá como un trayecto más cuando
+              empiece, y no toca los nodos del portfolio.
+            </p>
           </div>
         </div>
       </section>

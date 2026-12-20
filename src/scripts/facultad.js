@@ -5,14 +5,15 @@ import { pageData } from "./page-data.js";
 
 // Facultad: the 36 subjects of the 2023 plan, their prerequisites and areas, year by year (src/data/subjects.json).
 (function () {
-  const { areas: AREAS, subjects: SUBJECTS } = pageData.university,
-    YEARS = [2023, 2024, 2025, 2026, 2027];
+  const { areas: AREAS, subjects: SUBJECTS } = pageData.university;
+  // The year buttons and the map come in the page (facultad/index.astro); this only brings them to life.
   const planEl = $("#umap"),
     linesSvg = $("#ulines"),
     detailEl = $("#udet"),
     yearButtons = $("#uyears"),
     yearCaption = $("#ucap"),
-    playButton = $("#uplay");
+    playButton = $("#uplay"),
+    YEARS = [...yearButtons.children].map((b) => +b.dataset.y);
   const subjectByNumber = {};
   SUBJECTS.forEach((s) => (subjectByNumber[s.number] = s));
   const areaOfSubject = {};
@@ -24,44 +25,6 @@ import { pageData } from "./page-data.js";
   let selectedYear = 2026,
     selectedSubject = 0,
     timer = 0;
-  planEl.insertAdjacentHTML(
-    "beforeend",
-    [1, 2, 3, 4, 5]
-      .map(
-        (y) =>
-          '<div class="ucol"><h2>' +
-          tf("{n}.º año", { n: y }) +
-          "</h2><ol>" +
-          SUBJECTS.filter((s) => s.year === y)
-            .map(
-              (s) =>
-                '<li><button type="button" class="ucell' +
-                (s.integrator ? " ig" : "") +
-                (s.projects ? " gh" : "") +
-                '" data-n="' +
-                s.number +
-                '" style="--a:' +
-                areaOfSubject[s.number].color +
-                '">' +
-                escapeHtml(s.name) +
-                (s.projects ? '<span class="gh" aria-label="' + t(", con proyecto") + '">GH</span>' : "") +
-                "</button></li>",
-            )
-            .join("") +
-          "</ol></div>",
-      )
-      .join(""),
-  );
-  yearButtons.innerHTML = YEARS.map(
-    (y) =>
-      '<button type="button" data-y="' +
-      y +
-      '" aria-pressed="false">' +
-      (y - 2022) +
-      ".º<small>" +
-      y +
-      "</small></button>",
-  ).join("");
   const areaPanel = $("#uarea"),
     viewSwitch = $("#uview"),
     planSection = planEl.closest(".u3");

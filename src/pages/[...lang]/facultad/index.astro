@@ -5,11 +5,18 @@ import TopBar from "../../../components/TopBar.astro";
 import Dock from "../../../components/Dock.astro";
 import PageData from "../../../components/PageData.astro";
 import { subjectsData } from "../../../lib/page-data";
-import { getLangPaths } from "../../../i18n";
+import { getLangPaths, t } from "../../../i18n";
 import transitions from "../../../scripts/transitions.js?raw";
+import { escapeHtml } from "../../../lib/html";
 
 export const getStaticPaths = getLangPaths;
 const { lang } = Astro.props;
+// The years and the map come in the page, so it does not grow under the reader when facultad.js starts.
+// Buttons with an inline badge are built as strings: no space may get between the name and the badge.
+const university = subjectsData(lang);
+const areaColor = Object.fromEntries(university.areas.map((a) => [a.id, a.color]));
+const YEARS = [2023, 2024, 2025, 2026, 2027];
+const ghBadge = `<span class="gh" aria-label="${escapeHtml(t(", con proyecto", lang))}">GH</span>`;
 ---
 
 <Base
@@ -73,7 +80,11 @@ const { lang } = Astro.props;
         </div>
       </div>
       <div class="ubar">
-        <div class="seg" role="group" aria-label="Ver la carrera hasta" id="uyears" data-ta="aria-label"></div>
+        <div class="seg" role="group" aria-label="Ver la carrera hasta" id="uyears" data-ta="aria-label">
+          {YEARS.map((y) => (
+            <button type="button" data-y={y} aria-pressed="false" set:html={`${y - 2022}.º<small>${y}</small>`} />
+          ))}
+        </div>
         <div class="seg" role="group" aria-label="Vista" id="uview" data-ta="aria-label">
           <button type="button" data-uv="year" aria-pressed="true" data-t>
             Por año
@@ -88,11 +99,33 @@ const { lang } = Astro.props;
           </svg>
           <span data-t>Reproducir</span>
         </button>
-        <span class="ucap" id="ucap" aria-live="polite"></span>
+        <span class="ucap" id="ucap" aria-live="polite" data-t>
+          Acá estoy ahora: 4.º año.
+        </span>
       </div>
       <div class="ubody">
         <div class="umap" id="umap">
           <svg id="ulines" aria-hidden="true"></svg>
+          {YEARS.map((_, i) => (
+            <div class="ucol">
+              <h2>{t("{n}.º año", lang).replace("{n}", String(i + 1))}</h2>
+              <ol>
+                {university.subjects
+                  .filter((s) => s.year === i + 1)
+                  .map((s) => (
+                    <li>
+                      <button
+                        type="button"
+                        class:list={["ucell", { ig: s.integrator, gh: s.projects }]}
+                        data-n={s.number}
+                        style={`--a:${areaColor[s.area]}`}
+                        set:html={escapeHtml(s.name) + (s.projects ? ghBadge : "")}
+                      />
+                    </li>
+                  ))}
+              </ol>
+            </div>
+          ))}
         </div>
         <aside class="udet" id="udet" aria-live="polite"></aside>
       </div>
@@ -126,7 +159,7 @@ const { lang } = Astro.props;
     </main>
     <AreaFooter current="facultad" />
   </div>
-  <PageData data={{ university: subjectsData(lang) }} />
+  <PageData data={{ university }} />
   <script is:inline set:html={transitions} />
   <script>
     import "../../../scripts/theme.js";
