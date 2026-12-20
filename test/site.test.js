@@ -230,7 +230,12 @@ console.log("Portfolio");
     updated,
   );
   const cv = await page.getAttribute(".hcta a[href*='/cv/']", "href");
-  check(/cv-en\.pdf$/.test(cv) && fileFor(cv), "the CV button opens the English CV in English", cv);
+  // The GitHub profile links to this exact address, so the file must keep its name and folder.
+  check(
+    cv === "/cv/braian-wolkowyski-cv-en.pdf" && fileFor(cv),
+    "the CV button opens the English CV at /cv/braian-wolkowyski-cv-en.pdf",
+    cv,
+  );
   const ld = await page.$eval('script[type="application/ld+json"]', (s) => s.textContent);
   let person = null;
   try {

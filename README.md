@@ -88,7 +88,7 @@ The CV is two HTML pages, [`cv/en.html`](cv/en.html) and [`cv/es.html`](cv/es.ht
 npm run cv
 ```
 
-writes `cv/braian-wolkowyski-cv-en.pdf` and `cv/braian-wolkowyski-cv-es.pdf`, after checking that each one fits on one A4 page, uses the real font and shows no phone number. The published CV has no phone on purpose; `CV_PHONE="..." npm run cv` also writes a copy with the phone to `cv/private/`, which git ignores.
+writes `public/cv/braian-wolkowyski-cv-en.pdf` and `public/cv/braian-wolkowyski-cv-es.pdf`, served at `/cv/`, after checking that each one fits on two A4 pages, is set in its real font (Computer Modern, from the `computer-modern` package) and shows no phone number. The published CV has no phone on purpose; `CV_PHONE="..." npm run cv` also writes a copy with the phone to `cv/private/`, which git ignores.
 
 ## Tests
 

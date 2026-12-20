@@ -1,6 +1,6 @@
 name: CV PDF
 
-# Rebuilds cv/braian-wolkowyski-cv-es.pdf and -en.pdf whenever the CV changes on main,
+# Rebuilds public/cv/braian-wolkowyski-cv-es.pdf and -en.pdf whenever the CV changes on main,
 # so the PDFs never fall behind the HTML. It can also be run by hand from the Actions tab.
 on:
   push:
@@ -29,16 +29,16 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      # Fails, and saves nothing, if a CV no longer fits on one page, misses its font or shows a phone number.
+      # Fails, and saves nothing, if a CV no longer fits on two pages, misses its font or shows a phone number.
       - run: npm run cv
       - name: Save the PDFs
         run: |
-          if git diff --quiet -- cv/*.pdf; then
+          if git diff --quiet -- public/cv/*.pdf; then
             echo "The PDFs did not change."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898398+github-actions[bot]@users.noreply.github.com"
-          git add cv/*.pdf
+          git add public/cv/*.pdf
           git commit -m "CV: PDF regenerados desde el HTML"
           git push
